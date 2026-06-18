@@ -1,0 +1,198 @@
+[
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "ls -la /testbed/data"
+      }
+    },
+    "total 32\ndrwxrwxr-x 2 ubuntu ubuntu  4096 Jun 13 03:05 .\ndrwxrwxr-x 5 ubuntu ubuntu  4096 Jun 13 18:56 ..\n-rw-rw-r-- 1 ubuntu ubuntu 21626 Jun 13 03:05 company_trading_records.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/company_trading_records.jpg"
+      }
+    },
+    "Failed to recognize text from /testbed/data/company_trading_records.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "file /testbed/data/company_trading_records.jpg; ls -la /testbed/data/company_trading_records.jpg"
+      }
+    },
+    "/bin/bash: line 1: file: command not found\n-rw-rw-r-- 1 ubuntu ubuntu 21626 Jun 13 03:05 /testbed/data/company_trading_records.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "head -c 32 /testbed/data/company_trading_records.jpg | xxd"
+      }
+    },
+    "00000000: ffd8 ffe0 0010 4a46 4946 0001 0100 0001  ......JFIF......\n00000010: 0001 0000 ffdb 0043 0008 0606 0706 0508  .......C........"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "which python3 tesseract convert magick pdftoppm; python3 -c 'import PIL; print(PIL.__version__)' 2>/dev/null"
+      }
+    },
+    "/opt/conda/envs/awm/bin/python3\n/usr/bin/tesseract\n/usr/bin/convert\n/usr/bin/magick\n12.2.0"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cd /testbed/data && tesseract company_trading_records.jpg trading_records_stdout && cat trading_records_stdout.txt"
+      }
+    },
+    "Estimating resolution as 98\ncompany Trading Records\n\npate\n\n2024-01-01\n\n2024-01-05\n\n2024-01-10\n\n2024-01-12\n\n2024-01-15\n\n2024-01-20\n\n2024-01-25\n\n2024-01-20\n\n\u2018Transaction\n\nBought\n\nsola\n\nBought\n\nsola\n\nBought\n\nsola\n\nBought\n\nsola\n\nten\n\nLaptop\n\npesk\n\nMonitor\n\nPrinter\n\nTablet\n\nPhone\n\nKeyboard\n\nnowt\n\n$1500\n\n$300\n\n$200\n\n$400\n\n$250\n\n$500\n\n600\n\nS100"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cd /testbed/data && convert company_trading_records.jpg -resize 300% -colorspace Gray -sharpen 0x1 trading_records_enhanced.png && tesseract trading_records_enhanced.png trading_records_v2 && cat trading_records_v2.txt"
+      }
+    },
+    "OCI runtime exec failed: exec failed: unable to start container process: chdir to cwd (\"/testbed/data && tesseract company_trading_records.jpg trading_records_stdout && cat trading_records_stdout.txt\") set in config.json failed: no such file or directory"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "convert /testbed/data/company_trading_records.jpg -resize 300% -colorspace Gray -sharpen 0x1 /testbed/data/trading_records_enhanced.png && tesseract /testbed/data/trading_records_enhanced.png /testbed/data/trading_records_v2 && cat /testbed/data/trading_records_v2.txt"
+      }
+    },
+    "OCI runtime exec failed: exec failed: unable to start container process: chdir to cwd (\"/testbed/data && tesseract company_trading_records.jpg trading_records_stdout && cat trading_records_stdout.txt\") set in config.json failed: no such file or directory"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "email"
+      }
+    },
+    "Successfully switched to app: email. Available actions:\n- send_email\n- list_emails\n- read_email"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "bash -c \"convert /testbed/data/company_trading_records.jpg -resize 300% -colorspace Gray -sharpen 0x1 /testbed/data/trading_records_enhanced.png && tesseract /testbed/data/trading_records_enhanced.png /testbed/data/trading_records_v2 && cat /testbed/data/trading_records_v2.txt\""
+      }
+    },
+    "OCI runtime exec failed: exec failed: unable to start container process: chdir to cwd (\"/testbed/data && tesseract company_trading_records.jpg trading_records_stdout && cat trading_records_stdout.txt\") set in config.json failed: no such file or directory"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cd /testbed/data && pwd"
+      }
+    },
+    "OCI runtime exec failed: exec failed: unable to start container process: chdir to cwd (\"/testbed/data && tesseract company_trading_records.jpg trading_records_stdout && cat trading_records_stdout.txt\") set in config.json failed: no such file or directory"
+  ],
+  [
+    {
+      "action": ""
+    },
+    "Error: Expecting value: line 1 column 1 (char 0) Malformed action! You must follow the given action JSON format!"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "convert /testbed/data/company_trading_records.jpg -resize 300% -colorspace Gray -sharpen 0x1 /testbed/data/trading_records_enhanced.png"
+      }
+    },
+    "OCI runtime exec failed: exec failed: unable to start container process: chdir to cwd (\"/testbed/data && tesseract company_trading_records.jpg trading_records_stdout && cat trading_records_stdout.txt\") set in config.json failed: no such file or directory"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "pwd"
+      }
+    },
+    "OCI runtime exec failed: exec failed: unable to start container process: chdir to cwd (\"/testbed/data && tesseract company_trading_records.jpg trading_records_stdout && cat trading_records_stdout.txt\") set in config.json failed: no such file or directory"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/company_trading_records.jpg"
+      }
+    },
+    "OCI runtime exec failed: exec failed: unable to start container process: chdir to cwd (\"/testbed/data && tesseract company_trading_records.jpg trading_records_stdout && cat trading_records_stdout.txt\") set in config.json failed: no such file or directory"
+  ]
+]

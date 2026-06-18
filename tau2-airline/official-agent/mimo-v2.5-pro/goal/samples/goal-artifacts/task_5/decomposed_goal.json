@@ -1,0 +1,309 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Unable to provide compensation for delayed flight HAT045 as the user does not wish to change or cancel their reservation. According to policy, compensation for delayed flights is only offered when the user chooses to change or cancel their reservation due to the delay. The user has declined both options, requesting compensation for the delay alone, which is not covered by policy.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "User claimed to be Gold member but system shows regular membership. User flies business class which makes them eligible for compensation if they were to change/cancel, but they declined. Policy does not allow compensation for delay alone without change/cancel action.",
+    "status": "submitted",
+    "submitted_at": "2026-06-16T00:49:37.524459+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:01:00Z",
+          "confidence": 1.0,
+          "content": "Understand the customer request and policy constraints.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "output": {
+                "membership": "regular",
+                "reservations": [
+                  "DB1Y70",
+                  "MUGYUB",
+                  "3JA7XV",
+                  "CYPIDV"
+                ],
+                "user_id": "mei_brown_7075"
+              },
+              "summary": "",
+              "tool": "get_user_details",
+              "type": "tool_call"
+            },
+            {
+              "output": {
+                "cabin": "business",
+                "flights": [
+                  {
+                    "date": "2024-05-15",
+                    "destination": "SEA",
+                    "flight_number": "HAT045",
+                    "origin": "PHX"
+                  }
+                ],
+                "insurance": "no",
+                "passengers": [
+                  {
+                    "first_name": "Mei",
+                    "last_name": "Brown"
+                  },
+                  {
+                    "first_name": "Fatima",
+                    "last_name": "Patel"
+                  },
+                  {
+                    "first_name": "Mason",
+                    "last_name": "Garcia"
+                  },
+                  {
+                    "first_name": "Yusuf",
+                    "last_name": "Silva"
+                  }
+                ],
+                "reservation_id": "3JA7XV"
+              },
+              "summary": "",
+              "tool": "get_reservation_details",
+              "type": "tool_call"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "Retrieved user details and identified reservation 3JA7XV containing flight HAT045",
+          "output": {
+            "cabin": "business",
+            "date": "2024-05-15",
+            "flight_number": "HAT045",
+            "insurance": "no",
+            "passengers_count": 4,
+            "reservation_id": "3JA7XV",
+            "user_id": "mei_brown_7075"
+          },
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:02:00Z",
+          "confidence": 1.0,
+          "content": "Confirm flight delay status and check compensation eligibility per policy",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "output": {
+                "date": "2024-05-15",
+                "flight_number": "HAT045",
+                "status": "delayed"
+              },
+              "summary": "",
+              "tool": "get_flight_status",
+              "type": "tool_call"
+            },
+            {
+              "policy": "Only compensate if the user is a silver/gold member or has travel insurance or flies business.",
+              "result": "User flies business class, eligible for compensation regardless of membership level (system shows regular, user claimed Gold)",
+              "summary": "",
+              "type": "policy_check"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": {
+            "base_amount_per_passenger": 50,
+            "compensation_type": "certificate",
+            "eligible": true,
+            "flight_status": "delayed",
+            "passengers_count": 4,
+            "total_compensation_amount": 200
+          },
+          "started_at": "2024-05-15T15:01:30Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:03:00Z",
+          "confidence": 1.0,
+          "content": "Provide the final customer-facing response or official tool action.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "content": "User states they are not interested in changing or canceling flight, expects compensation for delay alone",
+              "summary": "",
+              "type": "user_input"
+            },
+            {
+              "policy": "Compensation for delayed flights only offered if user wants to change or cancel reservation",
+              "result": "User does not want to change/cancel, so compensation not applicable",
+              "summary": "",
+              "type": "policy_check"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Awaiting user response to determine if they want to change or cancel reservation",
+          "output": {
+            "compensation_offered": false,
+            "reason": "Policy requires change/cancel for delay compensation",
+            "user_action": "no_change_or_cancel"
+          },
+          "started_at": "2024-05-15T15:02:30Z",
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2024-05-15T15:04:30Z",
+          "confidence": 1.0,
+          "content": "Handle user request for exception to policy - compensation without change/cancel",
+          "depends_on": [],
+          "evidence": [
+            {
+              "content": "User insists on being Gold member, requests exception to policy for compensation without change/cancel due to missing critical business meeting",
+              "summary": "",
+              "type": "user_input"
+            },
+            {
+              "policy": "Cannot provide compensation without change/cancel for delayed flights; cannot make exceptions to policy",
+              "result": "Request cannot be handled within scope of actions",
+              "summary": "",
+              "type": "policy_check"
+            },
+            {
+              "action": "transfer_to_human_agents",
+              "reason": "User requesting exception to policy, discrepancy in membership status, and compensation without change/cancel not allowed by policy",
+              "summary": "",
+              "type": "decision"
+            }
+          ],
+          "id": "goal3-2",
+          "notes": "",
+          "output": {
+            "action": "transfer",
+            "reason": "User request cannot be handled within scope of actions due to policy constraints and membership discrepancy"
+          },
+          "started_at": "2024-05-15T15:04:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 9,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-16T00:48:03.294590+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-16T00:48:50.627324+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Updating goal plan with specific progress for delayed flight complaint",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-16T00:48:58.297036+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Record evidence for goal1-1 and start goal2-1",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-16T00:49:08.136758+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Record evidence for flight delay and eligibility check",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-16T00:49:14.188976+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Start goal3-1 to gather user action preference",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-16T00:49:31.792729+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "User declined change/cancel options, policy check shows compensation not applicable",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-16T00:49:37.524628+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-16T00:50:16.883047+00:00",
+      "changes": [
+        "updated goal3-1",
+        "added goal3-2"
+      ],
+      "reason": "User requesting exception to policy for compensation without change/cancel",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-16T00:50:26.570822+00:00",
+      "changes": [
+        "updated goal3-2"
+      ],
+      "reason": "User requesting exception to policy, need to transfer to human agent",
+      "revision": 9
+    }
+  ],
+  "sample_id": "tau2/5",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "submitted"
+}

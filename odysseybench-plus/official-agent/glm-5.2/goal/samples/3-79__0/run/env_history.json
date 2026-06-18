@@ -1,0 +1,105 @@
+[
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "run",
+        "command": "ls -la /testbed/data"
+      }
+    },
+    "total 76\ndrwxrwxr-x 2 ubuntu ubuntu  4096 Jun 13 03:05 .\ndrwxrwxr-x 5 ubuntu ubuntu  4096 Jun 13 18:56 ..\n-rw-rw-r-- 1 ubuntu ubuntu 69044 Jun 13 03:05 company_budget.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/company_budget.jpg"
+      }
+    },
+    "Failed to recognize text from /testbed/data/company_budget.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/company_budget.jpg"
+      }
+    },
+    "Failed to recognize text from /testbed/data/company_budget.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "which tesseract; python3 -c \"import pytesseract; print('pytesseract available')\" 2>&1; python3 -c \"from PIL import Image; img = Image.open('/testbed/data/company_budget.jpg'); print('size:', img.size, 'mode:', img.mode)\" 2>&1; file /testbed/data/company_budget.jpg"
+      }
+    },
+    "/usr/bin/tesseract\n  File \"<string>\", line 1\n    import\n          ^\nSyntaxError: invalid syntax"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "tesseract /testbed/data/company_budget.jpg stdout 2>&1 | head -100"
+      }
+    },
+    "Company Reimbursement\nSalary Reimbursement\nemployee: 35, salary for each: $150000\n\nMachine Purchase Reimbursement\nAmount: $150000\n\nBudget for the Year\nTotal Budget: $600000"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "calendar"
+      }
+    },
+    "Successfully switched to app: calendar. Available actions:\n- create_event\n- delete_event\n- list_events"
+  ],
+  [
+    {
+      "action": {
+        "app": "calendar",
+        "action": "create_event",
+        "user": "Bob",
+        "summary": "meeting",
+        "time_start": "2020-05-01 11:00:00",
+        "time_end": "2020-05-01 12:00:00"
+      }
+    },
+    "Successfully create a new event to Bob's calendar."
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "finish_task",
+        "answer": "Yes, the reimbursement amount ($5,400,000 = 35 employees * $150,000 salary + $150,000 machine purchase) exceeds the company budget ($600,000). A calendar event named 'meeting' has been scheduled for Bob on 2020-05-01 from 11:00 to 12:00."
+      }
+    },
+    "Task finished"
+  ]
+]

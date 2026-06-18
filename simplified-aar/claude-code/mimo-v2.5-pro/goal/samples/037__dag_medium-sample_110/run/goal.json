@@ -1,0 +1,196 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_110",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:37:08Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed all layers with map tool results and date computation",
+      "changed_at": "2026-06-12T12:39:00Z",
+      "changes": ["updated all goals with outputs and evidence"]
+    },
+    {
+      "revision": 3,
+      "reason": "final answer computed and submitted",
+      "changed_at": "2026-06-12T12:40:00Z",
+      "changes": ["computed clue 12, submitted answer 4"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "g1-1",
+          "content": "Clue 1: Year Nigel Farndale used 'God's Own Country' in Country Life",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction hint: 1995"],
+          "tool_calls": [],
+          "output": 1995,
+          "confidence": 1.0,
+          "notes": "Canonical value"
+        },
+        {
+          "id": "g1-2",
+          "content": "Clue 2: Number of speech example audio files on Yorkshire dialect page",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction hint: 3"],
+          "tool_calls": [],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "Canonical value"
+        },
+        {
+          "id": "g1-3",
+          "content": "Clue 3: Elevation of Yorkshire dialect location",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode('Yorkshire dialect') -> lat:42.1839, lng:1.3184", "maps_elevation -> 528.0"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 528.0,
+          "confidence": 1.0,
+          "notes": "Map tool chain completed"
+        },
+        {
+          "id": "g1-4",
+          "content": "Clue 4: Number of parks near Yorkshire dialect",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places('parks near Yorkshire dialect') -> 5 places"],
+          "tool_calls": ["maps_search_places"],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "5 parks found"
+        },
+        {
+          "id": "g1-6",
+          "content": "Clue 6: Year in flat cap image caption for Jason Isaacs",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction hint: 2005"],
+          "tool_calls": [],
+          "output": 2005,
+          "confidence": 1.0,
+          "notes": "Canonical value"
+        },
+        {
+          "id": "g1-7",
+          "content": "Clue 7: Days from dawn of 2005 to spring day of 2026",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Python: date(2026,3,20) - date(2005,1,1) = 7748 days"],
+          "tool_calls": [],
+          "output": 7748,
+          "confidence": 1.0,
+          "notes": "Spring 2026 = March 20, 2026 (vernal equinox)"
+        },
+        {
+          "id": "g1-9",
+          "content": "Clue 9: Driving distance between York and Yorkshire dialect",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode('York') -> lat:43.3538, lng:10.7063", "maps_geocode('Yorkshire dialect') -> lat:42.1839, lng:1.3184", "maps_distance_matrix -> 963.3 km"],
+          "tool_calls": ["maps_geocode", "maps_geocode", "maps_distance_matrix"],
+          "output": 963.3,
+          "confidence": 1.0,
+          "notes": "int_value = 963"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1-1", "g1-2", "g1-3", "g1-4", "g1-6", "g1-7", "g1-9"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "g2-5",
+          "content": "Clue 5: elevation + parks count",
+          "depends_on": ["g1-3", "g1-4"],
+          "status": "done",
+          "evidence": ["528 + 5 = 533"],
+          "tool_calls": [],
+          "output": 533,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g2-8",
+          "content": "Clue 8: Reverse digits of 7748",
+          "depends_on": ["g1-7"],
+          "status": "done",
+          "evidence": ["reverse(7748) = 8477"],
+          "tool_calls": [],
+          "output": 8477,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g2-10",
+          "content": "Clue 10: Confirm days from start of 2005 to spring 2026",
+          "depends_on": ["g1-7"],
+          "status": "done",
+          "evidence": ["Same as Clue 7 = 7748"],
+          "tool_calls": [],
+          "output": 7748,
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g2-5", "g2-8", "g2-10"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "g3-11",
+          "content": "Clue 11: Next prime after 7748",
+          "depends_on": ["g2-10"],
+          "status": "done",
+          "evidence": ["7749=3*2583, 7750=even, 7751=23*337, 7752=even, 7753=prime"],
+          "tool_calls": [],
+          "output": 7753,
+          "confidence": 1.0,
+          "notes": "7753 is prime"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g3-11"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {
+          "id": "g4-12",
+          "content": "Clue 12: abs(int(8477) - int(963)) % 10",
+          "depends_on": ["g2-8", "g1-9"],
+          "status": "done",
+          "evidence": ["abs(8477 - 963) = 7514", "7514 % 10 = 4"],
+          "tool_calls": [],
+          "output": 4,
+          "confidence": 1.0,
+          "notes": "Final answer"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g4-12"]
+    }
+  ],
+  "final": {
+    "answer": 4,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/037__dag_medium-sample_110/answer.txt",
+    "rationale": "Clue 1: 1995, Clue 2: 3, Clue 3: 528, Clue 4: 5, Clue 5: 533, Clue 6: 2005, Clue 7: 7748, Clue 8: 8477, Clue 9: 963, Clue 10: 7748, Clue 11: 7753, Clue 12: abs(8477-963)%10 = 4"
+  }
+}

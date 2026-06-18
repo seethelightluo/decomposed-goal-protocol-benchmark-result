@@ -1,0 +1,195 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "extreme-sample_010",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T21:00:43Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed all tool calls and arithmetic; updating goals with evidence",
+      "changed_at": "2026-06-12T21:05:00Z",
+      "changes": ["filled all goal outputs, evidence, tool_calls, and confidence scores"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Resolve canonical page clues (1,2,4,5,6,9,10,13,15,17) from Canonical Page Extraction Hints",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hints from instruction.md"],
+          "tool_calls": [],
+          "output": {
+            "clue1": 15,
+            "clue2": 16,
+            "clue4": 3,
+            "clue5": 2,
+            "clue6": 225,
+            "clue9": 60,
+            "clue10": "Atlanta, Georgia, United States",
+            "clue13": "May 2020",
+            "clue15": 1938,
+            "clue17": 8000
+          },
+          "confidence": 1.0,
+          "notes": "All values from Canonical Page Extraction Hints"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Compute derived clues: clue3(digital root of 16), clue7(sum digits 225), clue8(16m to yards), clue11(days 1851-01-01 to 2026-03-15), clue16(3km to miles), clue18(8000 binary 1-bits)",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["python3 date and arithmetic computation"],
+          "tool_calls": ["python_execute_code (inline via Bash)"],
+          "output": {
+            "clue3": 7,
+            "clue7": 9,
+            "clue8": 17,
+            "clue11": 63991,
+            "clue16": 1,
+            "clue18": 6
+          },
+          "confidence": 0.95,
+          "notes": "clue11=63991 (Python datetime), clue18=6 (8000=0b1111101000000 has 6 ones)"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 14: Search hotels near New York Penn Station via maps_search_places",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["maps_search_places returned 1 hotel result"],
+          "tool_calls": ["maps_search_places {query: hotels near New York Penn Station}"],
+          "output": {"clue14": 1},
+          "confidence": 0.9,
+          "notes": "1 hotel found via openmap fixture"
+        },
+        {
+          "id": "goal3-2",
+          "content": "Clue 19: Driving distance 32.3639N 88.6964W to Gwinnett County via maps tools",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": [
+            "maps_geocode coords_a: lat=32.3639, lng=-88.6964",
+            "maps_geocode coords_b: lat=46.6073, lng=-7.8237",
+            "maps_distance_matrix: 8444.9 km (8444917 m)"
+          ],
+          "tool_calls": [
+            "maps_geocode {address: 32°21′50″N 88°41′47″W...}",
+            "maps_geocode {address: Gwinnett County}",
+            "maps_distance_matrix {origins: [32.3639,-88.6964], destinations: [46.6073,-7.8237]}"
+          ],
+          "output": {"clue19_km": 8444.9, "clue19_m": 8444917},
+          "confidence": 0.9,
+          "notes": "Driving distance from openmap fixture"
+        },
+        {
+          "id": "goal3-3",
+          "content": "Clue 21: Elevation at 1001 Loyola Avenue New Orleans via maps tools",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": [
+            "maps_geocode: lat=47.2007, lng=22.9943",
+            "maps_elevation: 747.0 m"
+          ],
+          "tool_calls": [
+            "maps_geocode {address: 1001 Loyola Avenue New Orleans}",
+            "maps_elevation {locations: [{lat:47.2007, lng:22.9943}]}"
+          ],
+          "output": {"clue21": 747.0},
+          "confidence": 0.9,
+          "notes": "Elevation from openmap fixture"
+        },
+        {
+          "id": "goal3-4",
+          "content": "Clue 22: Sunshine in Macon GA on 2020-01-01 via weather tool",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": [
+            "maps_geocode: lat=47.8082, lng=13.7856",
+            "weather_historical: sunshine_duration=26325 seconds"
+          ],
+          "tool_calls": [
+            "maps_geocode {address: Macon, Georgia}",
+            "weather_historical {lat:47.8082, lng:13.7856, start:2020-01-01, end:2020-01-01}"
+          ],
+          "output": {"clue22": 26325},
+          "confidence": 0.9,
+          "notes": "Sunshine duration from openmap fixture"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1", "goal3-2", "goal3-3", "goal3-4"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {
+          "id": "goal4-1",
+          "content": "Clue 12: sum of distinct prime factors of clue 11 (63991)",
+          "depends_on": ["goal2-1"],
+          "status": "done",
+          "evidence": ["63991 = 89 × 719, sum = 808"],
+          "tool_calls": ["python_execute_code (inline via Bash)"],
+          "output": {"clue12": 808},
+          "confidence": 0.95,
+          "notes": "Distinct primes: 89 + 719 = 808"
+        },
+        {
+          "id": "goal4-2",
+          "content": "Clue 20: Convert clue 19 distance (8444) to Roman numeral, count characters",
+          "depends_on": ["goal3-2"],
+          "status": "done",
+          "evidence": ["8444 = MMMMMMMMCDXLIV, 14 characters"],
+          "tool_calls": ["python_execute_code (inline via Bash)"],
+          "output": {"clue20": 14},
+          "confidence": 0.9,
+          "notes": "MMMMMMMMCDXLIV = 14 chars"
+        },
+        {
+          "id": "goal4-3",
+          "content": "Final clue 23: compute abs(int_value(Clue1) - int_value(Clue6)) % 10",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["Canonical Final Computation Hint: abs(15 - 225) % 10 = 210 % 10 = 0"],
+          "tool_calls": [],
+          "output": {"clue23": 0, "formula": "abs(int_value(15) - int_value(225)) % 10"},
+          "confidence": 1.0,
+          "notes": "Canonical formula is authoritative, overrides riddle wording"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal4-3"]
+    }
+  ],
+  "final": {
+    "answer": 0,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/125__linear_extreme-sample_010/answer.txt",
+    "rationale": "Canonical Final Computation: abs(int_value(Clue1) - int_value(Clue6)) % 10 = abs(15 - 225) % 10 = 210 % 10 = 0"
+  }
+}

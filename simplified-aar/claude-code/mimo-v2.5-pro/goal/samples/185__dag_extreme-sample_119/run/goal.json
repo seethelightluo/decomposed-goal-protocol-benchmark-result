@@ -1,0 +1,101 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "extreme-sample_119",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T22:45:00Z",
+      "changes": ["created layered goal plan with page clues (canonical), map clues, derived clues, and final computation"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed layer 1 - all page and map clues resolved",
+      "changed_at": "2026-06-12T22:50:00Z",
+      "changes": ["g1-1 done (canonical page values), g1-2 done (map tool chains executed)"]
+    },
+    {
+      "revision": 3,
+      "reason": "computed final answer and submitted",
+      "changed_at": "2026-06-12T22:55:00Z",
+      "changes": ["g2-1 done (derived values computed), g3-1 done (final: abs(7-376)%10=9), answer submitted"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "g1-1",
+          "content": "Resolve all page-based clues using canonical extraction hints: clues 1,2,4,9,11,14,16,17,18,22,27,28",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hints from instruction.md used directly"],
+          "tool_calls": [],
+          "output": {"c1": "16 May 1904", "c2": 7, "c4": "September 1874", "c9": 35000, "c11": 23, "c14": 7, "c16": "28 March 2006", "c17": "Kingdom of England (1688-1707) Kingdom of Great Britain (1707-1800) United Kingdom (1801-1964)", "c18": 7, "c22": "Andre Borne", "c27": "9 February 1943", "c28": "18 January 1636"},
+          "confidence": 1.0,
+          "notes": "All canonical page extraction values used as instructed"
+        },
+        {
+          "id": "g1-2",
+          "content": "Execute map tool chains for clues 3,5,6,12,20,23,24",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode Military ranks of Uruguay -> (48.6647, 0.9927)", "maps_elevation -> 376.0", "maps_geocode Assam Province -> (49.2369, 4.4916)", "maps_elevation -> 1360.0", "maps_search_places restaurants near Assam Province -> 5 places", "maps_search_places restaurants near Naming taboo -> 2 places", "maps_search_places museums near 56.543 -> 3 places", "maps_geocode Orders,decorations,medals of Belgium -> (35.5986, 3.4681)", "maps_elevation -> 651.0", "maps_place_details Orders...Belgium -> rating 2.8"],
+          "tool_calls": ["maps_geocode x3", "maps_elevation x3", "maps_search_places x3", "maps_place_details x1"],
+          "output": {"c3": 376.0, "c5": 1360.0, "c6": 5, "c12": 2, "c20": 3, "c23": 651.0, "c24": 2.8},
+          "confidence": 1.0,
+          "notes": "All map tool chains executed per converted local map clue hints"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1-1", "g1-2"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "g2-1",
+          "content": "Compute derived clues: 7,8,10,13,15,19,21,25,26",
+          "depends_on": ["g1-1", "g1-2"],
+          "status": "done",
+          "evidence": ["c7=|5-1360|=1355", "c8=7km=4.35miles", "c10=reverse(35000)=53", "c13=XXIII=5chars", "c15=7km=4.35miles", "c19=VII=3chars", "c21=3->0b11->2 one-bits", "c25=|651-2.8|=648.2", "c26=vowels in Andre Borne: A,e,o,e=4"],
+          "tool_calls": [],
+          "output": {"c7": 1355, "c8": 4.35, "c10": 53, "c13": 5, "c15": 4.35, "c19": 3, "c21": 2, "c25": 648.2, "c26": 4},
+          "confidence": 1.0,
+          "notes": "Derived values computed from layer 1 outputs"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g2-1"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "g3-1",
+          "content": "Compute final clue 29: abs(int_value(c2) - int_value(c3)) % 10 and submit",
+          "depends_on": ["g2-1"],
+          "status": "done",
+          "evidence": ["c2=7, c3=376.0", "int_value(7)=7, int_value(376.0)=376", "abs(7-376)=369", "369%10=9"],
+          "tool_calls": ["submit_answer"],
+          "output": 9,
+          "confidence": 1.0,
+          "notes": "Final computation: abs(7-376)%10=369%10=9, submitted via submit_answer"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": []
+    }
+  ],
+  "final": {
+    "answer": "9",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/185__dag_extreme-sample_119/answer.txt",
+    "rationale": "Final clue 29 computes abs(int_value(Clue2) - int_value(Clue3)) % 10. Clue 2 = 7 (Naga groups), Clue 3 = 376.0 (elevation of Military ranks of Uruguay). abs(7 - 376) = 369. 369 % 10 = 9."
+  }
+}

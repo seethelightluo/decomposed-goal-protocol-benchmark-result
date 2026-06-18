@@ -1,0 +1,274 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.5,
+          "content": "Inspect raw XLSX XML (workbook/sheet/sharedStrings) for hidden columns, hidden sheets, and all string values to locate Sleep Hours and Weight",
+          "depends_on": [],
+          "evidence": [
+            {
+              "rows": 30,
+              "source": "survey_responses.xlsx via excel app read_file",
+              "summary": "",
+              "visible_columns": [
+                "Participant ID",
+                "Age",
+                "Gender",
+                "Income",
+                "Satisfaction Score"
+              ]
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "Using base64-encoded python script approach to avoid quoting issues",
+          "output": null,
+          "started_at": null,
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "input": {
+                "command": "echo <b64> | base64 -d | python3"
+              },
+              "tool_name": "shell.command"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [
+        "goal1-1"
+      ],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Generate report.jpg documenting the relationship analysis (or noting missing data) and save to /testbed/data/report.jpg",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Will use matplotlib/PIL to render an image report.",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [
+        "goal2-1"
+      ],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Verify report.jpg exists at /testbed/data/report.jpg and finalize task",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 20,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-15T19:31:18.273186+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "Restarting plan after multiple quoting failures; pivot to writing a python script file via a single echo with quoted heredoc-safe content",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-15T19:34:32.133803+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-15T19:34:34.015895+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-15T19:34:36.048175+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-15T19:35:32.265803+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-15T19:35:34.465437+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-15T19:35:42.986481+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Investigating survey file structure - need to find sleeping hours and weight columns (possibly hidden)",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-15T19:35:49.791184+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-15T19:35:54.200593+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-15T19:35:55.646091+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-15T19:36:22.288250+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-15T19:36:27.613504+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-15T19:40:23.327558+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Pivoting to zipfile-based raw XML inspection to avoid openpyxl quoting issues",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-15T19:41:11.321572+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Executing printf-based inspection script",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-15T19:41:13.944640+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "no-op",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-15T19:41:15.582717+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "no-op",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-15T19:41:54.366204+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Executing single-quote-wrapped python -c inspection",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-15T19:46:13.640596+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Pivoting to base64-encoded python script to avoid quoting issues",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-15T19:46:22.998389+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Executing base64-encoded inspection script",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-15T20:09:19.789747+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Recovering from invalid responses; inspecting Excel for hidden columns (Weight, Sleeping Hours) needed for analysis.",
+      "revision": 20
+    }
+  ],
+  "sample_id": "odyssey/3-85/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {},
+  "state": "running"
+}

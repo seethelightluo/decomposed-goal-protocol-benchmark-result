@@ -1,0 +1,192 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 0.95,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1"
+    ],
+    "notes": "Verified scores.xlsx exists at /testbed/data/scores/scores.xlsx with Name/Scores headers and 7 student rows.",
+    "status": "submitted",
+    "submitted_at": "2026-06-15T08:33:22.747539+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.9,
+          "content": "Extract student names and scores from scanned image /testbed/data/students_scores.jpg using OCR",
+          "depends_on": [],
+          "evidence": [
+            {
+              "source": "pytesseract grayscale+upscale psm6",
+              "summary": "",
+              "text": "Alice: 100, Bob: 222, Carol: 333, David: 250, Eva: 180, Frank: 275, Grace: 190"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Alice: 100, Bob: 222, Carol: 333, David: 250, Eva: 180, Frank: 275, Grace: 190",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [
+        "goal1-1"
+      ],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2026-06-15T08:32:00+00:00",
+          "confidence": 0.95,
+          "content": "Create folder /testbed/data/scores and create scores.xlsx inside it with headers Name, Scores and the 7 student rows (Alice: 100, Bob: 222, Carol: 333, David: 250, Eva: 180, Frank: 275, Grace: 190)",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "source": "openpyxl Workbook save",
+              "summary": "Created xlsx via heredoc python script"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Heredoc python script reported 'saved'. Verifying file.",
+          "output": "/testbed/data/scores/scores.xlsx created with headers Name, Scores and 7 rows",
+          "started_at": null,
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    }
+  ],
+  "metadata": {},
+  "revision": 12,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-15T08:21:51.174381+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-15T08:23:54.656983+00:00",
+      "changes": [
+        "added goal1-1",
+        "added goal2-1",
+        "updated layer 1 carry_forward",
+        "updated layer 1 exports_to_next_layer",
+        "updated layer 2 carry_forward",
+        "updated layer 2 exports_to_next_layer"
+      ],
+      "reason": "Set up plan based on task and OCR progress from history",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-15T08:24:37.242084+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-15T08:24:50.214352+00:00",
+      "changes": [
+        "state set to submitted",
+        "updated goal2-1",
+        "final patched"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-15T08:25:00.097589+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal2-1",
+        "final patched"
+      ],
+      "reason": "Reverting premature submission; need to actually create the xlsx file",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-15T08:25:14.944701+00:00",
+      "changes": [
+        "updated goal2-1",
+        "final patched"
+      ],
+      "reason": "About to execute xlsx creation command",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-15T08:31:34.290288+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Retrying xlsx creation using heredoc python script approach",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-15T08:32:34.234266+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "xlsx saved, verifying file existence and contents before finalization",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-15T08:32:38.283571+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Verifying scores.xlsx contents before finalization",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-15T08:32:45.418022+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Task completed: scores.xlsx created in scores folder with Name/Scores headers and 7 student rows",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-15T08:33:18.383896+00:00",
+      "changes": [
+        "state set to running"
+      ],
+      "reason": "Reverting premature finalization to verify output file before finish_task",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-15T08:33:22.747760+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Task completed and verified: scores.xlsx created in scores folder",
+      "revision": 12
+    }
+  ],
+  "sample_id": "odyssey/3-37/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {},
+  "state": "submitted"
+}

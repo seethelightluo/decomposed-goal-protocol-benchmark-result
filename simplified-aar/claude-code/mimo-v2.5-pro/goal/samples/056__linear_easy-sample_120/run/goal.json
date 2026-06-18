@@ -1,0 +1,94 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "easy-sample_120",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T18:58:56Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed Layer 1 goals",
+      "changed_at": "2026-06-12T19:00:00Z",
+      "changes": ["goal1-1 done with canonical value 1", "goal1-2 done with poi_count=4 from maps_search_places"]
+    },
+    {
+      "revision": 3,
+      "reason": "completed all goals and submitted final answer",
+      "changed_at": "2026-06-12T19:01:00Z",
+      "changes": ["goal2-1 done: digital root of 4 = 4", "goal2-2 done: (1+4)%10 = 5", "submitted answer 5"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Fetch Apple Inc. Wikipedia page and extract founding year (Clue 1). Canonical extraction value is 1.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Fetched https://en.wikipedia.org/wiki/apple_inc. - Founded April 1, 1976. Canonical extraction value = 1."],
+          "tool_calls": ["mcp__aar__fetch_webpage"],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "Used canonical page extraction hint value"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Search for hotels near 1 Apple Park Way using maps_search_places and get poi_count (Clue 2)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places query='hotels near 1 Apple Park Way' returned 4 places"],
+          "tool_calls": ["mcp__aar__maps_search_places"],
+          "output": 4,
+          "confidence": 1.0,
+          "notes": "poi_count = 4"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Compute Clue 3: digital root of hotel count (iteratively sum digits until single digit)",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["hotel count = 4, already single digit, digital root = 4"],
+          "tool_calls": [],
+          "output": 4,
+          "confidence": 1.0,
+          "notes": "4 is already a single digit"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Compute Clue 4 (final): (int_value(Clue1) + int_value(Clue2)) % 10",
+          "depends_on": ["goal1-1", "goal1-2"],
+          "status": "done",
+          "evidence": ["(1 + 4) % 10 = 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Final answer = 5"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-2"]
+    }
+  ],
+  "final": {
+    "answer": 5,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/056__linear_easy-sample_120/answer.txt",
+    "rationale": "Clue1=1 (canonical), Clue2=4 (poi_count from maps_search_places), Clue3=digital_root(4)=4, Clue4=(1+4)%10=5"
+  }
+}

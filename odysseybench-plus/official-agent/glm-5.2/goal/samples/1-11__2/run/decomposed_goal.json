@@ -1,0 +1,206 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Monthly income = 420000 / 12 = 35000",
+    "confidence": 1.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T10:51:35.016700+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Locate the salary Excel file in /testbed/data",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "salary.xlsx found in /testbed/data",
+          "started_at": "2026-06-14T10:50:06Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Read the Excel file, sum all incoming values to get annual income, then divide by 12 for monthly income",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "base": 200000,
+              "summary": ""
+            },
+            {
+              "stock": 120000,
+              "summary": ""
+            },
+            {
+              "bonus": 100000,
+              "summary": ""
+            },
+            {
+              "annual_total": 420000,
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Writing total=420000 to cell (5,2)",
+          "output": "annual income = 420000, monthly income = 35000",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Provide final monthly income answer",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "monthly income = 35000",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 11,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T10:49:56.896089+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T10:50:06.649334+00:00",
+      "changes": [
+        "state set to running"
+      ],
+      "reason": "Begin task: locate salary Excel file and compute monthly income",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T10:50:11.982215+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T10:50:11.982631+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Replaced generic placeholder goals with task-specific goals: locate salary Excel, sum annual income, compute monthly income",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T10:50:29.844652+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Located salary.xlsx, proceeding to read contents",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T10:50:49.395035+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Read salary.xlsx: base=200000, stock=120000, bonus=100000; annual total=420000",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T10:50:54.072535+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Adding total row (annual=420000) and monthly income (35000) to salary.xlsx",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T10:50:54.073008+00:00",
+      "changes": [
+        "final patched"
+      ],
+      "reason": "Task complete: monthly income computed as 35000",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T10:50:58.641447+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Finalize: monthly income = 35000",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T10:51:20.818221+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T10:51:35.016914+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Salary totals summed (200000+120000+100000=420000 annual), divided by 12 months = 35000 monthly.",
+      "revision": 11
+    }
+  ],
+  "sample_id": "odyssey/1-11/2",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

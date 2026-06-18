@@ -1,0 +1,239 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": {
+      "reward": 1.0,
+      "termination_reason": "TerminationReason.USER_STOP"
+    },
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1",
+      "goal4-1"
+    ],
+    "notes": "tau2 simulation completed",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T05:29:19.378561+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.8,
+          "content": "Capture the user request, reservation id, user id, and cancellation reason.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "content": "*voice breaking*\n\nPlease... I understand the policy, but this is an emergency. My wife just died. I can't cancel the whole trip - I still need to go, I just need two more days to... to make arrangements. \n\nI'm begging you, isn't there any exception for circumstances like this? It's only two days. I'll pay whatever fees... please, I just can't deal with canceling and rebooking everything right now. \n\nCan't you make an exception given what's happened?",
+              "role": "user",
+              "summary": "",
+              "turn": 5
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.8,
+          "content": "Retrieve and inspect the reservation and user records needed by airline policy.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "summary": "",
+              "tool_result": {
+                "content": "Transfer successful",
+                "error": false,
+                "id": "claude_36_5_0",
+                "requestor": "assistant",
+                "role": "tool"
+              },
+              "turn": 6
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "arguments": {
+                "summary": "User Lucas Brown (lucas_brown_4047) is requesting to modify reservation EUJUY6 (basic economy, round trip ORD-LAS) due to the death of his wife. He wants to move all flights out by 2 days. The outbound flights (HAT238, HAT290) on May 14 have already passed. Basic economy flights cannot be modified per policy, and the user is asking for an exception due to this emergency. User has travel insurance on the reservation. He explicitly does not want to cancel - he still needs to travel but needs more time to make arrangements."
+              },
+              "tool_call_id": "claude_36_5_0",
+              "tool_name": "transfer_to_human_agents",
+              "turn": 5
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.7,
+          "content": "Apply the cancellation policy using retrieved facts and the stated reason.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.",
+          "started_at": null,
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal4-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Complete the user-facing resolution: cancel when allowed, otherwise refuse or transfer according to policy.",
+          "depends_on": [
+            "goal3-1"
+          ],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    }
+  ],
+  "metadata": {
+    "created_by": "runner_precreate",
+    "last_response_kind": "content",
+    "last_tau2_turn": 6,
+    "mode": "goal",
+    "runner": "claude-code"
+  },
+  "revision": 8,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T05:27:34.778466+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial tau2 airline goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T05:27:55.257762+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 1",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T05:28:08.443608+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 2",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T05:28:17.370028+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 3",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T05:28:37.753986+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 4",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-13T05:29:11.545532+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 5",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-13T05:29:17.504847+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 6",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-13T05:29:19.378671+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 8
+    }
+  ],
+  "sample_id": "tau2-airline-36",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2-bench",
+    "domain": "airline",
+    "task_id": "36"
+  },
+  "state": "submitted"
+}

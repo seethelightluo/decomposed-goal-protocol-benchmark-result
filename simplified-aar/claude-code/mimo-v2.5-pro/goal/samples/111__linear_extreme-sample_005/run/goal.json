@@ -1,0 +1,63 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "extreme-sample_005",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {"revision": 1, "reason": "initial plan from instruction", "changed_at": "2026-06-13T07:56:00Z", "changes": ["created layered goal plan with 22 clues mapped to layers"]},
+    {"revision": 2, "reason": "all geocoding and dependent map calls complete", "changed_at": "2026-06-13T07:58:00Z", "changes": ["recorded all map tool results", "marked layer 1 and 2 goals done"]},
+    {"revision": 3, "reason": "all clues computed, final answer determined", "changed_at": "2026-06-13T08:00:00Z", "changes": ["computed all intermediate clues", "final answer = 1"]}
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {"id": "goal1-1", "content": "Geocode Mount Saint Peter for Clue 4", "depends_on": [], "status": "done", "evidence": ["maps_geocode: lat=36.43, lng=-3.7213"], "tool_calls": ["maps_geocode(Mount Saint Peter)"], "output": {"lat": 36.43, "lng": -3.7213}, "confidence": 1.0, "notes": ""},
+        {"id": "goal1-2", "content": "Geocode Maastricht City Hall for Clue 5", "depends_on": [], "status": "done", "evidence": ["maps_geocode: lat=50.3625, lng=8.8366"], "tool_calls": ["maps_geocode(Maastricht City Hall)"], "output": {"lat": 50.3625, "lng": 8.8366}, "confidence": 1.0, "notes": ""},
+        {"id": "goal1-3", "content": "Geocode Beelden aan Zee for Clue 5", "depends_on": [], "status": "done", "evidence": ["maps_geocode: lat=38.5552, lng=-6.642"], "tool_calls": ["maps_geocode(Beelden aan Zee)"], "output": {"lat": 38.5552, "lng": -6.642}, "confidence": 1.0, "notes": ""},
+        {"id": "goal1-4", "content": "Geocode Vrijthof for Clue 6", "depends_on": [], "status": "done", "evidence": ["maps_geocode: lat=51.1723, lng=-5.0559"], "tool_calls": ["maps_geocode(Vrijthof)"], "output": {"lat": 51.1723, "lng": -5.0559}, "confidence": 1.0, "notes": ""},
+        {"id": "goal1-5", "content": "Geocode Zimbabwe for Clue 20", "depends_on": [], "status": "done", "evidence": ["maps_geocode: lat=44.897, lng=9.5655"], "tool_calls": ["maps_geocode(Zimbabwe)"], "output": {"lat": 44.897, "lng": 9.5655}, "confidence": 1.0, "notes": ""},
+        {"id": "goal1-6", "content": "Extract canonical page values for Clues 1-3, 9-21", "depends_on": [], "status": "done", "evidence": ["canonical values from instruction.md"], "tool_calls": [], "output": {"clue1": 1947, "clue2": 20, "clue3": 2, "clue9": 158, "clue10": 4, "clue11": 284, "clue12": 71, "clue13": "Poulton-le-Fylde, Lancashire, England", "clue14": 11, "clue15": 1978, "clue16": 3, "clue17": 2, "clue18": 3, "clue19": "16 June 2016", "clue21": 1934}, "confidence": 1.0, "notes": "Clue 3: reverse digits of 20 = 02 = 2. Clue 10: divisors of 158 = [1,2,79,158] = 4. Clue 11: int(158*1.8)=284. Clue 12: largest prime factor of 284=71. Clue 14: vowels in Poulton-le-Fylde, Lancashire, England = 11"}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5", "goal1-6"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {"id": "goal2-1", "content": "Get elevation for Mount Saint Peter (Clue 4) = 561.0", "depends_on": ["goal1-1"], "status": "done", "evidence": ["maps_elevation: 561.0"], "tool_calls": ["maps_elevation(Mount Saint Peter coords)"], "output": {"clue4": 561.0}, "confidence": 1.0, "notes": ""},
+        {"id": "goal2-2", "content": "Get driving distance Maastricht City Hall to Beelden aan Zee (Clue 5) = 2220.8 km", "depends_on": ["goal1-2", "goal1-3"], "status": "done", "evidence": ["maps_distance_matrix: 2220.8 km"], "tool_calls": ["maps_distance_matrix(Maastricht City Hall -> Beelden aan Zee)"], "output": {"clue5": 2220.8}, "confidence": 1.0, "notes": ""},
+        {"id": "goal2-3", "content": "Get historical weather/sunshine at Vrijthof on 1947-01-01 (Clue 6) = 14881 seconds", "depends_on": ["goal1-4"], "status": "done", "evidence": ["weather_historical: sunshine_duration=14881"], "tool_calls": ["weather_historical(Vrijthof, 1947-01-01)"], "output": {"clue6": 14881}, "confidence": 1.0, "notes": ""},
+        {"id": "goal2-4", "content": "Search hotels near Basilica of Saint Servatius (Clue 8) = 5", "depends_on": [], "status": "done", "evidence": ["maps_search_places: 5 hotels found"], "tool_calls": ["maps_search_places(hotels near Basilica of Saint Servatius)"], "output": {"clue8": 5}, "confidence": 1.0, "notes": ""},
+        {"id": "goal2-5", "content": "Get elevation for Zimbabwe (Clue 20) = 36.0", "depends_on": ["goal1-5"], "status": "done", "evidence": ["maps_elevation: 36.0"], "tool_calls": ["maps_elevation(Zimbabwe coords)"], "output": {"clue20": 36.0}, "confidence": 1.0, "notes": ""}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-2", "goal2-3", "goal2-4", "goal2-5"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {"id": "goal3-1", "content": "Compute Clue 7: Roman numeral of 14881 = MMMMMMMMMMMMMMDCCCLXXXI, length = 23", "depends_on": ["goal2-3"], "status": "done", "evidence": ["python: 14881 -> MMMMMMMMMMMMMMDCCCLXXXI, len=23"], "tool_calls": ["python_compute"], "output": {"clue7": 23}, "confidence": 1.0, "notes": ""},
+        {"id": "goal3-2", "content": "Compute intermediate clues from canonical and derived values", "depends_on": ["goal1-6"], "status": "done", "evidence": ["all intermediate values computed"], "tool_calls": ["python_compute"], "output": {"clue3": 2, "clue10": 4, "clue11": 284, "clue12": 71, "clue14": 11}, "confidence": 1.0, "notes": ""}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1", "goal3-2"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {"id": "goal4-1", "content": "Final: (int_value(Clue 6) + int_value(Clue 20) + int_value(Clue 21)) % 10 = (14881 + 36 + 1934) % 10 = 16851 % 10 = 1", "depends_on": ["goal2-3", "goal2-5", "goal1-6"], "status": "done", "evidence": ["final computation: (14881 + 36 + 1934) % 10 = 1"], "tool_calls": ["submit_answer(1)"], "output": {"answer": 1}, "confidence": 1.0, "notes": ""}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal4-1"]
+    }
+  ],
+  "final": {
+    "answer": 1,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/111__linear_extreme-sample_005/answer.txt",
+    "rationale": "Clue 6 = 14881 (sunshine seconds at Vrijthof 1947-01-01), Clue 20 = 36 (Zimbabwe elevation), Clue 21 = 1934 (Rhodes statue unveiled). Final = (14881 + 36 + 1934) % 10 = 16851 % 10 = 1"
+  }
+}

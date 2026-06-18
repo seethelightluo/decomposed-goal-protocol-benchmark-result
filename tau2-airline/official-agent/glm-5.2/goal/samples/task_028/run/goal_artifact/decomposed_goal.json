@@ -1,0 +1,163 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Cancellation not permitted - customer has basic economy reservation without insurance, not within 24h booking window, and change of plans reason does not qualify for exception",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Policy applied: basic economy, no insurance, regular member, change of plans, not within 24h = not eligible for cancellation",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T22:18:47.835199+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Understand cancellation request: user amelia_rossi_1297 wants to cancel reservation SI5UKW due to change of plans",
+          "depends_on": [],
+          "evidence": [
+            {
+              "reason": "change of plans",
+              "reservation_id": "SI5UKW",
+              "summary": "",
+              "user_id": "amelia_rossi_1297"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Apply cancellation policy rules to determine eligibility - CANNOT CANCEL",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "cabin": "basic_economy",
+              "insurance": "no",
+              "membership": "regular",
+              "reason": "change of plans",
+              "rule_applied": "basic economy without insurance, not within 24h, not airline cancelled - not eligible for cancellation",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Reservation created 2024-05-11, more than 24h old. Basic economy, no insurance, regular member, change of plans - none of the exception criteria met",
+          "output": "Cancellation not permitted per policy",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Provide final customer response explaining cancellation is not permitted",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "policy_reference": "basic economy without insurance, not within 24h, not airline cancelled - not eligible",
+              "response": "Explained cancellation not permitted due to fare rules",
+              "summary": ""
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "Cancellation not permitted - informed customer of policy restrictions",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T22:17:54.220401+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T22:18:31.052747+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T22:18:36.346358+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T22:18:44.687988+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T22:18:47.835413+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 5
+    }
+  ],
+  "sample_id": "tau2/28",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "submitted"
+}

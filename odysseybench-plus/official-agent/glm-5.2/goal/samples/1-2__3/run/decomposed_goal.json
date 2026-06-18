@@ -1,0 +1,157 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Tom",
+    "confidence": 0.95,
+    "evidence_goal_ids": [
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Bob sleeps until 11:00 (sleeping 08:00-11:00), while Tom has class starting at 08:00, so Tom gets up earlier.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T05:18:14.992937+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Understand task: determine who gets up earlier between Bob and Tom by inspecting their calendar wake-up events.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Task is to compare wake-up/get-up times of Bob and Tom. Likely source is calendar events.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.95,
+          "content": "Search calendar/email/files for wake-up times of Bob and Tom.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "bob_sleeping": "2024-05-01 08:00-11:00",
+              "summary": ""
+            },
+            {
+              "summary": "",
+              "tom_class": "2024-05-01 08:00-11:50"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Bob: sleeping 08:00-11:00 -> wakes at 11:00. Tom: earliest event is class at 08:00 -> awake before 08:00. Tom gets up earlier.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "app": "calendar",
+              "result": "sleeping 08:00-11:00",
+              "tool_name": "list_events",
+              "username": "Bob"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.95,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "Answer: Tom gets up earlier than Bob.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T05:17:10.513500+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T05:17:18.521830+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Refined plan: find wake-up times from calendar/app data",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T05:17:47.543336+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T05:18:12.863505+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Both calendars inspected. Bob wakes at 11:00 (sleeping ends), Tom is up by 08:00 (class starts). Tom gets up earlier.",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T05:18:14.993147+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 5
+    }
+  ],
+  "sample_id": "odyssey/1-2/3",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

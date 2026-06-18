@@ -1,0 +1,261 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": {
+      "reward": 1.0,
+      "termination_reason": "TerminationReason.USER_STOP"
+    },
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1",
+      "goal4-1"
+    ],
+    "notes": "tau2 simulation completed",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T05:36:49.969455+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.8,
+          "content": "Capture the user request, reservation id, user id, and cancellation reason.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "content": "Great, that's all I needed. Thanks for your help!",
+              "role": "user",
+              "summary": "",
+              "turn": 7
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.8,
+          "content": "Retrieve and inspect the reservation and user records needed by airline policy.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "summary": "",
+              "tool_result": {
+                "content": "{\"reservation_id\": \"3RK2T9\", \"user_id\": \"anya_garcia_5901\", \"origin\": \"MCO\", \"destination\": \"SFO\", \"flight_type\": \"one_way\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT214\", \"origin\": \"MCO\", \"destination\": \"PHX\", \"date\": \"2024-05-19\", \"price\": 57}, {\"flight_number\": \"HAT009\", \"origin\": \"PHX\", \"destination\": \"SFO\", \"date\": \"2024-05-20\", \"price\": 83}], \"passengers\": [{\"first_name\": \"Anya\", \"last_name\": \"Garcia\", \"dob\": \"1992-11-12\"}, {\"first_name\": \"Mei\", \"last_name\": \"Garcia\", \"dob\": \"1989-12-13\"}], \"payment_history\": [{\"payment_id\": \"gift_card_2550356\", \"amount\": 280}], \"created_at\": \"2024-05-02T06:02:56\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+                "error": false,
+                "id": "claude_40_5_0",
+                "requestor": "assistant",
+                "role": "tool"
+              },
+              "turn": 6
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "arguments": {
+                "passengers": [
+                  {
+                    "dob": "1992-11-12",
+                    "first_name": "Anya",
+                    "last_name": "Garcia"
+                  },
+                  {
+                    "dob": "1989-12-13",
+                    "first_name": "Mei",
+                    "last_name": "Garcia"
+                  }
+                ],
+                "reservation_id": "3RK2T9"
+              },
+              "tool_call_id": "claude_40_5_0",
+              "tool_name": "update_reservation_passengers",
+              "turn": 5
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.7,
+          "content": "Apply the cancellation policy using retrieved facts and the stated reason.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "You're very welcome! I'm glad I could help you update Mei's last name to Garcia on your reservation. Have a wonderful trip, and feel free to reach out if you need any assistance in the future!",
+          "started_at": null,
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal4-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Complete the user-facing resolution: cancel when allowed, otherwise refuse or transfer according to policy.",
+          "depends_on": [
+            "goal3-1"
+          ],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    }
+  ],
+  "metadata": {
+    "created_by": "runner_precreate",
+    "last_response_kind": "content",
+    "last_tau2_turn": 7,
+    "mode": "goal",
+    "runner": "claude-code"
+  },
+  "revision": 9,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T05:35:41.054389+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial tau2 airline goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T05:35:49.677754+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 1",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T05:35:58.168436+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 2",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T05:36:07.671831+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 3",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T05:36:22.151390+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 4",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-13T05:36:35.293812+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 5",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-13T05:36:39.072556+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 6",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-13T05:36:45.688124+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 7",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-13T05:36:49.969576+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 9
+    }
+  ],
+  "sample_id": "tau2-airline-40",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2-bench",
+    "domain": "airline",
+    "task_id": "40"
+  },
+  "state": "submitted"
+}

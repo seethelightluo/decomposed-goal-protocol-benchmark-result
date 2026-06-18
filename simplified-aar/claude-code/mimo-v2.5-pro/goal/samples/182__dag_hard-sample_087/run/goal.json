@@ -1,0 +1,156 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "hard-sample_087",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T22:31:00Z",
+      "changes": ["created layered goal plan with canonical values and map tool chains"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed all map tool chains and derived values",
+      "changed_at": "2026-06-12T22:32:00Z",
+      "changes": ["marked layer 1 goals done, computed layer 2 derived values, computed final answer"]
+    },
+    {
+      "revision": 3,
+      "reason": "final answer submitted",
+      "changed_at": "2026-06-12T22:32:30Z",
+      "changes": ["submitted final answer: 1"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Resolve canonical page-extraction clues (1,2,3,5,9,10,12,14,15,18,20) from instruction hints",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical hints in instruction.md"],
+          "tool_calls": [],
+          "output": {
+            "clue1": 2, "clue2": 4, "clue3": 32, "clue5": "Boston, New York",
+            "clue9": 3, "clue10": 12, "clue12": "2019", "clue14": 22,
+            "clue15": 4, "clue18": 5, "clue20": 3
+          },
+          "confidence": 1.0,
+          "notes": "Canonical Page Extraction Hints provide these values directly"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Execute map tool chain for Clue 4: maps_search_places 'libraries near Post-metal' -> poi_count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 4 places"],
+          "tool_calls": ["maps_search_places(query='libraries near Post-metal')"],
+          "output": {"clue4": 4},
+          "confidence": 1.0,
+          "notes": "4 libraries found near Post-metal"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Execute map tool chain for Clue 6: geocode 'Boston, New York' -> elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=39.0491, lng=4.4769", "maps_elevation returned 1624.0"],
+          "tool_calls": ["maps_geocode(address='Boston, New York')", "maps_elevation(locations=[{lat:39.0491,lng:4.4769}])"],
+          "output": {"clue6": 1624},
+          "confidence": 1.0,
+          "notes": "Elevation of Boston, New York is 1624 meters"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Execute map tool chain for Clue 7: maps_search_places 'stadiums near Boston, New York' -> poi_count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 5 places"],
+          "tool_calls": ["maps_search_places(query='stadiums near Boston, New York')"],
+          "output": {"clue7": 5},
+          "confidence": 1.0,
+          "notes": "5 stadiums found near Boston, New York"
+        },
+        {
+          "id": "goal1-5",
+          "content": "Execute map tool chain for Clue 17: maps_search_places 'churches near Greater Bridgeport' -> poi_count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 3 places"],
+          "tool_calls": ["maps_search_places(query='churches near Greater Bridgeport')"],
+          "output": {"clue17": 3},
+          "confidence": 1.0,
+          "notes": "3 churches found near Greater Bridgeport"
+        },
+        {
+          "id": "goal1-6",
+          "content": "Execute map tool chain for Clue 21: geocode 'Politics of Afghanistan' -> elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=41.861, lng=11.4597", "maps_elevation returned 95.0"],
+          "tool_calls": ["maps_geocode(address='Politics of Afghanistan')", "maps_elevation(locations=[{lat:41.861,lng:11.4597}])"],
+          "output": {"clue21": 95},
+          "confidence": 1.0,
+          "notes": "Elevation of Politics of Afghanistan location is 95 meters"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5", "goal1-6"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Derive clues 8,11,13,16,19,22 from layer 1 outputs using riddle logic",
+          "depends_on": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5", "goal1-6"],
+          "status": "done",
+          "evidence": ["Computed from layer 1 outputs"],
+          "tool_calls": [],
+          "output": {
+            "clue8": 1519,
+            "clue11": 21,
+            "clue13": 1.864,
+            "clue16": 5,
+            "clue19": 5,
+            "clue22": 59
+          },
+          "confidence": 1.0,
+          "notes": "Clue 8: abs(1624-5)=1519, Clue 11: reverse(12)=21, Clue 13: 3km=1.864mi, Clue 16: next_prime(4)=5, Clue 19: digit_sum(5)=5, Clue 22: reverse(95)=59"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Compute final answer: abs(int_value(Clue 4) - int_value(Clue 19)) % 10",
+          "depends_on": ["goal1-2", "goal2-1"],
+          "status": "done",
+          "evidence": ["Canonical Final Computation Hint", "Clue 4 = 4, Clue 19 = 5, |4-5| = 1, 1 % 10 = 1"],
+          "tool_calls": [],
+          "output": {"final_answer": 1},
+          "confidence": 1.0,
+          "notes": "abs(4 - 5) % 10 = 1"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": "1",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/182__dag_hard-sample_087/answer.txt",
+    "rationale": "Final formula: abs(int_value(Clue 4) - int_value(Clue 19)) % 10. Clue 4 = 4 (libraries near Post-metal), Clue 19 = 5 (digit sum of 5 from Clue 18). |4 - 5| = 1, 1 % 10 = 1."
+  }
+}

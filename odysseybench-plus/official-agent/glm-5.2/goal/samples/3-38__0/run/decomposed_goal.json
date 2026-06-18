@@ -1,0 +1,284 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 0.95,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Extracted student names and IDs from students_ids.jpg via tesseract OCR with image preprocessing, then created /testbed/data/IDs/SIDs.xlsx with Names and IDs headers containing 10 students (Alice:1001, Bob:1002, Carol:1003, David:1004, Eva:1005, Frank:1006, Grace:1007, Hank:1008, Ivy:1009, Jack:1010).",
+    "status": "submitted",
+    "submitted_at": "2026-06-15T08:45:03.634467+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.6,
+          "content": "List files in /testbed/data to locate source with student names and IDs",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 0.95,
+          "content": "Switch to OCR app and extract text from /testbed/data/students_ids.jpg to get student names and IDs",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "clean_ocr": "Students Names and IDs / Alice: 1001 / Bob: 1002 / Carol: 1003 / David: 1004 / Eva: 1005 / Frank: 1006 / Grace: 1007 / Hank: 1008 / Ivy: 1009 / Jack: 1010",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Executing preprocessing + tesseract with psm 6",
+          "output": "Alice:1001, Bob:1002, Carol:1003, David:1004, Eva:1005, Frank:1006, Grace:1007, Hank:1008, Ivy:1009, Jack:1010",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": [
+            {
+              "app": "shell",
+              "args": {
+                "command": "convert /testbed/data/students_ids.jpg -resize 300% -colorspace Gray -threshold 60% /testbed/data/students_ids_proc.png && tesseract /testbed/data/students_ids_proc.png /testbed/data/students_ids_proc --psm 6 && cat /testbed/data/students_ids_proc.txt"
+              },
+              "tool_name": "command"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.95,
+          "content": "Create folder 'IDs' under /testbed/data and save SIDs.xlsx with headers Names and IDs",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "Retrying with heredoc Python script to avoid quoting issues",
+          "output": "/testbed/data/IDs/SIDs.xlsx saved with Names and IDs headers and 10 student rows",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": [
+            {
+              "app": "shell",
+              "args": {
+                "command": "python3 create_excel.py"
+              },
+              "tool_name": "command"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 20,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-15T08:33:40.894801+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-15T08:33:58.278678+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-15T08:34:21.959171+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refining plan with task-specific steps for extracting student IDs to SIDs.xlsx",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-15T08:34:48.840300+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Proceeding with OCR extraction from students_ids.jpg",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-15T08:35:42.823245+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running OCR on students_ids.jpg to extract names and IDs",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-15T08:36:53.541366+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed once, retrying recognition on students_ids.jpg",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-15T08:38:15.673097+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed twice, switching strategy to LLM image analysis or PDF conversion",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-15T08:38:33.963158+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Trying JPG to PDF conversion as alternative OCR pathway",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-15T08:38:54.980765+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Checking available conversion tools to find alternative OCR pathway",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-15T08:39:36.973236+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Shell command had quoting error, retrying tool detection",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-15T08:40:01.479906+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR app failed twice, switching to tesseract CLI directly to extract text",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-15T08:40:47.177585+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Tesseract failed writing to /tmp, retrying with output in /testbed/data",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-15T08:41:28.765466+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Initial OCR results noisy - trying image preprocessing (upscale, grayscale, threshold) to improve accuracy",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-15T08:41:33.917365+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-15T08:41:38.832301+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Executing preprocessing pipeline",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-15T08:42:32.124609+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "OCR extraction succeeded with clean preprocessing results",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-15T08:42:36.628814+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Creating IDs folder and SIDs.xlsx with extracted data",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-15T08:43:47.762316+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Previous python3 -c command had syntax error from embedded newlines, retrying with heredoc script approach",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-15T08:45:03.633737+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Excel file SIDs.xlsx successfully created with Names and IDs headers in folder IDs",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-15T08:45:03.634598+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 20
+    }
+  ],
+  "sample_id": "odyssey/3-38/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

@@ -1,0 +1,342 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Successfully booked one-way flight from JFK to SEA for Mia Li on 2024-05-20. Reservation ID: HATHAT. Total cost: $255, paid with certificates ($100 + $155). Note: $95 from second certificate not refundable.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal2-2",
+      "goal2-3",
+      "goal2-4",
+      "goal2-5",
+      "goal3-1"
+    ],
+    "notes": "Booking completed successfully with all requirements met",
+    "status": "submitted",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:05Z",
+          "confidence": 0.9,
+          "content": "Get user profile details for mia_li_3668 and search available flights NYC to SEA on 2024-05-20",
+          "depends_on": [],
+          "evidence": [
+            {
+              "membership": "gold",
+              "payment_methods": [
+                "credit_card_4421486",
+                "certificate_4856383",
+                "certificate_7504069",
+                "credit_card_1955700"
+              ],
+              "summary": "",
+              "user_id": "mia_li_3668"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "User mia_li_3668 (Gold member) wants JFK to SEA flight on 2024-05-20. Found 2 direct flights: HAT069 (6AM-12PM, $51-239) and HAT083 (1AM-7AM, $87-276)",
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "parameters": {
+                "user_id": "mia_li_3668"
+              },
+              "result": "success",
+              "tool_name": "get_user_details"
+            },
+            {
+              "parameters": {
+                "date": "2024-05-20",
+                "destination": "SEA",
+                "origin": "JFK"
+              },
+              "result": "success",
+              "tool_name": "search_direct_flight"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:01:00Z",
+          "confidence": 0.9,
+          "content": "Present flight options and collect user selection for cabin class and flight",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "cabin": "economy",
+              "flight_selection": "HAT136 + HAT039",
+              "summary": "",
+              "total_cost": 255
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "User selected HAT136 + HAT039 in economy class for $255 total",
+          "started_at": "2024-05-15T15:00:05Z",
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2024-05-15T15:02:00Z",
+          "confidence": 0.9,
+          "content": "Collect passenger information for booking",
+          "depends_on": [],
+          "evidence": [
+            {
+              "count": 1,
+              "dob": "1990-04-05",
+              "passenger": "Mia Li",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-2",
+          "notes": "",
+          "output": "Passenger: Mia Li (DOB: 1990-04-05), traveling alone",
+          "started_at": "2024-05-15T15:01:00Z",
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2024-05-15T15:02:00Z",
+          "confidence": 0.9,
+          "content": "Determine baggage needs and calculate costs",
+          "depends_on": [],
+          "evidence": [
+            {
+              "extra_cost": 0,
+              "free_bags": 3,
+              "summary": "",
+              "total_bags": 3
+            }
+          ],
+          "id": "goal2-3",
+          "notes": "",
+          "output": "3 checked bags requested, all free (Gold member in Economy gets 3 free bags)",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2024-05-15T15:03:00Z",
+          "confidence": 0.9,
+          "content": "Handle payment method selection",
+          "depends_on": [],
+          "evidence": [
+            {
+              "amount": 100,
+              "payment_method": "certificate_4856383",
+              "summary": ""
+            },
+            {
+              "amount": 250,
+              "payment_method": "certificate_7504069",
+              "summary": ""
+            },
+            {
+              "summary": "",
+              "total": 350
+            }
+          ],
+          "id": "goal2-4",
+          "notes": "Remaining $95 not refundable",
+          "output": "User will use both certificates: certificate_4856383 ($100) + certificate_7504069 ($250) = $350 total, $95 not refundable",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2024-05-15T15:02:00Z",
+          "confidence": 0.9,
+          "content": "Offer travel insurance",
+          "depends_on": [],
+          "evidence": [
+            {
+              "cost": 0,
+              "insurance": "no",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-5",
+          "notes": "",
+          "output": "User declined travel insurance",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:04:30Z",
+          "confidence": 1.0,
+          "content": "Execute booking and provide confirmation to user",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "flights": [
+                "HAT136",
+                "HAT039"
+              ],
+              "reservation_id": "HATHAT",
+              "summary": "",
+              "total_cost": 255,
+              "user_id": "mia_li_3668"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "Booking successful! Reservation ID: HATHAT",
+          "started_at": "2024-05-15T15:04:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "parameters": {
+                "destination": "SEA",
+                "flights": [
+                  {
+                    "date": "2024-05-20",
+                    "flight_number": "HAT136"
+                  },
+                  {
+                    "date": "2024-05-20",
+                    "flight_number": "HAT039"
+                  }
+                ],
+                "insurance": "no",
+                "nonfree_baggages": 0,
+                "origin": "JFK",
+                "payment_methods": [
+                  {
+                    "amount": 100,
+                    "payment_id": "certificate_4856383"
+                  },
+                  {
+                    "amount": 155,
+                    "payment_id": "certificate_7504069"
+                  }
+                ],
+                "total_baggages": 3,
+                "user_id": "mia_li_3668"
+              },
+              "result": "success",
+              "tool_name": "book_reservation"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 8,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T22:02:26.475207+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T22:02:42.333271+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "Starting flight booking process for mia_li_3668",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T22:02:54.393604+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T22:03:19.246783+00:00",
+      "changes": [
+        "updated goal2-1",
+        "added goal2-2",
+        "added goal2-3",
+        "added goal2-4",
+        "added goal2-5"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T22:03:35.197845+00:00",
+      "changes": [
+        "updated goal2-2",
+        "updated goal2-3",
+        "updated goal2-5"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-13T22:04:02.299404+00:00",
+      "changes": [
+        "updated goal2-4"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-13T22:04:12.694527+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-13T22:04:27.829549+00:00",
+      "changes": [
+        "updated goal3-1",
+        "final patched"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 8
+    }
+  ],
+  "sample_id": "tau2/20",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "running"
+}

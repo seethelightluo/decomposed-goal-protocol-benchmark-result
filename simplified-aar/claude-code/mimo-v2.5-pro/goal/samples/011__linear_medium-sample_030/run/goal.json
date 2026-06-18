@@ -1,0 +1,156 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_030",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:16:30Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed layer 1 goals, resolved maps_search_places via CLI",
+      "changed_at": "2026-06-12T12:17:30Z",
+      "changes": ["updated goal statuses to done for layer 1", "added evidence and outputs"]
+    },
+    {
+      "revision": 3,
+      "reason": "completed all layers and computed final answer",
+      "changed_at": "2026-06-12T12:18:00Z",
+      "changes": ["completed all goals, computed digital root = 6, submitted answer"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Extract date Nomantu Nkomo-Ralehoko assumed Gauteng MEC for Health and Wellness office",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["fetched Wikipedia page, confirmed 'In office 7 October 2022 – 1 April 2026'"],
+          "tool_calls": ["fetch_webpage(https://en.wikipedia.org/wiki/Nomantu_Nkomo-Ralehoko)"],
+          "output": "7 October 2022",
+          "confidence": 1.0,
+          "notes": "Canonical value confirmed"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Extract number of members of Gauteng Provincial Legislature",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["fetched Government of Gauteng page, found 'unicameral body of 73 members'"],
+          "tool_calls": ["fetch_webpage(https://en.wikipedia.org/wiki/Government_of_Gauteng)"],
+          "output": 73,
+          "confidence": 1.0,
+          "notes": "Canonical value confirmed"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 3: Count parks near Gauteng Provincial Legislature via maps_search_places",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["ran maps_search_places via CLI tool, result returned places array with 1 entry"],
+          "tool_calls": ["maps_search_places({query: 'parks near Gauteng Provincial Legislature'})"],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "poi_count = len(places) = 1"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 6: Geocode 'Government of South Africa' then get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["geocode returned lat=42.4627, lng=6.7834", "elevation returned 810.0"],
+          "tool_calls": ["maps_geocode({address: 'Government of South Africa'})", "maps_elevation({locations: [{latitude: 42.4627, longitude: 6.7834}]})"],
+          "output": 810,
+          "confidence": 1.0,
+          "notes": "elevation = 810.0"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 4: Convert park count to Roman numerals, count characters",
+          "depends_on": ["goal1-3"],
+          "status": "done",
+          "evidence": ["1 in Roman = I, length = 1"],
+          "tool_calls": [],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 5: Convert 73°C to Fahrenheit (73*1.8=131.4, truncate to 131)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["73 * 1.8 = 131.4, int() truncates to 131"],
+          "tool_calls": [],
+          "output": 131,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-3",
+          "content": "Clue 7: Express elevation in binary, count 1-bits",
+          "depends_on": ["goal1-4"],
+          "status": "done",
+          "evidence": ["810 in binary = 0b1100101010, count of 1-bits = 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-4",
+          "content": "Clue 8: Count days between 2022-10-07 and 2026-03-15",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["datetime calculation: (2026-03-15) - (2022-10-07) = 1255 days"],
+          "tool_calls": [],
+          "output": 1255,
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-2", "goal2-1", "goal2-2", "goal2-3", "goal2-4"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 9: digital_root(clue2 + clue5 + clue7 + clue8), submit answer",
+          "depends_on": ["goal1-2", "goal2-1", "goal2-2", "goal2-3", "goal2-4"],
+          "status": "done",
+          "evidence": ["73 + 131 + 5 + 1255 = 1464", "digital_root(1464) = 1+4+6+4 = 15 -> 1+5 = 6"],
+          "tool_calls": ["submit_answer(6)"],
+          "output": 6,
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": 6,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/011__linear_medium-sample_030/answer.txt",
+    "rationale": "Clue2=73, Clue5=131, Clue7=5, Clue8=1255. Sum=1464. Digital root: 1+4+6+4=15, 1+5=6."
+  }
+}

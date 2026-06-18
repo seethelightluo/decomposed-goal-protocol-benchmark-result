@@ -1,0 +1,220 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Neither - both Tom and Bob have 5 commitments on 5/1/2024, so they are tied.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-2"
+    ],
+    "notes": "Tom: 5 events (class, lunch with David, report to Charlie, class, dinner); Bob: 5 events (sleeping, lunch, nap, class, dinner). Counts are equal.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T05:19:55.096765+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Check Bob's calendar commitments on 5/1/2024",
+          "depends_on": [],
+          "evidence": [
+            {
+              "count": 5,
+              "date": "2024-05-01",
+              "summary": "",
+              "user": "Bob"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Bob has 5 commitments on 5/1/2024: sleeping 08:00-11:00, lunch 12:00-13:00, nap 13:00-14:00, class 16:00-18:00, dinner 18:30-19:30",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "action": "list_events",
+              "app": "calendar",
+              "tool_name": "list_events",
+              "username": "Bob"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Check Tom's calendar commitments on 5/1/2024",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "count": 5,
+              "date": "2024-05-01",
+              "summary": "",
+              "user": "Tom"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Tom has 5 commitments on 5/1/2024: class 08:00-11:50, lunch with David 12:30-13:30, report to Charlie 14:00-14:30, class 16:00-18:00, dinner 18:30-19:30",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "Return finish_task action with answer.",
+          "output": "Answer: Neither Tom nor Bob has more commitments on 5/1/2024; both have 5.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2024-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Compare Tom and Bob commitment counts and determine who has more",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "bob_count": 5,
+              "result": "tied",
+              "summary": "",
+              "tom_count": 5
+            }
+          ],
+          "id": "goal3-2",
+          "notes": "Tom: 5 events; Bob: 5 events",
+          "output": "Both Tom and Bob have 5 commitments on 5/1/2024 - they are tied, neither has more.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 9,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T05:18:30.138136+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T05:18:45.640504+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated layer 1 carry_forward",
+        "updated layer 1 exports_to_next_layer"
+      ],
+      "reason": "Refining plan to task: compare Tom and Bob calendar commitments on 5/1/2024",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T05:18:56.597484+00:00",
+      "changes": [
+        "added goal3-2"
+      ],
+      "reason": "Adding comparison goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T05:19:10.928435+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "starting calendar checks",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T05:19:13.047617+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "listing both Tom and Bob calendars",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T05:19:22.938363+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Recorded Tom's 5 commitments on 5/1/2024, now checking Bob",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T05:19:31.558157+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Listing Bob's calendar events for 5/1/2024",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T05:19:52.886308+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal3-2",
+        "updated goal3-1"
+      ],
+      "reason": "Recorded Bob's 5 commitments on 5/1/2024 and compared counts - both Tom and Bob have 5 commitments, so they are tied.",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T05:19:55.096938+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 9
+    }
+  ],
+  "sample_id": "odyssey/1-2/4",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

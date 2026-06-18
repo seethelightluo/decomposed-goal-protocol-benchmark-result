@@ -1,0 +1,162 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Yes",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Thomas Robinson has taken 5 CS courses (CS 101, 102, 103, 104, 105), meeting the minimum requirement of 5 CS courses for transferring to CS major.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T11:00:49.096694+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Understand the task: Read student courses Excel, count CS courses, determine if >= 5 for CS major transfer eligibility",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Task understood - need to find Excel file with student courses",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Locate Excel file in /testbed/data and read student courses to count CS courses",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "summary": "Excel contains 15 courses across 5 terms. CS courses: CS 101 (Winter 2022), CS 102 (Spring 2022), CS 103 (Fall 2022), CS 104 (Winter 2023), CS 105 (Spring 2023)",
+              "type": "excel_data"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Excel file located, need to switch to Excel app to read content",
+          "output": "Read Thomas_Robinson_Course_List.xlsx. Found 5 CS courses: CS 101, CS 102, CS 103, CS 104, CS 105",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "5 CS courses >= 5 required. Answer: Yes",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 7,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T10:59:44.594750+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T10:59:56.271893+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Updated plan to reflect actual task workflow",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T10:59:58.149675+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Switching to shell app to discover the Excel file",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T11:00:03.372334+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "started execution; need to locate Excel file, count CS courses, and answer Yes/No",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T11:00:13.248182+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Found Excel file Thomas_Robinson_Course_List.xlsx, switching to Excel app to read content",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T11:00:46.029649+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Completed analysis: student has 5 CS courses meeting the minimum requirement of 5",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T11:00:49.096858+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Student has 5 CS courses, meeting the >= 5 requirement for CS major transfer.",
+      "revision": 7
+    }
+  ],
+  "sample_id": "odyssey/1-13/1",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

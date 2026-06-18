@@ -1,0 +1,157 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_077",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T19:23:57Z",
+      "changes": ["created layered goal plan with 4 layers"]
+    },
+    {
+      "revision": 2,
+      "reason": "all clues resolved, final answer computed and submitted",
+      "changed_at": "2026-06-12T19:25:00Z",
+      "changes": ["completed all goals, computed final answer 0, submitted"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Extract Tamil Nadu Legislature assembly capacity (seats).",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Wikipedia page confirms Seats = 234 in infobox", "Canonical value 234 confirmed"],
+          "tool_calls": ["fetch_webpage: https://en.wikipedia.org/wiki/Tamil_Nadu_Legislature"],
+          "output": 234,
+          "confidence": 1.0,
+          "notes": "Canonical extraction value used"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Extract Tamil Nadu Legislative Assembly term length in years.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Wikipedia page confirms Term limits = 5 years in infobox", "Canonical value 5 confirmed"],
+          "tool_calls": ["fetch_webpage: https://en.wikipedia.org/wiki/Tamil_Nadu_Legislative_Assembly"],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Canonical extraction value used"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 3: Driving duration in minutes from Government of Tamil Nadu to Tamil Nadu Legislature.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_directions returned duration.minutes_floor = 298"],
+          "tool_calls": ["maps_directions: origin=Government of Tamil Nadu, destination=Tamil Nadu Legislature, mode=driving"],
+          "output": 298,
+          "confidence": 1.0,
+          "notes": "Used AAR map tool per Converted Local Map Clue Hints"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 4: Geocode 'France at the 2024 Summer Paralympics' then get elevation.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=40.7955, lng=10.0691", "maps_elevation returned elevation=136.0"],
+          "tool_calls": ["maps_geocode: address=France at the 2024 Summer Paralympics", "maps_elevation: locations=[{lat:40.7955,lng:10.0691}]"],
+          "output": 136,
+          "confidence": 1.0,
+          "notes": "Used AAR map tools per Converted Local Map Clue Hints"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 5: Convert clue 4 elevation to Roman numerals, count characters.",
+          "depends_on": ["goal1-4"],
+          "status": "done",
+          "evidence": ["136 in Roman numerals = CXXXVI", "CXXXVI has 6 characters"],
+          "tool_calls": [],
+          "output": 6,
+          "confidence": 1.0,
+          "notes": "C=100, XXX=30, VI=6 → CXXXVI = 6 chars"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 6: Convert 234°C by multiplying by 1.8, record whole number result.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["234 * 1.8 = 421.2", "int_value(421.2) = 421"],
+          "tool_calls": [],
+          "output": 421,
+          "confidence": 1.0,
+          "notes": "Truncate toward zero per benchmark convention"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-2"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 7: Sum of digits of clue 6 result (421).",
+          "depends_on": ["goal2-2"],
+          "status": "done",
+          "evidence": ["4 + 2 + 1 = 7"],
+          "tool_calls": [],
+          "output": 7,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal3-2",
+          "content": "Clue 8: Convert 5 metres to yards, report integer value.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["5 * 1.09361 = 5.468 yards", "int_value = 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Not needed for final computation but tracked"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1", "goal3-2"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {
+          "id": "goal4-1",
+          "content": "Clue 9: Compute (clue1 + clue3 + clue6 + clue7) % 10.",
+          "depends_on": ["goal1-1", "goal1-3", "goal2-2", "goal3-1"],
+          "status": "done",
+          "evidence": ["(234 + 298 + 421 + 7) % 10 = 960 % 10 = 0"],
+          "tool_calls": ["submit_answer: answer=0"],
+          "output": 0,
+          "confidence": 1.0,
+          "notes": "Final computation per Canonical Final Computation Hint"
+        }
+      ],
+      "carry_forward": ["goal1-1", "goal1-3", "goal2-2", "goal3-1"],
+      "exports_to_next_layer": []
+    }
+  ],
+  "final": {
+    "answer": "0",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/071__linear_medium-sample_077/answer.txt",
+    "rationale": "(234 + 298 + 421 + 7) % 10 = 960 % 10 = 0"
+  }
+}

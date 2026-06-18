@@ -1,0 +1,181 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Successfully changed outbound flight to HAT266 nonstop and processed $414 refund to gift card",
+    "confidence": 1,
+    "evidence_goal_ids": [
+      "goal3-1"
+    ],
+    "notes": "Flight change completed successfully with refund processed",
+    "status": "submitted",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Understand the customer request and policy constraints.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "reservation": {
+                "cabin": "economy",
+                "current_flights": [
+                  "HAT284 LAS-PHX",
+                  "HAT152 PHX-IAH",
+                  "HAT112 IAH-LAS"
+                ],
+                "id": "1N99U6",
+                "total_baggages": 1
+              },
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": {
+            "policy_constraints": [
+              "User can add but not remove checked bags",
+              "Current booking is economy class (can be modified)"
+            ],
+            "request": "Change outbound LAS-IAH to nonstop flight, remove checked bag"
+          },
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Use official tau2 tools or user interaction to resolve the request.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "payment_methods": "gift_card_5634230 has $67, certificate_9380982 has $100",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": {
+            "available_payment_methods": [
+              "gift_card_5634230: $67",
+              "certificate_9380982: $100"
+            ],
+            "cost_difference": "refund of $414 for 2 passengers",
+            "selected_flight": "HAT266"
+          },
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Confirm flight change details and process update_reservation_flights",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "summary": "",
+              "tool_result": {
+                "flights_updated": true,
+                "refund_amount": -414,
+                "reservation_id": "1N99U6"
+              }
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Need user confirmation before updating reservation",
+          "output": {
+            "all_flights": [
+              "HAT266 (new nonstop)",
+              "HAT112 (unchanged return)"
+            ],
+            "new_flight": "HAT266 LAS-IAH 2024-05-19",
+            "refund_processed": "$414 to gift_card_5634230",
+            "reservation_updated": true
+          },
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 4,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T22:21:48.199968+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T22:22:33.165506+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Updating with gathered information for flight change and baggage removal request",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T22:23:01.504888+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "User selected HAT266, need confirmation for flight change",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T22:23:22.931001+00:00",
+      "changes": [
+        "updated goal3-1",
+        "final patched"
+      ],
+      "reason": "Flight change successfully completed and refund processed",
+      "revision": 4
+    }
+  ],
+  "sample_id": "tau2/30",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "running"
+}

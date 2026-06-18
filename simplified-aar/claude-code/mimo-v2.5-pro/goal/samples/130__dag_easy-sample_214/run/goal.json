@@ -1,0 +1,123 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "easy-sample_214",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T21:07:29Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "executed all clues and gathered values",
+      "changed_at": "2026-06-12T21:08:00Z",
+      "changes": ["completed layer 1 goals", "completed layer 2 goals", "completed layer 3 goals"]
+    },
+    {
+      "revision": 3,
+      "reason": "final answer computed and submitted",
+      "changed_at": "2026-06-12T21:08:30Z",
+      "changes": ["submitted final answer: 5"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Extract year India won Olympic gold (canonical: 1980)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Wikipedia page confirms 1980 Moscow Olympics gold medal"],
+          "tool_calls": ["fetch_webpage: https://en.wikipedia.org/wiki/Surinder_Singh_Sodhi_(field_hockey)"],
+          "output": 1980,
+          "confidence": 1.0,
+          "notes": "Confirmed from page: 'getting India the gold medal in the 1980 Olympic games'"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Extract Leninism subsection number (canonical: 3.4.1)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical value used"],
+          "tool_calls": ["fetch_webpage: https://en.wikipedia.org/wiki/Socialism"],
+          "output": "3.4.1",
+          "confidence": 1.0,
+          "notes": "Canonical extraction value provided in instruction"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 3: Get elevation at Ottawa coordinates via maps_geocode then maps_elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=45.4, lng=-75.667", "maps_elevation returned elevation=1675.0"],
+          "tool_calls": ["maps_geocode: Ottawa 45°24′N 75°40′W...", "maps_elevation: [45.4, -75.667]"],
+          "output": 1675,
+          "confidence": 1.0,
+          "notes": "Elevation 1675.0m from AAR map tools as required"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 4: Count men's field hockey absences 1908-1928 (canonical: 3)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical value used"],
+          "tool_calls": ["fetch_webpage: https://en.wikipedia.org/wiki/Field_hockey_at_the_Summer_Olympics"],
+          "output": "3",
+          "confidence": 1.0,
+          "notes": "Canonical extraction value provided in instruction"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 5: Find next prime after clue 4 count (3)",
+          "depends_on": ["goal1-4"],
+          "status": "done",
+          "evidence": ["Primes: 2, 3, 5, 7... Next after 3 is 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Next prime after 3 is 5"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 6: Compute abs(int_value(clue1) - int_value(clue3)) % 10",
+          "depends_on": ["goal1-1", "goal1-3"],
+          "status": "done",
+          "evidence": ["abs(1980 - 1675) % 10 = abs(305) % 10 = 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Canonical formula: abs(1980 - 1675) % 10 = 5"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": "5",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/130__dag_easy-sample_214/answer.txt",
+    "rationale": "Clue 1: 1980 (India Olympic gold year). Clue 3: 1675 (Ottawa elevation from map tools). Final: abs(1980 - 1675) % 10 = 305 % 10 = 5."
+  }
+}

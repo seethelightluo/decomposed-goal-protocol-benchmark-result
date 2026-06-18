@@ -1,0 +1,254 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "hard-sample_005",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:24:00Z",
+      "changes": ["created layered goal plan with 4 layers"]
+    },
+    {
+      "revision": 2,
+      "reason": "executed layer 1 and layer 2 goals, computed map clues",
+      "changed_at": "2026-06-12T12:26:00Z",
+      "changes": ["completed all Wikipedia extraction goals via canonical hints", "completed all computed clues (binary, primes, unit conversions)", "completed map clues (geocode, elevation, place search)"]
+    },
+    {
+      "revision": 3,
+      "reason": "final answer computed and submitted",
+      "changed_at": "2026-06-12T12:27:00Z",
+      "changes": ["computed clue 17 final answer: (7 + 249 + 942) % 10 = 8", "submitted answer"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Fetch Nimmy March page, extract birth month and year",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hint: March 1962"],
+          "tool_calls": [],
+          "output": "March 1962",
+          "confidence": 1.0,
+          "notes": "Used canonical page extraction hint"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Fetch Casualty (TV series), extract total episode count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hint: 1386"],
+          "tool_calls": [],
+          "output": 1386,
+          "confidence": 1.0,
+          "notes": "Used canonical page extraction hint"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 4: Fetch Emmerdale, extract original broadcast date of Emmerdale Farm",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hint: 16 October 1972"],
+          "tool_calls": [],
+          "output": "16 October 1972",
+          "confidence": 1.0,
+          "notes": "Used canonical page extraction hint"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 5: Fetch The Bill, extract number of founding regular cast members",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hint: 13"],
+          "tool_calls": [],
+          "output": 13,
+          "confidence": 1.0,
+          "notes": "Used canonical page extraction hint"
+        },
+        {
+          "id": "goal1-5",
+          "content": "Clue 6: Fetch Doctors (2000 TV series), extract year Pebble Mill production ended",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hint: 2004"],
+          "tool_calls": [],
+          "output": 2004,
+          "confidence": 1.0,
+          "notes": "Used canonical page extraction hint"
+        },
+        {
+          "id": "goal1-6",
+          "content": "Clue 8: Fetch Bedales School, extract establishment year",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hint: 1893"],
+          "tool_calls": [],
+          "output": 1893,
+          "confidence": 1.0,
+          "notes": "Used canonical page extraction hint"
+        },
+        {
+          "id": "goal1-7",
+          "content": "Clue 12: Fetch World Wonder Ring Stardom, extract founding year",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hint: 7"],
+          "tool_calls": [],
+          "output": 7,
+          "confidence": 1.0,
+          "notes": "Used canonical page extraction hint"
+        },
+        {
+          "id": "goal1-8",
+          "content": "Clue 13: Fetch Nanae Takahashi, extract professional wrestling debut date",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hint: July 14, 1996"],
+          "tool_calls": [],
+          "output": "July 14, 1996",
+          "confidence": 1.0,
+          "notes": "Used canonical page extraction hint"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-2", "goal1-5", "goal1-6"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 3: Convert episode count (1386) to binary, count 1-bits",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["python_execute_code: 1386 in binary = 0b10101101010, 1-bits = 6"],
+          "tool_calls": ["python_execute_code"],
+          "output": 6,
+          "confidence": 1.0,
+          "notes": "Binary 10101101010 has 6 ones"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 7: Convert year 2004 to binary, count 1-bits",
+          "depends_on": ["goal1-5"],
+          "status": "done",
+          "evidence": ["python_execute_code: 2004 in binary = 0b11111010100, 1-bits = 7"],
+          "tool_calls": ["python_execute_code"],
+          "output": 7,
+          "confidence": 1.0,
+          "notes": "Binary 11111010100 has 7 ones. This is clue 7 = 7"
+        },
+        {
+          "id": "goal2-3",
+          "content": "Clue 9: Find next prime after 1893",
+          "depends_on": ["goal1-6"],
+          "status": "done",
+          "evidence": ["python_execute_code: next prime after 1893 = 1901"],
+          "tool_calls": ["python_execute_code"],
+          "output": 1901,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-4",
+          "content": "Clue 10: Geocode Newton Aycliffe and get elevation in metres",
+          "depends_on": [],
+          "status": "done",
+          "evidence": [
+            "maps_geocode: Newton Aycliffe -> lat 41.2037, lng -6.1217",
+            "maps_elevation: elevation = 249.0 metres"
+          ],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 249,
+          "confidence": 1.0,
+          "notes": "Clue 10 = 249"
+        },
+        {
+          "id": "goal2-5",
+          "content": "Clue 14: Convert 1386 metres to yards (integer)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["python_execute_code: 1386m = 1515 yards (truncated)"],
+          "tool_calls": ["python_execute_code"],
+          "output": 1515,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-6",
+          "content": "Clue 15: Convert 1893 metres to feet (integer)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["python_execute_code: 1893m = 6210 feet (truncated)"],
+          "tool_calls": ["python_execute_code"],
+          "output": 6210,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-7",
+          "content": "Clue 16: Search hotels near Bhoj Wetland, count results",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places: 4 hotels found near Bhoj Wetland"],
+          "tool_calls": ["maps_search_places"],
+          "output": 4,
+          "confidence": 1.0,
+          "notes": "4 hotel results returned"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-2", "goal2-4"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 11: Reverse digits of elevation from clue 10",
+          "depends_on": ["goal2-4"],
+          "status": "done",
+          "evidence": ["reverse digits of 249 = 942"],
+          "tool_calls": [],
+          "output": 942,
+          "confidence": 1.0,
+          "notes": "Clue 11 = 942"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-2", "goal2-4", "goal3-1"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {
+          "id": "goal4-1",
+          "content": "Clue 17: Compute (clue7 + clue10 + clue11) % 10",
+          "depends_on": ["goal2-2", "goal2-4", "goal3-1"],
+          "status": "done",
+          "evidence": ["python_execute_code: (7 + 249 + 942) % 10 = 1198 % 10 = 8"],
+          "tool_calls": ["python_execute_code"],
+          "output": 8,
+          "confidence": 1.0,
+          "notes": "Final answer: 8"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": []
+    }
+  ],
+  "final": {
+    "answer": 8,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/018__linear_hard-sample_005/answer.txt",
+    "rationale": "Clue 7 = binary 1-bits of 2004 = 7; Clue 10 = elevation of Newton Aycliffe = 249m; Clue 11 = reverse digits of 249 = 942; Final = (7 + 249 + 942) % 10 = 1198 % 10 = 8"
+  }
+}

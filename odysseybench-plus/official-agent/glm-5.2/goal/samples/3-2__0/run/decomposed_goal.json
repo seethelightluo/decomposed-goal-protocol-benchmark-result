@@ -1,0 +1,158 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Extract data from the PDF financial report (financial_report.pdf)",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Read NVIDIA Q1 FY2024 press release PDF; identified news title, GAAP/Non-GAAP summary, income statement, balance sheet, cash flows, and reconciliation tables.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Generate report.xlsx populated with the extracted financial data (GAAP and Non-GAAP summary tables, news title, and date)",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Continuing GAAP Revenue row: next is Q1 FY23=8288, Q/Q=Up 19%, Y/Y=Down 13%, then remaining GAAP metrics (Gross margin, OpEx, Op income, Net income, EPS) and Non-GAAP table.",
+          "output": null,
+          "started_at": null,
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "args": {
+                "column_idx": 2,
+                "file_path": "/testbed/data/report.xlsx",
+                "row_idx": 5,
+                "text": "7192"
+              },
+              "tool_name": "excel.set_cell"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Analyze the report in report.xlsx (compute/record quarter-over-quarter and year-over-year observations, key takeaways)",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Create summary.docx summarizing the report, using the news title 'NVIDIA Announces Financial Results For First Quarter Fiscal 2024'",
+          "depends_on": [
+            "goal3-1"
+          ],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T21:25:17.998736+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T21:25:24.710005+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Resuming data entry into report.xlsx",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T21:25:32.731253+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Filling GAAP Revenue Q1 FY24 value",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T21:25:57.786286+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Continuing GAAP data entry",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T21:26:20.461428+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Continuing GAAP data entry into report.xlsx",
+      "revision": 5
+    }
+  ],
+  "sample_id": "odyssey/3-2/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {},
+  "state": "running"
+}

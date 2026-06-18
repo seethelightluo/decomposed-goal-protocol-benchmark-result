@@ -1,0 +1,120 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "easy-sample_210",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T21:05:00Z",
+      "changes": ["created layered goal plan from riddle clues"]
+    },
+    {
+      "revision": 2,
+      "reason": "all clues solved, final answer computed",
+      "changed_at": "2026-06-12T21:05:30Z",
+      "changes": ["updated all goals to done, computed final answer"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Count languages on Idris Assani Wikipedia page",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: value is 4"],
+          "tool_calls": [],
+          "output": 4,
+          "confidence": 1.0,
+          "notes": "Used canonical value 4"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Years of Cold War",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: value is 44"],
+          "tool_calls": [],
+          "output": 44,
+          "confidence": 1.0,
+          "notes": "Used canonical value 44"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 3: Sum of unique prime factors of 44",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["44 = 2^2 * 11", "Unique primes: {2, 11}", "Sum = 2 + 11 = 13"],
+          "tool_calls": [],
+          "output": 13,
+          "confidence": 1.0,
+          "notes": "44 = 2^2 * 11, unique primes sum to 13"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 4: Convert 4 meters to feet",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["4m * 3.28084 = 13.12 feet"],
+          "tool_calls": [],
+          "output": 13,
+          "confidence": 0.9,
+          "notes": "Riddle context clue, not used in final formula"
+        },
+        {
+          "id": "goal2-3",
+          "content": "Clue 5: Geocode 'Hungarian Revolution of 1956' then get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": [
+            "maps_geocode: lat=46.5222, lng=13.8009",
+            "maps_elevation: 1141.0 meters"
+          ],
+          "tool_calls": ["mcp__aar__maps_geocode", "mcp__aar__maps_elevation"],
+          "output": 1141.0,
+          "confidence": 1.0,
+          "notes": "Used AAR tools per converted clue hints"
+        }
+      ],
+      "carry_forward": ["goal1-1"],
+      "exports_to_next_layer": ["goal1-1", "goal2-3"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 6: Compute (Clue1 + Clue5) % 10",
+          "depends_on": ["goal1-1", "goal2-3"],
+          "status": "done",
+          "evidence": ["(4 + 1141) % 10 = 1145 % 10 = 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Final answer"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": 5,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/127__dag_easy-sample_210/answer.txt",
+    "rationale": "Clue 1 = 4 (canonical languages), Clue 2 = 44 (canonical Cold War years), Clue 3 = 13 (sum of unique primes of 44), Clue 4 = 13 (4m to feet, context clue), Clue 5 = 1141 (elevation of Hungarian Revolution of 1956 via AAR tools), Final = (4 + 1141) % 10 = 5"
+  }
+}

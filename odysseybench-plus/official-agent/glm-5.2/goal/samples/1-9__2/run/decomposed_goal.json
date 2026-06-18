@@ -1,0 +1,206 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Total salary row (Total, 400000) added at row 5 of salary.xlsx and verified.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T10:13:09.798355+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Find the salary Excel file in /testbed/data",
+          "depends_on": [],
+          "evidence": [
+            {
+              "source": "shell ls",
+              "summary": "",
+              "value": "salary.xlsx in /testbed/data"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "salary.xlsx found at /testbed/data/salary.xlsx",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Read the Excel file to understand its structure and identify the salary column, then calculate total salary for one year and add it after the bottom row with header 'Total'",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "source": "excel read_file",
+              "summary": "salary.xlsx contents",
+              "value": "base=200000, stock=100000, bonus=100000; total=400000"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Total = 200000+100000+100000 = 400000",
+          "output": "Total row added at row 5: (5,1)='Total', (5,2)=400000",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Save the modified Excel file and verify the result",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "source": "excel read_file",
+              "summary": "verification read of salary.xlsx",
+              "value": "row 5 = (Total, 400000)"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "salary.xlsx verified: Total row at row 5 with value 400000",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 10,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T10:10:36.000854+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T10:10:46.065224+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1",
+        "updated layer 1 exports_to_next_layer",
+        "updated layer 2 exports_to_next_layer",
+        "updated layer 3 exports_to_next_layer"
+      ],
+      "reason": "Refined plan to locate, read, and modify the salary Excel file",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T10:10:56.021805+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Starting task: locating the salary Excel file",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T10:11:10.889570+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Found salary.xlsx in /testbed/data; moving to read and modify",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T10:11:36.717744+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Read salary.xlsx: rows are base=200000, stock=100000, bonus=100000; computed total=400000; writing Total row at row 5",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T10:12:48.037232+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Wrote 'Total' header at row 5, column 1; now writing total value 400000 at row 5, column 2",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T10:12:57.118959+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Wrote total 400000 at (5,2); marking goal2-1 done and starting verification",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T10:13:04.844677+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Total row added and verified in salary.xlsx",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T10:13:07.958603+00:00",
+      "changes": [
+        "updated goal3-1",
+        "final patched"
+      ],
+      "reason": "Task complete: Total row added and verified",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T10:13:09.798566+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Task complete: Total row added and verified",
+      "revision": 10
+    }
+  ],
+  "sample_id": "odyssey/1-9/2",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

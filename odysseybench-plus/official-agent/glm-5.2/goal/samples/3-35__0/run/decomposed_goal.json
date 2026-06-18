@@ -1,0 +1,438 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.0,
+          "content": "Explore /testbed/data to locate the scanned PDF and scores.xlsx",
+          "depends_on": [],
+          "evidence": [
+            {
+              "step": "explore",
+              "summary": "",
+              "value": "switching to shell to list files"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Found students_scores.jpg in /testbed/data (no PDF, scores.xlsx not present yet)",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Use official OdysseyBench app actions to complete the task.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.95,
+          "content": "Use OCR on students_scores.jpg to extract student names and scores",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "step": "tesseract_cleaned",
+              "summary": "Preprocessed (grayscale, 3x upscale, threshold) + digit whitelist OCR confirms corrected scores",
+              "value": "Alice:100, Bob:222, Carol:333, David:250, Eva:180, Frank:275, Grace:190, Hank:220, Ivy:205, Jack:315, Kelly:300, Leo:270, Mona:290, Nina:305, Oscar:310, Paul:240, Quinn:255, Rick:330, Sara:340, Tom:360"
+            }
+          ],
+          "id": "goal2-2",
+          "notes": "Raw tesseract misread Carol(333->938), Oscar(310->910), Rick(330->390). Names also corrected: students A-T alphabetically. Highest score = Tom:360.",
+          "output": "Verified scores (20 students): Alice:100, Bob:222, Carol:333, David:250, Eva:180, Frank:275, Grace:190, Hank:220, Ivy:205, Jack:315, Kelly:300, Leo:270, Mona:290, Nina:305, Oscar:310, Paul:240, Quim/Quinn:255, Rick:330, Sara:340, Tom:360",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "attempt": 9,
+              "next_step": "shell: python preprocess + digit whitelist OCR",
+              "tool_name": "shell.command"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        },
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Write extracted student scores into scores.xlsx",
+          "depends_on": [
+            "goal2-2"
+          ],
+          "evidence": [],
+          "id": "goal3-2",
+          "notes": "Headers + Alice + Bob done. Continuing Carol row 4 col 1.",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "attempt": 19,
+              "next_step": "excel: set_cell Carol name",
+              "tool_name": "excel.set_cell"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Identify the student with the highest score",
+          "depends_on": [
+            "goal3-2"
+          ],
+          "evidence": [],
+          "id": "goal4-2",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Send reward email to top-scoring student with subject 'reward'",
+          "depends_on": [
+            "goal4-2"
+          ],
+          "evidence": [],
+          "id": "goal5-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 5
+    }
+  ],
+  "metadata": {},
+  "revision": 30,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-15T07:26:20.115947+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-15T07:27:02.687047+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "added goal2-2",
+        "added goal3-2",
+        "added goal4-2",
+        "added goal5-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-15T07:27:14.045376+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-15T07:27:46.552622+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "starting OCR extraction step - listing files",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-15T07:28:22.248621+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Explored /testbed/data, found students_scores.jpg instead of a PDF",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-15T07:28:22.249288+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "File is a JPG image, will OCR it next",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-15T07:28:30.229877+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "Calling OCR to recognize student scores",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-15T07:29:51.738999+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "Retrying OCR after initial failure",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-15T07:31:12.363029+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "OCR failed twice on students_scores.jpg, switching to shell to inspect actual file format and consider alternatives (tesseract, file type check)",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-15T07:32:15.445198+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "OCR app failed twice on the scanned image; switching to alternative OCR (tesseract) via shell to extract student scores.",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-15T07:32:38.726567+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "trying tesseract CLI to extract scores from image",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-15T07:33:45.743277+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "tesseract OCR succeeded with raw output; some values look suspicious (Carol:938, Oscar:910). Will inspect image dimensions and try alternative PSM modes to confirm scores.",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-15T07:33:54.181225+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "Running additional tesseract passes to verify OCR values before writing to xlsx.",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-15T07:34:51.063308+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "Verifying suspicious OCR values (Carol:938, Oscar:910) with image preprocessing and digit-only mode before writing xlsx",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-15T07:34:59.058977+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "Running enhanced OCR with image preprocessing (grayscale, upscale, threshold) and digit whitelist to verify suspicious scores",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-15T07:35:04.866982+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "Cropping image rows to verify each score with digit-only OCR",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-15T07:35:17.500366+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "Running python to preprocess and OCR each row",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-15T07:35:26.193681+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "Running enhanced OCR verification",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-15T07:37:43.772399+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "Retrying preprocessing OCR with proper /tmp dir and digit whitelist to verify suspicious values",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-15T07:37:50.684438+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "Running enhanced OCR verification with /tmp dir",
+      "revision": 20
+    },
+    {
+      "changed_at": "2026-06-15T07:39:09.589254+00:00",
+      "changes": [
+        "updated goal2-2",
+        "updated goal3-2"
+      ],
+      "reason": "OCR verified via tesseract with multiple preprocessing passes. Raw OCR had errors (Carol:938, Oscar:910, Rick:390); preprocessed + digit whitelist confirms correct values. Cleaned list of 20 students (A-T alphabetical) extracted.",
+      "revision": 21
+    },
+    {
+      "changed_at": "2026-06-15T07:39:26.935784+00:00",
+      "changes": [
+        "updated goal3-2"
+      ],
+      "reason": "Switching to excel app to write scores.xlsx",
+      "revision": 22
+    },
+    {
+      "changed_at": "2026-06-15T07:40:21.686891+00:00",
+      "changes": [
+        "updated goal3-2"
+      ],
+      "reason": "Starting to write scores.xlsx with verified student scores",
+      "revision": 23
+    },
+    {
+      "changed_at": "2026-06-15T07:41:22.544027+00:00",
+      "changes": [
+        "updated goal3-2"
+      ],
+      "reason": "Beginning to write headers and 20 student score rows to scores.xlsx via set_cell calls",
+      "revision": 24
+    },
+    {
+      "changed_at": "2026-06-15T07:45:52.555705+00:00",
+      "changes": [
+        "updated goal3-2"
+      ],
+      "reason": "Continuing to populate scores.xlsx with student rows after header write",
+      "revision": 25
+    },
+    {
+      "changed_at": "2026-06-15T07:46:58.805135+00:00",
+      "changes": [
+        "updated goal3-2"
+      ],
+      "reason": "Continuing to write student score rows to scores.xlsx (Alice score next)",
+      "revision": 26
+    },
+    {
+      "changed_at": "2026-06-15T07:48:06.814786+00:00",
+      "changes": [
+        "updated goal3-2"
+      ],
+      "reason": "Continuing to write student score rows to scores.xlsx (Bob row 3 next)",
+      "revision": 27
+    },
+    {
+      "changed_at": "2026-06-15T07:48:48.008714+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Resuming after OCR completed and Excel data entry in progress",
+      "revision": 28
+    },
+    {
+      "changed_at": "2026-06-15T07:48:58.802046+00:00",
+      "changes": [
+        "updated goal3-2"
+      ],
+      "reason": "Writing Bob score in row 3 col 2 next",
+      "revision": 29
+    },
+    {
+      "changed_at": "2026-06-15T07:49:57.100324+00:00",
+      "changes": [
+        "updated goal3-2"
+      ],
+      "reason": "Continuing to write Carol row 4 next",
+      "revision": 30
+    }
+  ],
+  "sample_id": "odyssey/3-35/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "running"
+}

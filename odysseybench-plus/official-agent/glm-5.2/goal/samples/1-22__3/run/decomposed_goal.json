@@ -1,0 +1,142 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "no",
+    "confidence": 0.9,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal3-1"
+    ],
+    "notes": "No emails found for Bob (mailbox owner name). No scholarship approval email exists to confirm approval.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T12:24:16.729739+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2022-11-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Switch to email app and list emails to find scholarship application status emails",
+          "depends_on": [],
+          "evidence": [
+            {
+              "result": "No emails found for Bob.",
+              "summary": "",
+              "tool": "email.list_emails",
+              "username": "Bob"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "list_emails(username='Bob') returned 'No emails found for Bob.'",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2022-11-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Read the relevant scholarship email(s) to determine approval status",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "No emails exist to read; cannot find scholarship approval email.",
+          "output": null,
+          "started_at": null,
+          "status": "skipped",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2022-11-01T10:00:00Z",
+          "confidence": 0.9,
+          "content": "Determine if scholarship application is approved and report yes or no",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "No scholarship approval email found in Bob's mailbox. Application is not confirmed as approved -> no.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 4,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T12:23:30.447066+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T12:23:38.547763+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Updated plan to task-specific goals: check emails for scholarship application approval status",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T12:24:11.257918+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Listed emails for Bob (mailbox owner name) — no emails found, so no scholarship email to read.",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T12:24:16.729913+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "No scholarship approval email found in Bob's mailbox.",
+      "revision": 4
+    }
+  ],
+  "sample_id": "odyssey/1-22/3",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

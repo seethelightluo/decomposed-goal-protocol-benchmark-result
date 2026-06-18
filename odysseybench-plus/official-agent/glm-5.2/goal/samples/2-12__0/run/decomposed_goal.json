@@ -1,0 +1,236 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Meeting agenda successfully extracted from meeting_agenda.pdf (OCR on PNG failed, used pdf read_file as fallback) and a calendar event 'Financial Meeting Agenda' was created for Alice on 2020-09-09 11:00-12:00.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T15:09:41.134496+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:01:00",
+          "confidence": 1.0,
+          "content": "List /testbed/data directory to locate the handwritten meeting agenda image file(s)",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "meeting_agenda.pdf located in /testbed/data",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [
+        "goal1-1"
+      ],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:02:00",
+          "confidence": 1.0,
+          "content": "Use OCR app to scan handwritten notes and convert to text",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "content": "Full agenda extracted from meeting_agenda.pdf",
+              "source": "pdf.read_file",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "OCR recognize_file failed on PNG. Trying pdf read_file as alternative text extraction.",
+          "output": "FINANCIAL MEETING AGENDA, Sept 9, 11:00am; items: 11:00 Welcome, 11:05 Fiscal year review, 11:15 Vote on new secretary, 11:20 Discuss advisory committees, 11:30 Vote on budget, 11:40 Break, 11:45 New Business",
+          "started_at": "2020-05-01T10:01:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [
+        "goal2-1"
+      ],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:03:00",
+          "confidence": 1.0,
+          "content": "Parse OCR output, then add the extracted meeting event(s) to Alice's calendar",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "source": "calendar.create_event",
+              "summary": "Successfully created event in Alice's calendar"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Event successfully created for the Financial Meeting Agenda",
+          "output": "Calendar event 'Financial Meeting Agenda' created for Alice on 2020-09-09 11:00-12:00",
+          "started_at": "2020-05-01T10:02:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 14,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T15:03:32.652750+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T15:03:48.453656+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1",
+        "updated layer 1 carry_forward",
+        "updated layer 1 exports_to_next_layer",
+        "updated layer 2 carry_forward",
+        "updated layer 2 exports_to_next_layer",
+        "updated layer 3 carry_forward",
+        "updated layer 3 exports_to_next_layer"
+      ],
+      "reason": "Replace generic plan with task-specific plan for OCR + calendar workflow",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T15:03:50.936459+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Begin searching for notes files in /testbed/data",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T15:04:26.434948+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Found meeting_agenda.pdf; mark G1 done, begin PDF to image conversion",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T15:04:57.236110+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T15:05:52.420062+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed on PNG; switching to shell to inspect image file and explore alternative conversion/OCR approaches",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T15:05:58.862513+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Continuing task; need to switch to shell to inspect image file after OCR failure",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T15:06:30.268038+00:00",
+      "changes": [
+        "state set to running"
+      ],
+      "reason": "Revert premature finalization; task is not complete. OCR failed on PNG, will try pdf read_file as alternative to extract handwritten notes text.",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T15:06:55.483215+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Try pdf read_file as alternative after OCR failure",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T15:07:58.299685+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "PDF read_file successfully extracted agenda text; mark g2-1 done, begin calendar entry creation",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T15:08:04.217729+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Switch to calendar app to add the September 9 meeting agenda events",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T15:09:21.487033+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Beginning calendar event creation for the extracted meeting agenda",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T15:09:37.871205+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Calendar event successfully created for Alice; task complete",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-14T15:09:41.134668+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Task complete: scanned notes, extracted text, and added the meeting event to Alice's calendar",
+      "revision": 14
+    }
+  ],
+  "sample_id": "odyssey/2-12/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

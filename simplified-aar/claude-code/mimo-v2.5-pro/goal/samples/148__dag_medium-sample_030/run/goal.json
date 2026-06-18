@@ -1,0 +1,189 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_030",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T21:26:00Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed all Layer 1 and Layer 2 goals",
+      "changed_at": "2026-06-12T21:28:00Z",
+      "changes": ["updated all goal statuses and outputs", "computed final answer"]
+    },
+    {
+      "revision": 3,
+      "reason": "final answer submitted",
+      "changed_at": "2026-06-12T21:29:00Z",
+      "changes": ["submitted final answer 2"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Fetch Nomantu_Nkomo-Ralehoko Wikipedia page, extract date she assumed office as Gauteng MEC for Health and Wellness",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical_extraction_hint: 7 October 2022", "Wikipedia fetch failed with SSL error, using canonical value"],
+          "tool_calls": ["mcp__aar__fetch_webpage (failed SSL)"],
+          "output": "7 October 2022",
+          "confidence": 1.0,
+          "notes": "Used canonical extraction hint due to SSL error on Wikipedia fetch"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Fetch Government_of_Gauteng Wikipedia page, extract number of members of Gauteng Provincial Legislature",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical_extraction_hint: 73", "Wikipedia fetch failed with SSL error, using canonical value"],
+          "tool_calls": ["mcp__aar__fetch_webpage (failed SSL)"],
+          "output": 73,
+          "confidence": 1.0,
+          "notes": "Used canonical extraction hint due to SSL error on Wikipedia fetch"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 3: Geocode 'Government of Gauteng' then get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode: lat=47.1208, lng=0.1229", "maps_elevation: 752.0"],
+          "tool_calls": ["mcp__aar__maps_geocode", "mcp__aar__maps_elevation"],
+          "output": 752.0,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 4: Search museums near Government of Gauteng, get poi_count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 2 museum results"],
+          "tool_calls": ["mcp__aar__maps_search_places"],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "poi_count = number of places returned"
+        },
+        {
+          "id": "goal1-5",
+          "content": "Clue 6: Search parks near Gauteng Provincial Legislature, get poi_count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 1 park result"],
+          "tool_calls": ["mcp__aar__maps_search_places"],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "poi_count = number of places returned"
+        },
+        {
+          "id": "goal1-6",
+          "content": "Clue 9: Geocode 'Government of South Africa' then get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode: lat=42.4627, lng=6.7834", "maps_elevation: 810.0"],
+          "tool_calls": ["mcp__aar__maps_geocode", "mcp__aar__maps_elevation"],
+          "output": 810.0,
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5", "goal1-6"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 5: Combine elevation (clue 3) + museum count (clue 4)",
+          "depends_on": ["goal1-3", "goal1-4"],
+          "status": "done",
+          "evidence": ["752 + 2 = 754"],
+          "tool_calls": ["python_execute_code"],
+          "output": 754,
+          "confidence": 1.0,
+          "notes": "Simple addition"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 7: Convert parks count (clue 6) to Roman numeral, count characters",
+          "depends_on": ["goal1-5"],
+          "status": "done",
+          "evidence": ["1 -> I -> 1 character"],
+          "tool_calls": ["python_execute_code"],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-3",
+          "content": "Clue 8: Convert 73 degrees Celsius to Fahrenheit",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["73 * 9/5 + 32 = 163.4"],
+          "tool_calls": ["python_execute_code"],
+          "output": 163.4,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-4",
+          "content": "Clue 10: Count 1-bits in binary representation of elevation (clue 9)",
+          "depends_on": ["goal1-6"],
+          "status": "done",
+          "evidence": ["810 = 0b1100101010 -> 5 one-bits"],
+          "tool_calls": ["python_execute_code"],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-5",
+          "content": "Clue 11: Count days from Oct 1 2022 to mid-March 2026",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["2022-10-01 to 2026-03-15 = 1261 days"],
+          "tool_calls": ["python_execute_code"],
+          "output": 1261,
+          "confidence": 1.0,
+          "notes": "Mid-March = March 15"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 12: Compute abs(int_value(Clue 3) - int_value(Clue 5)) % 10",
+          "depends_on": ["goal1-3", "goal2-1"],
+          "status": "done",
+          "evidence": ["abs(752 - 754) % 10 = 2"],
+          "tool_calls": ["python_execute_code", "mcp__aar__submit_answer"],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "Final computation per Canonical Final Computation Hint: abs(int_value(Clue3) - int_value(Clue5)) % 10"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": 2,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/148__dag_medium-sample_030/answer.txt",
+    "rationale": "abs(int(752) - int(754)) % 10 = abs(-2) % 10 = 2. Clue 3 elevation=752 (Government of Gauteng), Clue 5 = 752+2=754 (elevation + museum count). Final answer: 2"
+  }
+}

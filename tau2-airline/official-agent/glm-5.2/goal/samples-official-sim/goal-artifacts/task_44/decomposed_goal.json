@@ -1,0 +1,265 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.95,
+          "content": "Retrieve user account details and all reservations for user ID sophia_silva_7557",
+          "depends_on": [],
+          "evidence": [
+            {
+              "output": {
+                "membership": "regular",
+                "name": {
+                  "first_name": "Sophia",
+                  "last_name": "Silva"
+                },
+                "payment_methods": {
+                  "certificate_3887113": {
+                    "amount": 150
+                  },
+                  "certificate_8045380": {
+                    "amount": 500
+                  },
+                  "credit_card_4196779": {
+                    "brand": "visa",
+                    "last_four": "7238"
+                  },
+                  "gift_card_5094406": {
+                    "amount": 274
+                  }
+                },
+                "reservations": [
+                  "NM1VX1",
+                  "KC18K6",
+                  "S61CZX",
+                  "H8Q05L",
+                  "WUNA5K"
+                ],
+                "user_id": "sophia_silva_7557"
+              },
+              "summary": "",
+              "tool": "get_user_details"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "User is regular member with various payment methods available",
+          "output": "User has 5 reservations: NM1VX1, KC18K6, S61CZX, H8Q05L, WUNA5K",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.95,
+          "content": "Get detailed information for each of the 5 reservations to analyze flight durations and determine cancellation/upgrade options",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "output": {
+                "reservations": [
+                  {
+                    "cabin": "basic_economy",
+                    "dates": "May 25-27",
+                    "id": "NM1VX1",
+                    "insurance": "yes",
+                    "type": "round_trip MSP-EWR"
+                  },
+                  {
+                    "cabin": "basic_economy",
+                    "dates": "May 21",
+                    "id": "KC18K6",
+                    "insurance": "yes",
+                    "type": "one_way MSP-CLT via EWR"
+                  },
+                  {
+                    "cabin": "economy",
+                    "dates": "May 23-25",
+                    "id": "S61CZX",
+                    "insurance": "yes",
+                    "type": "round_trip LAX-CLT via EWR"
+                  },
+                  {
+                    "cabin": "basic_economy",
+                    "dates": "May 24",
+                    "id": "H8Q05L",
+                    "insurance": "yes",
+                    "type": "one_way JFK-ATL"
+                  },
+                  {
+                    "cabin": "economy",
+                    "dates": "May 10-11",
+                    "id": "WUNA5K",
+                    "insurance": "no",
+                    "note": "PAST RESERVATION",
+                    "type": "round_trip ORD-PHL"
+                  }
+                ]
+              },
+              "summary": "",
+              "tool": "get_reservation_details"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Need to get flight details for duration analysis",
+          "output": "5 reservations analyzed, WUNA5K is past (May 10-11), others are upcoming",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.95,
+          "content": "Present findings to user and help them decide on cancellations or upgrades",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "output": {
+                "results": [
+                  {
+                    "category": "UPGRADE_CONSIDERATION",
+                    "flights": [
+                      "HAT300 MSP-EWR 3hrs",
+                      "HAT208 EWR-MSP 3hrs"
+                    ],
+                    "reservation": "NM1VX1",
+                    "total_duration": "3 hours each way"
+                  },
+                  {
+                    "category": "CANCEL",
+                    "flights": [
+                      "HAT300 MSP-EWR 3hrs",
+                      "HAT215 EWR-CLT 2hrs"
+                    ],
+                    "reservation": "KC18K6",
+                    "total_duration": "7 hours total (including layover)"
+                  },
+                  {
+                    "category": "CANCEL",
+                    "flights": [
+                      "HAT228 LAX-EWR 5.5hrs"
+                    ],
+                    "reservation": "S61CZX",
+                    "total_duration": "5.5+ hours"
+                  },
+                  {
+                    "category": "UPGRADE_CONSIDERATION",
+                    "flights": [
+                      "HAT268 JFK-ATL 2.5hrs"
+                    ],
+                    "reservation": "H8Q05L",
+                    "total_duration": "2.5 hours"
+                  },
+                  {
+                    "category": "COMPLETED",
+                    "reservation": "WUNA5K",
+                    "status": "PAST_RESERVATION"
+                  }
+                ]
+              },
+              "summary": "",
+              "tool": "flight_duration_analysis"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "KC18K6 and S61CZX need cancellation due to >4hr flights, NM1VX1 and H8Q05L qualify for upgrade consideration",
+          "output": "Analysis complete: 2 reservations for cancellation, 2 for upgrade consideration",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T22:43:18.803547+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T22:43:35.327950+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "Starting work on retrieving user account details",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T22:43:41.045423+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Completed user details retrieval, now need to analyze individual reservations",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T22:43:54.856598+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Completed reservation analysis, ready to present findings to user",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T22:44:37.865058+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Completed flight duration analysis and categorized reservations according to user criteria",
+      "revision": 5
+    }
+  ],
+  "sample_id": "tau2/44",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "running"
+}

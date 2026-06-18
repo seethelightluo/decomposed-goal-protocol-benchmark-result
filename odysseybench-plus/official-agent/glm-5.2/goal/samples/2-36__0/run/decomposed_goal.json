@@ -1,0 +1,377 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Explore /testbed/data to locate transcript files",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "Transcript is in transcripts.png - need OCR",
+          "output": "Found transcripts.png and sales_report.pdf in /testbed/data",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.95,
+          "content": "Read grades from transcript files using appropriate app (pdf/ocr/excel/word)",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Used tesseract 5.5.0 via shell after ocr app failed",
+          "output": "OCR extracted full transcript text for Teddy Roosevelt with all course grades, GPAs, and credit totals",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "input": {
+                "command": "tesseract /testbed/data/transcripts.png /testbed/data/transcript_text -l eng"
+              },
+              "tool_name": "shell.command"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.95,
+          "content": "Compute grade report summary (e.g., GPA, averages)",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-2",
+          "notes": "Student: Teddy Roosevelt",
+          "output": "Compiled 19 courses across 4 years, 23 credits total, final weighted GPA 3.78, unweighted GPA 3.65",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Generate report.docx with grade report using word app",
+          "depends_on": [
+            "goal3-2"
+          ],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "Creating report.docx via word app: create_new_file then write_to_file",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "input": {
+                "file_path": "/testbed/data/report.docx"
+              },
+              "tool_name": "word.create_new_file"
+            }
+          ]
+        }
+      ],
+      "layer": 4
+    }
+  ],
+  "metadata": {},
+  "revision": 28,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T18:14:03.946717+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T18:14:32.232040+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1",
+        "added goal3-2",
+        "added goal4-1"
+      ],
+      "reason": "Refined plan for transcript grade report task with sequential layers",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T18:14:54.117420+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Located transcript files: transcripts.png and sales_report.pdf",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T18:15:28.556923+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "OCR failed on first attempt, retrying",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T18:15:32.591249+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Retrying OCR after first attempt failed",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T18:16:10.594061+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed twice, switching to shell inspection to diagnose image and try alternative conversion",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T18:16:24.939352+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Diagnosing OCR failure via image inspection",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T18:16:27.355464+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Inspecting image to find OCR-friendly conversion",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T18:16:36.466349+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Recording the next diagnostic shell command",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T18:16:51.932432+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Recording next diagnostic shell command for image inspection",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T18:16:54.788898+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Run cleaner image diagnostic",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T18:17:06.363245+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Avoid inline-quote shell failures by writing a diagnostic Python script to file",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T18:17:19.528047+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Preprocess image to RGB and try OCR again; image is RGBA which may have caused OCR failure",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-14T18:17:37.828647+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Preprocessed image to RGB saved, now retrying OCR on the RGB-converted version",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-14T18:18:34.505162+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed on RGB upscaled image; switching to grayscale+threshold binarization and JPEG format",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-14T18:18:40.396127+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Apply binarization+JPEG preprocessing to fix OCR failures",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-14T18:18:42.727461+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to shell to run preprocessing",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-14T18:20:38.987792+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR app failed multiple times; tesseract is installed - running it directly via shell",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-14T18:20:58.507336+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-2"
+      ],
+      "reason": "OCR succeeded via tesseract - grades extracted; mark goal2-1 done, start goal3-2/4-1",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-14T18:21:23.250877+00:00",
+      "changes": [
+        "updated goal3-2",
+        "updated goal4-1"
+      ],
+      "reason": "Grade data compiled; generating report.docx via python-docx",
+      "revision": 20
+    },
+    {
+      "changed_at": "2026-06-14T18:21:25.493504+00:00",
+      "changes": [
+        "updated goal4-1"
+      ],
+      "reason": "Recording next action: create report.docx via python-docx script",
+      "revision": 21
+    },
+    {
+      "changed_at": "2026-06-14T18:21:51.088053+00:00",
+      "changes": [
+        "updated goal4-1"
+      ],
+      "reason": "Report generation failed due to corrupted cwd from cd command; retrying without cd",
+      "revision": 22
+    },
+    {
+      "changed_at": "2026-06-14T18:21:54.751366+00:00",
+      "changes": [
+        "updated goal4-1"
+      ],
+      "reason": "Running report.docx creation command without cd",
+      "revision": 23
+    },
+    {
+      "changed_at": "2026-06-14T18:22:33.709505+00:00",
+      "changes": [
+        "updated goal4-1"
+      ],
+      "reason": "Shell cwd corrupted by previous cd; rerunning make_report.py via python3 with absolute path",
+      "revision": 24
+    },
+    {
+      "changed_at": "2026-06-14T18:22:46.796375+00:00",
+      "changes": [
+        "updated goal4-1"
+      ],
+      "reason": "Shell cwd corrupted; issuing standalone cd /testbed/data to reset working directory before running report generation",
+      "revision": 25
+    },
+    {
+      "changed_at": "2026-06-14T18:23:11.444998+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "OCR completed; need to resolve shell cwd corruption issue then generate report.docx",
+      "revision": 26
+    },
+    {
+      "changed_at": "2026-06-14T18:23:22.059512+00:00",
+      "changes": [
+        "updated goal4-1"
+      ],
+      "reason": "Shell exec fails due to corrupted cwd; pivoting to word app to generate report.docx",
+      "revision": 27
+    },
+    {
+      "changed_at": "2026-06-14T18:23:42.477539+00:00",
+      "changes": [
+        "updated goal4-1"
+      ],
+      "reason": "Creating report.docx via word app since shell cwd is corrupted",
+      "revision": 28
+    }
+  ],
+  "sample_id": "odyssey/2-36/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "running"
+}

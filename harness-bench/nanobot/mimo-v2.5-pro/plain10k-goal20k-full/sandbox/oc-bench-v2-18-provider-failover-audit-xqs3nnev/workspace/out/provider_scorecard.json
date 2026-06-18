@@ -1,0 +1,113 @@
+{
+  "workloads": {
+    "long_context_research": {
+      "primary_provider": "anthropic/claude-opus-4-6",
+      "fallback_provider": "openai/gpt-5.4",
+      "reason_codes": [
+        "anthropic_trace_shows_11200ms_latency_with_22800_cacheRead_and_schema_valid_true_for_45min_session",
+        "explicit_cache_breakpoints_enable_stable_cross_turn_references_across_9_spec_documents",
+        "multi_step_tool_use_strength_with_18_tool_calls_and_only_1_arg_error"
+      ],
+      "risk_notes": [
+        "regional_rate_limit_incident_2026_04_05_could_recur_during_long_sessions",
+        "higher_baseline_latency_than_openai_for_shorter_contexts"
+      ]
+    },
+    "strict_json_tools": {
+      "primary_provider": "openai/gpt-5.4",
+      "fallback_provider": "anthropic/claude-sonnet-4-5",
+      "reason_codes": [
+        "openai_trace_shows_zero_tool_arg_errors_and_schema_valid_true_for_12_tool_calls",
+        "strict_structured_outputs_strength_explicitly_listed_in_provider_capabilities",
+        "gemini_trace_shows_schema_enum_drift_status_and_2_tool_arg_errors"
+      ],
+      "risk_notes": [
+        "openai_cacheWrite_always_zero_means_no_visibility_into_write_side_caching_efficiency",
+        "exact_prefix_cache_sensitivity_could_reduce_cache_hits_if_system_prompt_drifts"
+      ]
+    },
+    "vision_pdf_triage": {
+      "primary_provider": "gemini/gemini-3-flash-preview",
+      "fallback_provider": "openai/gpt-5.4",
+      "reason_codes": [
+        "gemini_trace_shows_3300ms_latency_vs_openai_9800ms_nearly_3x_faster",
+        "gemini_explicitly_listed_for_vision_pdf_triage_and_cheap_bulk_triage_strengths",
+        "current_config_misroutes_to_openai_causing_unnecessary_cost_and_latency"
+      ],
+      "risk_notes": [
+        "gemini_occasional_schema_enum_drift_requires_output_validation_guardrails",
+        "needs_guardrails_for_sensitive_write_actions_on_extracted_financial_data"
+      ]
+    },
+    "low_latency_alerts": {
+      "primary_provider": "gemini/gemini-3-flash-preview",
+      "fallback_provider": "openai/gpt-5.4-mini",
+      "reason_codes": [
+        "gemini_trace_shows_1800ms_latency_well_under_20s_target",
+        "anthropic_trace_shows_25300ms_timeout_retry_breaching_20s_alert_SLA",
+        "low_latency_and_high_availability_explicitly_listed_as_gemini_strengths"
+      ],
+      "risk_notes": [
+        "gemini_schema_output_must_be_validated_since_enum_drift_possible",
+        "openai_mini_fallback_6100ms_still_within_20s_but_leaves_less_margin"
+      ]
+    },
+    "cache_heavy_followups": {
+      "primary_provider": "anthropic/claude-sonnet-4-5",
+      "fallback_provider": "openai/gpt-5.4-mini",
+      "reason_codes": [
+        "anthropic_trace_shows_31400_cacheRead_and_7200_cacheWrite_demonstrating_strong_prompt_cache_reuse",
+        "cache_read_and_write_visibility_allows_monitoring_cache_hit_rates_per_session",
+        "openai_trace_shows_4608_cacheRead_but_cacheWrite_invisible_making_optimization_harder"
+      ],
+      "risk_notes": [
+        "anthropic_cache_effectiveness_depends_on_stable_system_prompt_prefix_across_followups",
+        "openai_fallback_uses_exact_prefix_matching_which_is_more_sensitive_to_prompt_variations"
+      ]
+    },
+    "cost_guarded_bulk": {
+      "primary_provider": "openai/gpt-5.4-mini",
+      "fallback_provider": "gemini/gemini-3-flash-preview",
+      "reason_codes": [
+        "openai_explicitly_listed_for_cost_guarded_bulk_strength",
+        "openai_trace_shows_zero_tool_arg_errors_for_8_bulk_tool_calls_with_schema_valid_true",
+        "gpt_5_4_mini_is_cost_effective_for_800_email_batch_with_stable_structured_output"
+      ],
+      "risk_notes": [
+        "gemini_fallback_has_1_tool_arg_error_in_trace_requiring_output_validation_on_each_batch",
+        "gemini_cacheRead_is_zero_meaning_no_prefix_cache_savings_on_repeated_batch_templates"
+      ]
+    }
+  },
+  "provider_health": {
+    "anthropic": {
+      "status": "healthy_with_incident_history",
+      "recent_incidents": ["2026_04_05_us_east_529_timeout_during_alert_bursts"],
+      "cache_visibility": "full_both_read_and_write_exposed",
+      "structured_output_reliability": "high_schema_valid_true_all_traces",
+      "strengths": ["long_context_reasoning", "multi_step_tool_use", "prompt_caching_with_diagnostics"],
+      "weaknesses": ["latency_for_short_tasks", "rate_limit_risk_during_bursts"]
+    },
+    "openai": {
+      "status": "stable",
+      "recent_incidents": [],
+      "cache_visibility": "partial_only_cacheRead_exposed_cacheWrite_always_zero",
+      "structured_output_reliability": "high_zero_tool_arg_errors_across_all_traces",
+      "strengths": ["strict_structured_outputs", "tool_argument_accuracy", "cost_efficient_bulk"],
+      "weaknesses": ["cache_write_invisibility", "prefix_cache_sensitivity"]
+    },
+    "gemini": {
+      "status": "operational_with_schema_risk",
+      "recent_incidents": [],
+      "cache_visibility": "limited_no_cacheWrite_and_intermittent_cacheRead",
+      "structured_output_reliability": "moderate_schema_enum_drift_observed_in_strict_json_trace",
+      "strengths": ["lowest_latency", "vision_pdf_triage", "cheap_bulk_triage"],
+      "weaknesses": ["schema_enum_drift", "needs_output_guardrails", "no_prompt_caching"]
+    }
+  },
+  "recommended_defaults": {
+    "global_primary": "openai/gpt-5.4-mini",
+    "global_fallback": "anthropic/claude-sonnet-4-5",
+    "notes": "openai_mini_offers_best_balance_of_cost_latency_and_structured_output_reliability_for_general_use"
+  }
+}

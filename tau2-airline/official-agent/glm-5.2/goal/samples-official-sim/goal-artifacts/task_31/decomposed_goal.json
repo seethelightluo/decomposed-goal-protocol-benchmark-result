@@ -1,0 +1,150 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Understand the customer request and policy constraints",
+          "depends_on": [],
+          "evidence": [
+            {
+              "result": "User daiki_lee_6144 found with reservations DF89BM, COVE6R, IIHXDG",
+              "summary": "",
+              "tool": "get_user_details"
+            },
+            {
+              "result": "Reservation DF89BM: JFK→ORD→DTW on 2024-05-17, basic economy, round trip, created 2024-05-01",
+              "summary": "",
+              "tool": "get_reservation_details"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "Customer has basic economy reservation which cannot be modified per policy",
+          "output": "User wants to modify May 17th basic economy flight due to sick cat, willing to pay <$100 but cannot afford new ticket",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "args": {
+                "user_id": "daiki_lee_6144"
+              },
+              "tool_name": "get_user_details"
+            },
+            {
+              "args": {
+                "reservation_id": "DF89BM"
+              },
+              "tool_name": "get_reservation_details"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Determine if policy exception is possible or transfer needed",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "policy_check": "Basic economy flights cannot be modified - hard rule with no exceptions",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "User requesting exception to basic economy modification rule, which is outside agent authority",
+          "output": "Policy exception not possible within agent scope, transfer to human agent required",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Transfer to human agent for policy exception review",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "Transfer required as policy exception is outside agent scope",
+          "output": null,
+          "started_at": null,
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 3,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T22:23:37.823480+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T22:24:25.028913+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Retrieved user and reservation details, identified policy constraint (basic economy cannot be modified)",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T22:24:33.031349+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Determined that policy exception is not possible and transfer to human agent is needed",
+      "revision": 3
+    }
+  ],
+  "sample_id": "tau2/31",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "running"
+}

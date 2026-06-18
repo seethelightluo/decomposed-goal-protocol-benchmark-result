@@ -1,0 +1,284 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Average score = 264.5; Variance (population) = 4004.65 (sample variance = 4215.42). Scores: Alice:100, Bob:222, Carol:333, David:250, Eva:180, Frank:275, Grace:190, Hank:220, Ivy:205, Jack:315, Kelly:300, Leo:270, Mona:290, Nina:305, Oscar:310, Paul:240, Quinn:255, Rick:330, Sara:340, Tom:360.",
+    "confidence": 0.95,
+    "evidence_goal_ids": [
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "20 students; sum=5290; mean=264.5; pvariance=4004.65; sample variance=4215.42; pstdev=63.28",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T17:35:28.497007+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.0,
+          "content": "List /testbed/data to find the image file containing student scores",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "Found /testbed/data/students_scores.jpg",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.95,
+          "content": "Use OCR app to extract student scores from the image and parse numeric scores",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Preprocessed image (resize 300%, grayscale, sharpen) and re-ran tesseract with psm 6. Clean output confirming 20 students.",
+          "output": "Alice:100, Bob:222, Carol:333, David:250, Eva:180, Frank:275, Grace:190, Hank:220, Ivy:205, Jack:315, Kelly:300, Leo:270, Mona:290, Nina:305, Oscar:310, Paul:240, Quim:255, Rick:330, Sara:340, Tom:360",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.98,
+          "content": "Calculate average and variance, report as final answer",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "Computed with python statistics module on 20 scores summing to 5290.",
+          "output": "mean=264.5, population_variance=4004.65, sample_variance=4215.42, population_stddev=63.28",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "action": "command",
+              "command": "write python script and run it",
+              "tool_name": "shell"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 22,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T17:25:52.907014+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T17:26:03.427467+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refined plan: OCR image of student scores, compute average and variance.",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T17:27:09.476931+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed on image; switching to llm app to recognize image content",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T17:27:31.935385+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Retrying OCR on the image; previous OCR attempt failed but may have been transient",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T17:27:34.115700+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to OCR app to retry recognition of student scores image",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T17:29:48.795077+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed twice; switching to llm app to recognize image content via multimodal completion.",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T17:30:24.637143+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed twice; attempting LLM complete_text with image path to read scores.",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T17:30:42.403374+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR and LLM both failed. Trying alternative: convert JPG to PNG and retry OCR, or use shell tesseract.",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T17:30:47.278336+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to shell to check available OCR tools and image conversion utilities.",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T17:31:01.950864+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Trying tesseract via shell.",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T17:31:42.258168+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "First tesseract pass returned data with suspected errors; preprocessing image for accurate OCR.",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T17:32:13.192362+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "convert failed to /tmp; retrying preprocessing to /testbed/data",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T17:32:15.648504+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running preprocessing + tesseract re-OCR to verify scores",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-14T17:32:55.153297+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR successful with preprocessed image; 20 scores extracted",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-14T17:32:55.153793+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Computing average and variance from extracted scores",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-14T17:33:02.543719+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Calculating mean and variance with Python statistics module",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-14T17:34:21.244302+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Retrying statistics computation via shell python (previous inline -c had quoting issue)",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-14T17:34:29.537857+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "running stats computation via temp python script",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-14T17:34:49.292283+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Fixing syntax error in stats computation script.",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-14T17:34:51.256363+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Rewriting stats script cleanly.",
+      "revision": 20
+    },
+    {
+      "changed_at": "2026-06-14T17:35:18.982861+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Statistics computed successfully; task resolved",
+      "revision": 21
+    },
+    {
+      "changed_at": "2026-06-14T17:35:28.497256+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 22
+    }
+  ],
+  "sample_id": "odyssey/2-31/2",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

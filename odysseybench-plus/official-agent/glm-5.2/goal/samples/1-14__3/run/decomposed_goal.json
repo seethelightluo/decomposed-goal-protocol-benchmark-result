@@ -1,0 +1,175 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Swapped fewest (apple, was 2) and most (onion, was 4) shopped items in /testbed/data/shopping_list.xlsx. Final state: apple=4, cabbage=3, onion=2.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T11:25:03.156214+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Find the shopping list Excel file in /testbed/data",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "shopping_list.xlsx located at /testbed/data/shopping_list.xlsx",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Read Excel, identify fewest & most shopped items, swap them, and save",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Original: apple=2 (fewest), cabbage=3, onion=4 (most). Swapped amounts in place.",
+          "output": "Swapped amounts: apple row 2 set to 4, onion row 4 set to 2",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Verify swap was applied correctly and return final action",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "Step 6 read confirms correct swap.",
+          "output": "Final state: apple=4, cabbage=3, onion=2. Swap of fewest(apple) and most(onion) verified.",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 9,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T11:22:56.217547+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T11:23:04.797810+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refined plan for shopping list swap task",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T11:23:14.644270+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Found goal IDs; continuing with shell exploration",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T11:23:25.791378+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Found shopping_list.xlsx in /testbed/data",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T11:23:32.009895+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Starting to read shopping_list.xlsx to identify fewest/most shopped items",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T11:24:25.776536+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Progress: identified fewest=apple(2), most=onion(4); set apple amount to 4, now setting onion amount to 2 to complete swap.",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T11:24:41.537913+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Both swap edits applied (apple=4, onion=2). Marking goal2-1 done and starting verification.",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T11:25:00.290267+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Verification confirmed: apple=4, cabbage=3, onion=2. Swap applied correctly.",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T11:25:03.156424+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 9
+    }
+  ],
+  "sample_id": "odyssey/1-14/3",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

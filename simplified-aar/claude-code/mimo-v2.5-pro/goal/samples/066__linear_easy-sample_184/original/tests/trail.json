@@ -1,0 +1,207 @@
+{
+  "trail_id": "trail_6dbe279f",
+  "seed_url": "https://en.wikipedia.org/wiki/Samsung_Electronics",
+  "seed_title": "Samsung Electronics",
+  "stops": [
+    {
+      "index": 0,
+      "stop_type": "page",
+      "page_url": "https://en.wikipedia.org/wiki/Samsung_Electronics",
+      "extraction_target": "the number of subsections under the Criticism and controversies section (11.1–11.7)",
+      "extraction_section": "Criticism and controversies",
+      "extracted_value": 7,
+      "extracted_value_type": "number",
+      "bridge": {
+        "bridge_type": "link_follow",
+        "target_url": "https://en.wikipedia.org/wiki/Samsung_Electronics",
+        "search_query": null,
+        "expected_result_url": null,
+        "tool_chain": [],
+        "expression": null,
+        "expression_code": null,
+        "referenced_stops": []
+      },
+      "reasoning": "Seed page — Samsung is the anchor: a major multinational electronics manufacturer whose HQ location and founding details set up comparisons of market position and global logistics.",
+      "reason_transform": null,
+      "reason_source_stop": null,
+      "reason_code": null
+    },
+    {
+      "index": 1,
+      "stop_type": "reason",
+      "page_url": "https://en.wikipedia.org/wiki/Samsung_Electronics",
+      "extraction_target": "Reason: the sum of its distinct prime factors",
+      "extraction_section": null,
+      "extracted_value": 7,
+      "extracted_value_type": "number",
+      "bridge": {
+        "bridge_type": "compute",
+        "target_url": null,
+        "search_query": null,
+        "expected_result_url": null,
+        "tool_chain": [],
+        "expression": null,
+        "expression_code": null,
+        "referenced_stops": []
+      },
+      "reasoning": "Analytical transform (sum_prime_factors) on stop 0 value",
+      "reason_transform": "sum_prime_factors",
+      "reason_source_stop": 0,
+      "reason_code": "def prime_factors(n):\n    n = abs(int(n))\n    factors = []\n    d = 2\n    while d * d <= n:\n        while n % d == 0:\n            factors.append(d)\n            n //= d\n        d += 1\n    if n > 1: factors.append(n)\n    return factors\nresult = sum(set(prime_factors(7)))\nprint(result)"
+    },
+    {
+      "index": 2,
+      "stop_type": "tool",
+      "page_url": "https://en.wikipedia.org/wiki/London,_England",
+      "extraction_target": "Count the number of churches near 51.50722",
+      "extraction_section": null,
+      "extracted_value": 2,
+      "extracted_value_type": "number",
+      "bridge": {
+        "bridge_type": "tool_call",
+        "target_url": null,
+        "search_query": null,
+        "expected_result_url": null,
+        "tool_chain": [
+          {
+            "tool_name": "maps_search_places",
+            "arguments": {
+              "query": "churches near 51.50722"
+            },
+            "expected_output": null,
+            "output_key": "poi_count"
+          }
+        ],
+        "expression": null,
+        "expression_code": null,
+        "referenced_stops": []
+      },
+      "reasoning": "Tool stop: count churches near 51.50722 [converted to openmap_local_fixture]",
+      "reason_transform": null,
+      "reason_source_stop": null,
+      "reason_code": null,
+      "local_map_entry": {
+        "backend": "openmap_local_fixture_v2_virtual",
+        "original_value": 17,
+        "outputs": [
+          {
+            "tool_name": "maps_search_places",
+            "output_key": "poi_count",
+            "value": 2,
+            "output": {
+              "status": "OK",
+              "provider": "openmap_local_fixture",
+              "query": "churches near 51.50722",
+              "category": "churches",
+              "location": "Local fixture point for 51.50722",
+              "radius": null,
+              "places": [
+                {
+                  "name": "Churches Fixture 1 near Local fixture point for 51.50722",
+                  "formatted_address": "Local fixture point for 51.50722 local fixture zone 1",
+                  "place_id": "openmap:virtual-6336524:churches:1",
+                  "rating": 3.8,
+                  "types": [
+                    "churches",
+                    "local_fixture"
+                  ],
+                  "location": {
+                    "latitude": 51.1324,
+                    "longitude": 1.3145
+                  },
+                  "geometry": {
+                    "location": {
+                      "lat": 51.1324,
+                      "lng": 1.3145
+                    }
+                  }
+                },
+                {
+                  "name": "Churches Fixture 2 near Local fixture point for 51.50722",
+                  "formatted_address": "Local fixture point for 51.50722 local fixture zone 2",
+                  "place_id": "openmap:virtual-6336524:churches:2",
+                  "rating": 3.2,
+                  "types": [
+                    "churches",
+                    "local_fixture"
+                  ],
+                  "location": {
+                    "latitude": 51.1334,
+                    "longitude": 1.3135
+                  },
+                  "geometry": {
+                    "location": {
+                      "lat": 51.1334,
+                      "lng": 1.3135
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "stop_type": "compute",
+      "page_url": null,
+      "extraction_target": "Compute: digital_root(7 + 7)",
+      "extraction_section": null,
+      "extracted_value": 5,
+      "extracted_value_type": "number",
+      "bridge": {
+        "bridge_type": "compute",
+        "target_url": null,
+        "search_query": null,
+        "expected_result_url": null,
+        "tool_chain": [],
+        "expression": "digital_root(7 + 7)",
+        "expression_code": "def digital_root(n):\n    n = abs(int(n))\n    return n if n == 0 else ((n - 1) % 9) + 1\nresult = digital_root(7 + 7)\nprint(result)",
+        "referenced_stops": [
+          0,
+          1
+        ]
+      },
+      "reasoning": "Compute stop: digital_root(7 + 7) = 5",
+      "reason_transform": null,
+      "reason_source_stop": null,
+      "reason_code": null
+    }
+  ],
+  "passcode": 5,
+  "difficulty": {
+    "level": "easy",
+    "depth": 4,
+    "tool_stop_count": 1,
+    "reason_stop_count": 1,
+    "extraction_difficulty": "prose",
+    "bridge_obscurity": "direct_link"
+  },
+  "riddle": "1. Seek the page for the South Korean multinational electronics corporation known for phones and chips; within its \"Criticism and controversies\" section, how many subsections are listed? Follow the link labeled \"Article\" there to continue.  \n2. There exists an article at the link you followed; take the count from clue 1 and transform it by summing its distinct prime factors — that sum becomes the value for this clue.  \n3. What global hub would you examine next to trace the firm's footprint: the United Kingdom's capital near latitude 51.50722 — if you search for churches around that coordinate, how many churches are returned?  \n4. In this final reckoning, compute the digital root of (clue 1 + clue 2); the result is a single digit (0–9) and is your treasure.",
+  "metadata": {
+    "theme": "Tracing Samsung Electronics' global footprint: from its HQ to industry peers and key international hubs (market, travel, and local activity).",
+    "difficulty": "easy",
+    "sample_id": "sample_184",
+    "pages_crawled": 4069,
+    "original_passcode": 5,
+    "map_backend": "openmap_local_fixture_v2_virtual",
+    "map_conversion": {
+      "converted_at": "2026-06-12T04:10:06.709237+00:00",
+      "map_stop_count": 1,
+      "downstream_recomputed_stop_count": 0,
+      "entries": [
+        {
+          "stop_index": 2,
+          "tool_chain": [
+            "maps_search_places"
+          ],
+          "output_key": "poi_count",
+          "old_value": 17,
+          "new_value": 2
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-06-12T04:10:06.709239+00:00"
+}

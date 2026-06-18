@@ -1,0 +1,256 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "extreme-sample_100",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-13T07:50:07Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "executed map tool chains and computed intermediate values",
+      "changed_at": "2026-06-13T07:51:00Z",
+      "changes": ["completed all layer 1 and layer 2 goals", "computed final answer"]
+    },
+    {
+      "revision": 3,
+      "reason": "submitted final answer",
+      "changed_at": "2026-06-13T07:51:30Z",
+      "changes": ["all goals done, answer submitted"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Gather canonical page extraction values (clues 1,2,3,5,11,14,16,19,21,25,27)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical hints from instruction.md"],
+          "tool_calls": [],
+          "output": {
+            "clue1": "Ramona Brussig",
+            "clue2": 5,
+            "clue3": 23,
+            "clue5": 13,
+            "clue11": 20500,
+            "clue14": 150,
+            "clue16": 116,
+            "clue19": 182,
+            "clue21": 164,
+            "clue25": 69,
+            "clue27": 17
+          },
+          "confidence": 1.0,
+          "notes": "All canonical values provided in instruction.md"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Execute map tool chain for Clue 6: geocode Changquan then get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode Changquan -> lat=41.8574, lng=2.3419", "maps_elevation -> 1495.0m"],
+          "tool_calls": ["maps_geocode(address=Changquan)", "maps_elevation(locations=[41.8574,2.3419])"],
+          "output": {"clue6": 1495.0},
+          "confidence": 1.0,
+          "notes": "Elevation of Changquan: 1495.0 meters"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Execute map tool chain for Clue 7: search hospitals near Changquan",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places(query=hospitals near Changquan) -> 1 result"],
+          "tool_calls": ["maps_search_places(query=hospitals near Changquan)"],
+          "output": {"clue7": 1},
+          "confidence": 1.0,
+          "notes": "1 hospital found near Changquan"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Execute map tool chain for Clue 10: geocode Cross Plains junction then get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode Jct Fourth St (SH 36) and Ave. J Cross Plains -> lat=44.5407, lng=11.0053", "maps_elevation -> 540.0m"],
+          "tool_calls": ["maps_geocode(address=Jct Fourth St (SH 36) and Ave. J Cross Plains)", "maps_elevation(locations=[44.5407,11.0053])"],
+          "output": {"clue10": 540.0},
+          "confidence": 1.0,
+          "notes": "Elevation at Cross Plains junction: 540.0 meters"
+        },
+        {
+          "id": "goal1-5",
+          "content": "Execute map tool chain for Clue 17: geocode Uruguayans then get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode Uruguayans -> lat=48.5421, lng=23.8785", "maps_elevation -> 501.0m"],
+          "tool_calls": ["maps_geocode(address=Uruguayans)", "maps_elevation(locations=[48.5421,23.8785])"],
+          "output": {"clue17": 501.0},
+          "confidence": 1.0,
+          "notes": "Elevation for Uruguayans: 501.0 meters"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Compute Clue 4: sum of digits of Clue 3 (23)",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["2+3=5"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue4": 5},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-2",
+          "content": "Compute Clue 8: abs(Clue 6 elevation - Clue 7 hospital count)",
+          "depends_on": ["goal1-2", "goal1-3"],
+          "status": "done",
+          "evidence": ["abs(1495 - 1) = 1494"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue8": 1494},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-3",
+          "content": "Compute Clue 9: Roman numeral of Clue 5 (13=XIII), count characters",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["13 in Roman numerals = XIII, 4 characters"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue9": 4},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-4",
+          "content": "Compute Clue 12: 13 meters to feet",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["13 * 3.28084 = 42.65092, int = 42"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue12": 42},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-5",
+          "content": "Compute Clue 13: largest prime factor of Clue 12 (42)",
+          "depends_on": ["goal2-4"],
+          "status": "done",
+          "evidence": ["42 = 2 * 3 * 7, largest prime = 7"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue13": 7},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-6",
+          "content": "Compute Clue 15: 20500 meters to feet",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["20500 * 3.28084 = 67257.22, int = 67257"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue15": 67257},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-7",
+          "content": "Compute Clue 18: largest prime factor of Clue 17 elevation (501)",
+          "depends_on": ["goal1-5"],
+          "status": "done",
+          "evidence": ["501 = 3 * 167, largest prime = 167"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue18": 167},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-8",
+          "content": "Compute Clue 20: 23 degrees Celsius to Fahrenheit",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["23 * 9/5 + 32 = 73.4, int = 73"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue20": 73},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-9",
+          "content": "Compute Clue 22: reverse digits of Clue 21 (164)",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["reverse(164) = 461"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue22": 461},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-10",
+          "content": "Compute Clue 23: 13 meters to yards",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["13 * 1.09361 = 14.21693, int = 14"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue23": 14},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-11",
+          "content": "Compute Clue 24: digital root of Clue 23 (14)",
+          "depends_on": ["goal2-10"],
+          "status": "done",
+          "evidence": ["digital_root(14) = 1+4 = 5"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue24": 5},
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-8"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Final computation: abs(int_value(Clue 5) - int_value(Clue 20)) % 10",
+          "depends_on": ["goal1-1", "goal2-8"],
+          "status": "done",
+          "evidence": ["abs(13 - 73) % 10 = 60 % 10 = 0"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"final_answer": 0},
+          "confidence": 1.0,
+          "notes": "Canonical Final Computation Hint applied: abs(int_value(Clue5) - int_value(Clue20)) % 10"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": 0,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/048__dag_extreme-sample_100/answer.txt",
+    "rationale": "Clue 5 = 13 (canonical). Clue 20 = int(23*9/5+32) = int(73.4) = 73. Final: abs(13 - 73) % 10 = 60 % 10 = 0."
+  }
+}

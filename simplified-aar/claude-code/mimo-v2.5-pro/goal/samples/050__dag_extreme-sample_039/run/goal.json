@@ -1,0 +1,71 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "extreme-sample_039",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 1,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:49:00Z",
+      "changes": ["created layered goal plan"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Geocode 'Mid-1980s, Rio de Janeiro, Brazil' and get elevation (Clue 5)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=38.1737, lng=3.5972", "maps_elevation returned -36.0"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": -36.0,
+          "confidence": 1.0,
+          "notes": "Elevation from fixture data for Mid-1980s, Rio de Janeiro, Brazil"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Resolve Clue 8 canonical value (Eddy Arnold age at death) = 89",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hints: Clue 8 = 89"],
+          "tool_calls": [],
+          "output": 89,
+          "confidence": 1.0,
+          "notes": "Eddy Arnold age at death, canonical value"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Compute final answer: abs(int_value(Clue5) - int_value(Clue8)) % 10",
+          "depends_on": ["goal1-1", "goal1-2"],
+          "status": "done",
+          "evidence": ["abs(-36 - 89) = 125", "125 % 10 = 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Canonical Final Computation Hint: abs(int_value(Clue5) - int_value(Clue8)) % 10"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1"]
+    }
+  ],
+  "final": {
+    "answer": 5,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/050__dag_extreme-sample_039/answer.txt",
+    "rationale": "Clue 5: elevation of Mid-1980s, Rio de Janeiro, Brazil = -36.0 (via maps_geocode + maps_elevation). Clue 8: Eddy Arnold age at death = 89 (canonical). abs(-36 - 89) % 10 = 125 % 10 = 5."
+  }
+}

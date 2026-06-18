@@ -1,0 +1,226 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 0.95,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal1-pre",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "OCR'd student scores, wrote scores.xlsx, scheduled meeting with Alice (lowest score 100) at 2024-06-01 10:30.",
+    "status": "submitted",
+    "submitted_at": "2026-06-15T08:06:26.554322+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.95,
+          "content": "Extract student names and scores from /testbed/data/students_scores.jpg using tesseract OCR; write to /testbed/data/scores.xlsx with headers Name and Scores",
+          "depends_on": [],
+          "evidence": [
+            {
+              "source": "tesseract psm 6 on x4 grayscale",
+              "summary": "Clean OCR after preprocessing",
+              "text": "Alice:100, Bob:222, Carol:333, David:250, Eva:180, Frank:275, Grace:190"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "OCR complete; now writing to scores.xlsx",
+          "output": "/testbed/data/scores.xlsx created with headers Name, Scores and rows: Alice 100, Bob 222, Carol 333, David 250, Eva 180, Frank 275, Grace 190",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.95,
+          "content": "Preprocess image (upscale + grayscale + threshold) and re-run tesseract to verify corrected OCR of names and scores",
+          "depends_on": [],
+          "evidence": [
+            {
+              "source": "tesseract psm 6 on x4 grayscale",
+              "summary": "Clean OCR after preprocessing",
+              "text": "Students\" Names and Scores\nAlice: 100\nBob: 222\nCarol: 333\nDavid: 250\nEva: 180\nFrank: 275\nGrace: 190"
+            }
+          ],
+          "id": "goal1-pre",
+          "notes": "",
+          "output": "Students' Names and Scores: Alice:100, Bob:222, Carol:333, David:250, Eva:180, Frank:275, Grace:190",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.95,
+          "content": "Identify student with lowest score",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "source": "OCR data",
+              "summary": "min score search",
+              "text": "Alice:100, Bob:222, Carol:333, David:250, Eva:180, Frank:275, Grace:190 -> min=100 Alice"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Lowest scoring student is Alice with score 100",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.95,
+          "content": "Schedule calendar meeting with lowest-scoring student at 6/1/2024 10:30 a.m.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "source": "calendar create_event",
+              "summary": "event creation success",
+              "text": "Successfully created event 'Meeting with Alice' on Bob's calendar 2024-06-01 10:30-11:30"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Creating calendar event for Bob meeting Alice (lowest score 100) at 2024-06-01 10:30:00",
+          "output": "Meeting 'Meeting with Alice' created on Bob's calendar from 2024-06-01 10:30:00 to 2024-06-01 11:30:00",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 11,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-15T07:57:23.579597+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-15T07:58:32.840633+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-15T07:59:39.416949+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-15T07:59:39.417623+00:00",
+      "changes": [
+        "added goal1-pre"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-15T07:59:44.033356+00:00",
+      "changes": [
+        "updated goal1-pre"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-15T08:04:18.753187+00:00",
+      "changes": [
+        "updated goal1-pre",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "OCR cleaned up via x4 upscale+grayscale. Final extracted data: Alice:100, Bob:222, Carol:333, David:250, Eva:180, Frank:275, Grace:190. Lowest = Alice:100.",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-15T08:04:22.053106+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Writing scores.xlsx with Name and Scores headers",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-15T08:05:03.571178+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "scores.xlsx saved successfully with headers Name and Scores and all 7 student records. Now proceeding to schedule meeting with Alice.",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-15T08:05:34.168437+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "About to create calendar meeting with Alice at 6/1/2024 10:30 AM",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-15T08:06:19.940237+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Calendar meeting with Alice created on Bob's calendar at 2024-06-01 10:30:00. Task fully complete.",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-15T08:06:26.554553+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "All subtasks complete: scores.xlsx saved at /testbed/data/scores.xlsx with Name/Scores headers and 7 students; lowest score is Alice (100); meeting scheduled on Bob's calendar with Alice at 2024-06-01 10:30 a.m.",
+      "revision": 11
+    }
+  ],
+  "sample_id": "odyssey/3-36/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {},
+  "state": "submitted"
+}

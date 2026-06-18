@@ -1,0 +1,393 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Explore /testbed/data to locate the scanned PDF and score.xlsx",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Found /testbed/data/students_ids.jpg and /testbed/data/students_scores.jpg (scanned image, no PDF or score.xlsx present)",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.6,
+          "content": "OCR the scanned PDF to extract student names and scores",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Will do one final OCR verification with image preprocessing, then proceed to Excel.",
+          "output": "First 5 students scores extracted; verifying accuracy",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Write the first 5 student scores into score.xlsx",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 37,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T14:12:45.693463+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T14:12:57.451198+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refine plan for task: put first 5 student scores from scanned PDF into score.xlsx",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T14:13:28.709123+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "Directory exploration complete; images located instead of PDF; score.xlsx does not exist yet",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T14:13:50.945799+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Starting OCR on students_scores.jpg to extract student scores",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T14:14:27.592528+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR on students_scores.jpg failed; trying students_ids.jpg as fallback",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T14:15:25.580284+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR app failed on both images; pivoting to alternative extraction method (convert to PDF for pdf app OCR)",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T14:15:28.674430+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Investigating image metadata/content before choosing extraction strategy",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T14:15:58.563498+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Investigating available OCR/conversion tools in shell and image properties",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T14:16:03.886157+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Checking available tools and image file types",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T14:16:20.845476+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR app failed on both images; trying tesseract CLI directly in shell",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T14:17:39.118106+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Tesseract OCR succeeded; extracted student names and scores from both images. First 5: Mike(100), Bob(222), Carol(938?), pavia(250), Eva(180). Need to verify questionable values before writing to Excel.",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T14:17:43.630839+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Verifying OCR accuracy with different tesseract parameters and image preprocessing before writing to Excel.",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T14:18:43.692286+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Retrying PSM sweep with corrected command syntax to verify scores",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-14T14:18:58.566524+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running tesseract PSM sweep with corrected syntax to verify carol score",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-14T14:19:31.434105+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "PSM sweep with for loop failing due to shell app syntax limitations; trying individual PSM values and image preprocessing with Python",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-14T14:19:33.917454+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running individual PSM values to verify suspicious carol=938 score",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-14T14:19:37.896362+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running tesseract PSM 6 on scores image to verify carol value",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-14T14:19:42.490351+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running individual PSM 6 command on scores image to verify carol value",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-14T14:19:47.339423+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "About to execute tesseract PSM 6 verification command",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-14T14:27:01.600457+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Verifying carol score with image preprocessing before writing to Excel",
+      "revision": 20
+    },
+    {
+      "changed_at": "2026-06-14T14:27:08.758631+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running Python preprocessing to verify carol=938 score before writing Excel",
+      "revision": 21
+    },
+    {
+      "changed_at": "2026-06-14T14:27:20.860621+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Preprocessing image to verify carol score",
+      "revision": 22
+    },
+    {
+      "changed_at": "2026-06-14T14:28:15.195987+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Pivoting to script-file approach to avoid multi-line shell command failures",
+      "revision": 23
+    },
+    {
+      "changed_at": "2026-06-14T14:28:19.011475+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Writing verification script via heredoc before execution",
+      "revision": 24
+    },
+    {
+      "changed_at": "2026-06-14T14:32:47.300942+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Heredoc approach failed; pivoting to printf-based script creation",
+      "revision": 25
+    },
+    {
+      "changed_at": "2026-06-14T14:32:57.105273+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Trying ImageMagick convert to crop and upscale carol score region for verification",
+      "revision": 26
+    },
+    {
+      "changed_at": "2026-06-14T14:33:04.798558+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Checking image dimensions to determine crop coordinates for carol score verification",
+      "revision": 27
+    },
+    {
+      "changed_at": "2026-06-14T14:33:09.708460+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running single-line Python to get image dimensions and crop carol score region",
+      "revision": 28
+    },
+    {
+      "changed_at": "2026-06-14T14:33:11.753796+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Using ImageMagick identify to get image dimensions before cropping",
+      "revision": 29
+    },
+    {
+      "changed_at": "2026-06-14T14:34:52.910392+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Cropping and upscaling Bob/Carol/Patty region to verify suspicious carol=938 score",
+      "revision": 30
+    },
+    {
+      "changed_at": "2026-06-14T14:34:55.902896+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running crop+upscale OCR verification command",
+      "revision": 31
+    },
+    {
+      "changed_at": "2026-06-14T14:35:01.887914+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Verifying carol score via crop+upscale OCR",
+      "revision": 32
+    },
+    {
+      "changed_at": "2026-06-14T14:36:27.367926+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Pivoting verification to single-line Python (writing temp images to /testbed/data since /tmp is not writable); preprocessing whole image + cropping carol region for OCR verification",
+      "revision": 33
+    },
+    {
+      "changed_at": "2026-06-14T14:36:32.926721+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Executing single-line Python preprocessing to verify OCR scores",
+      "revision": 34
+    },
+    {
+      "changed_at": "2026-06-14T14:36:37.861399+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running preprocessing+OCR verification on top portion of image",
+      "revision": 35
+    },
+    {
+      "changed_at": "2026-06-14T14:36:40.826884+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running preprocessing+OCR verification on top portion of image",
+      "revision": 36
+    },
+    {
+      "changed_at": "2026-06-14T14:36:59.749607+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Final preprocessing verification before writing Excel",
+      "revision": 37
+    }
+  ],
+  "sample_id": "odyssey/2-10/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "running"
+}

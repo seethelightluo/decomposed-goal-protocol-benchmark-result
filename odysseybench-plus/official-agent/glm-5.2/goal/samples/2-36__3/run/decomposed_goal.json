@@ -1,0 +1,350 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Understand task: analyze relationship between revenues, sales units, and regions; save to /testbed/data/relationship.txt",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2026-06-14T19:14:30Z",
+          "confidence": 0.95,
+          "content": "Explore /testbed/data to find sales/revenue data files, analyze them, and save results",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "note": "OCR failed for sales_report.png",
+              "source": "ocr.recognize_file",
+              "summary": "Failed to recognize text from image"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Executing analysis script to compute correlations and write relationship.txt",
+          "output": null,
+          "started_at": null,
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "action": "command",
+              "app": "shell",
+              "command": "cat > /testbed/data/analyze.py <<'EOF'\n...\nEOF\npython3 /testbed/data/analyze.py",
+              "purpose": "Compute revenue vs units & region relationships and write output file",
+              "tool_name": "shell.command"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 30,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T18:44:38.175117+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T18:44:47.524079+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "task understood, now exploring data files",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T18:44:52.037091+00:00",
+      "changes": [
+        "state set to planning"
+      ],
+      "reason": "Starting task: analyze relationship between revenues and sales unit, regions",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T18:44:53.146806+00:00",
+      "changes": [
+        "state set to running"
+      ],
+      "reason": "now exploring data files",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T18:44:58.590846+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "exploring data files",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T18:45:06.017774+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Found sales_report.pdf and transcripts.png in /testbed/data; will read sales_report.pdf for revenue/sales unit/region data",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T18:45:45.864480+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Page 1 read; converting PDF to word to extract all pages",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T18:45:51.019197+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Initiating PDF to Word conversion for full data extraction",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T18:46:08.713105+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "PDF converted to Word; switching to word app to extract all sales data from all pages",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T18:46:17.643916+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Reading Word file to extract full sales data",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T18:46:47.976371+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Word file did not contain full data; switching approach to convert PDF to images",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T18:47:09.977431+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Converting PDF to image to read all sales data from all pages",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T18:47:23.160735+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "convert_to_image failed without extension; retrying with .png extension to extract all pages",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-14T18:47:41.406027+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "PDF successfully converted to PNG; need OCR to extract full data from all pages",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-14T18:47:43.985505+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to OCR app to extract sales data from the converted PNG image",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-14T19:10:28.277258+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to OCR app to extract full sales data from sales_report.png",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-14T19:10:38.344840+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running OCR to extract complete sales data from PNG image",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-14T19:11:56.718523+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR on PNG failed; switching to shell to use pdftotext to extract all pages of sales data",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-14T19:12:06.705782+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Resuming task; need to extract full PDF data and analyze revenue vs units and regions",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-14T19:12:21.817919+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "pdftotext not available; trying Python-based PDF text extraction (pdfminer/PyPDF2)",
+      "revision": 20
+    },
+    {
+      "changed_at": "2026-06-14T19:12:41.221455+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Retrying pdfminer extraction with corrected quoting",
+      "revision": 21
+    },
+    {
+      "changed_at": "2026-06-14T19:12:44.882360+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Writing Python extraction script to file to avoid shell quoting issues",
+      "revision": 22
+    },
+    {
+      "changed_at": "2026-06-14T19:13:22.089706+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "pdfminer not installed; trying PyPDF2 and pip install as fallbacks",
+      "revision": 23
+    },
+    {
+      "changed_at": "2026-06-14T19:13:35.373809+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Writing PyPDF2 extraction script to file to avoid quoting issues",
+      "revision": 24
+    },
+    {
+      "changed_at": "2026-06-14T19:13:45.787068+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 25
+    },
+    {
+      "changed_at": "2026-06-14T19:13:48.285780+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Need to extract all PDF pages, not just page 1, to get complete sales data for analysis",
+      "revision": 26
+    },
+    {
+      "changed_at": "2026-06-14T19:13:53.452573+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Extracting all PDF pages and verifying page count to get complete sales data",
+      "revision": 27
+    },
+    {
+      "changed_at": "2026-06-14T19:14:26.602211+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Data fully extracted; now performing analysis and writing output file.",
+      "revision": 28
+    },
+    {
+      "changed_at": "2026-06-14T19:14:28.780170+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Marking extraction complete; writing analysis output next.",
+      "revision": 29
+    },
+    {
+      "changed_at": "2026-06-14T19:14:38.791644+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Proceeding to execute analysis script.",
+      "revision": 30
+    }
+  ],
+  "sample_id": "odyssey/2-36/3",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "running"
+}

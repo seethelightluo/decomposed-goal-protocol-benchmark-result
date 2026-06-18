@@ -1,0 +1,189 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_050",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:36:06Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed map tool chains and computed all clues",
+      "changed_at": "2026-06-12T12:38:00Z",
+      "changes": ["resolved clues 6,7,10 via map tools", "computed clues 4,8,9,11,12"]
+    },
+    {
+      "revision": 3,
+      "reason": "final answer computed and submitted",
+      "changed_at": "2026-06-12T12:39:00Z",
+      "changes": ["all goals done, final answer=8"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "g1",
+          "content": "Clue 1: Cultural Palace of Nationalities month and year built",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: September 1959"],
+          "tool_calls": [],
+          "output": "September 1959",
+          "confidence": 1.0,
+          "notes": "Canonical value provided"
+        },
+        {
+          "id": "g2",
+          "content": "Clue 2: Chang'an Avenue distinct segments",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: 2"],
+          "tool_calls": [],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "Canonical value provided"
+        },
+        {
+          "id": "g3",
+          "content": "Clue 3: 2 meters in feet",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Standard conversion: 2 * 3.28084 = 6.56168"],
+          "tool_calls": [],
+          "output": 6.56168,
+          "confidence": 1.0,
+          "notes": "Simple unit conversion"
+        },
+        {
+          "id": "g5",
+          "content": "Clue 5: Beijing Hotel distance from railway station",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: 1.5"],
+          "tool_calls": [],
+          "output": 1.5,
+          "confidence": 1.0,
+          "notes": "Canonical value provided"
+        },
+        {
+          "id": "g6",
+          "content": "Clue 6: Beijing Hotel elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode('Beijing Hotel') -> lat=39.0401, lng=1.505", "maps_elevation -> 119.0"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 119.0,
+          "confidence": 1.0,
+          "notes": "Map clue chain completed"
+        },
+        {
+          "id": "g7",
+          "content": "Clue 7: Beijing Hotel rating",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_place_details('openmap:virtual-6902658:481439') -> rating=4.1"],
+          "tool_calls": ["maps_place_details"],
+          "output": 4.1,
+          "confidence": 1.0,
+          "notes": "Map clue completed"
+        },
+        {
+          "id": "g10",
+          "content": "Clue 10: Townships of China elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode('Townships of China') -> lat=37.2787, lng=18.381", "maps_elevation -> 542.0"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 542.0,
+          "confidence": 1.0,
+          "notes": "Map clue chain completed"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1", "g2", "g3", "g5", "g6", "g7", "g10"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "g4",
+          "content": "Clue 4: Sum of unique prime factors of int_value(clue 3)",
+          "depends_on": ["g3"],
+          "status": "done",
+          "evidence": ["int_value(6.56168)=6", "6=2*3, prime factors {2,3}, sum=5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g8",
+          "content": "Clue 8: abs(elevation - rating)",
+          "depends_on": ["g6", "g7"],
+          "status": "done",
+          "evidence": ["abs(119.0 - 4.1) = 114.9"],
+          "tool_calls": [],
+          "output": 114.9,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g9",
+          "content": "Clue 9: 1 meter in yards",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["1 meter = 1.09361 yards, int_value = 1"],
+          "tool_calls": [],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g11",
+          "content": "Clue 11: Sum of distinct prime factors of elevation from clue 10",
+          "depends_on": ["g10"],
+          "status": "done",
+          "evidence": ["542 = 2 * 271", "prime factors {2, 271}, sum = 273"],
+          "tool_calls": [],
+          "output": 273,
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g4", "g8", "g9", "g11"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "g12",
+          "content": "Clue 12: (int_value(clue2) + int_value(clue4) + int_value(clue5)) % 10",
+          "depends_on": ["g2", "g4", "g5"],
+          "status": "done",
+          "evidence": ["int_value(2)=2", "int_value(5)=5", "int_value(1.5)=1", "(2+5+1)%10 = 8%10 = 8"],
+          "tool_calls": [],
+          "output": 8,
+          "confidence": 1.0,
+          "notes": "Final computation"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g12"]
+    }
+  ],
+  "final": {
+    "answer": 8,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/035__dag_medium-sample_050/answer.txt",
+    "rationale": "Clue 12: (int_value(2) + int_value(5) + int_value(1.5)) % 10 = (2+5+1)%10 = 8"
+  }
+}

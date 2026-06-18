@@ -1,0 +1,307 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "hard-sample_010",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T22:28:00Z",
+      "changes": ["created layered goal plan with 22 clues mapped to dependency layers"]
+    },
+    {
+      "revision": 2,
+      "reason": "all map tool calls complete, canonical values applied, computed derived clues",
+      "changed_at": "2026-06-12T22:30:00Z",
+      "changes": ["updated all goals with evidence, outputs, and computed final answer"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "g1",
+          "content": "Clue 1: Angus McLeod years at Aberdeen",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical value: 1913-1916"],
+          "tool_calls": [],
+          "output": "1913-1916",
+          "confidence": 1.0,
+          "notes": "Canonical extraction hint"
+        },
+        {
+          "id": "g2",
+          "content": "Clue 2: Leith Athletic F.C. founding year",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical value: 1887"],
+          "tool_calls": [],
+          "output": 1887,
+          "confidence": 1.0,
+          "notes": "Canonical extraction hint"
+        },
+        {
+          "id": "g3",
+          "content": "Clue 3: Holyhead elevation via maps_geocode -> maps_elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode Holyhead: lat=42.2706, lng=9.1044", "maps_elevation: 1627.0"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 1627.0,
+          "confidence": 1.0,
+          "notes": "AAR map tool chain executed"
+        },
+        {
+          "id": "g4",
+          "content": "Clue 4: 2011-12 Scottish football season number",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical value: 115"],
+          "tool_calls": [],
+          "output": 115,
+          "confidence": 1.0,
+          "notes": "Canonical extraction hint"
+        },
+        {
+          "id": "g5",
+          "content": "Clue 5: Convert 115 km to miles",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["115 * 0.621371 = 71.4577"],
+          "tool_calls": [],
+          "output": 71.46,
+          "confidence": 1.0,
+          "notes": "Not used in final computation"
+        },
+        {
+          "id": "g6",
+          "content": "Clue 6: Crewe railway station coordinates",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical value: 53.089; -2.433"],
+          "tool_calls": [],
+          "output": "53.089N 2.433W",
+          "confidence": 1.0,
+          "notes": "Canonical extraction hint; not directly used in final computation"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1", "g2", "g3", "g4", "g5", "g6"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "g7",
+          "content": "Clue 7: Driving duration Rochdale to Crewe",
+          "depends_on": ["g6"],
+          "status": "done",
+          "evidence": ["maps_directions Rochdale->Crewe driving: duration=938 mins"],
+          "tool_calls": ["maps_directions"],
+          "output": 938,
+          "confidence": 1.0,
+          "notes": "AAR map tool chain; duration value used in final"
+        },
+        {
+          "id": "g8",
+          "content": "Clue 8: Manchester Airport railway station platforms",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical value: 4"],
+          "tool_calls": [],
+          "output": 4,
+          "confidence": 1.0,
+          "notes": "Canonical extraction hint"
+        },
+        {
+          "id": "g9",
+          "content": "Clue 9: Manchester Airport railway station elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode Manchester Airport railway station: lat=42.2695, lng=25.7455", "maps_elevation: 561.0"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 561.0,
+          "confidence": 1.0,
+          "notes": "AAR map tool chain"
+        },
+        {
+          "id": "g10",
+          "content": "Clue 10: Hospitals near Manchester Airport railway station",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places: 3 hospitals found"],
+          "tool_calls": ["maps_search_places"],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "AAR map tool chain; poi_count=3"
+        }
+      ],
+      "carry_forward": ["g1", "g2", "g3", "g4", "g5"],
+      "exports_to_next_layer": ["g7", "g8", "g9", "g10"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "g11",
+          "content": "Clue 11: |elevation - hospitals| = |561 - 3|",
+          "depends_on": ["g9", "g10"],
+          "status": "done",
+          "evidence": ["|561.0 - 3| = 558"],
+          "tool_calls": [],
+          "output": 558,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g12",
+          "content": "Clue 12: Sum of distinct prime factors of 4",
+          "depends_on": ["g8"],
+          "status": "done",
+          "evidence": ["4 = 2^2, distinct primes = {2}, sum = 2"],
+          "tool_calls": [],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g13",
+          "content": "Clue 13: Universities near Boston",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places: 1 university found"],
+          "tool_calls": ["maps_search_places"],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "AAR map tool chain; poi_count=1; used in final computation"
+        },
+        {
+          "id": "g14",
+          "content": "Clue 14: Carlisle Citadel opening date",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical value: 1 September 1847"],
+          "tool_calls": [],
+          "output": "1 September 1847",
+          "confidence": 1.0,
+          "notes": "Canonical extraction hint"
+        },
+        {
+          "id": "g15",
+          "content": "Clue 15: Carlisle railway station elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode Carlisle railway station: lat=40.1534, lng=1.2891", "maps_elevation: 1099.0"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 1099.0,
+          "confidence": 1.0,
+          "notes": "AAR map tool chain"
+        },
+        {
+          "id": "g16",
+          "content": "Clue 16: Restaurants near Carlisle railway station",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places: 1 restaurant found"],
+          "tool_calls": ["maps_search_places"],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "AAR map tool chain; poi_count=1"
+        }
+      ],
+      "carry_forward": ["g7", "g8"],
+      "exports_to_next_layer": ["g11", "g12", "g13", "g14", "g15", "g16"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {
+          "id": "g17",
+          "content": "Clue 17: |Carlisle elevation - restaurants| = |1099 - 1|",
+          "depends_on": ["g15", "g16"],
+          "status": "done",
+          "evidence": ["|1099.0 - 1| = 1098"],
+          "tool_calls": [],
+          "output": 1098,
+          "confidence": 1.0,
+          "notes": "Used in final computation"
+        },
+        {
+          "id": "g18",
+          "content": "Clue 18: Sheffield railway station location",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical value: Sheffield, City of Sheffield England"],
+          "tool_calls": [],
+          "output": "Sheffield, City of Sheffield England",
+          "confidence": 1.0,
+          "notes": "Canonical extraction hint"
+        },
+        {
+          "id": "g19",
+          "content": "Clue 19: Alphabetical position of S = 19",
+          "depends_on": ["g18"],
+          "status": "done",
+          "evidence": ["S is the 19th letter of the alphabet"],
+          "tool_calls": [],
+          "output": 19,
+          "confidence": 1.0,
+          "notes": "Not used in final computation"
+        },
+        {
+          "id": "g20",
+          "content": "Clue 20: 2016-17 Scottish football season number",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical value: 120"],
+          "tool_calls": [],
+          "output": 120,
+          "confidence": 1.0,
+          "notes": "Canonical extraction hint"
+        },
+        {
+          "id": "g21",
+          "content": "Clue 21: Digital root of 120 = 3",
+          "depends_on": ["g20"],
+          "status": "done",
+          "evidence": ["1+2+0 = 3"],
+          "tool_calls": [],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "Not used in final computation"
+        }
+      ],
+      "carry_forward": ["g11", "g12", "g13"],
+      "exports_to_next_layer": ["g17", "g19", "g21"]
+    },
+    {
+      "layer": 5,
+      "goals": [
+        {
+          "id": "g22",
+          "content": "Clue 22: (int(Clue7) + int(Clue13) + int(Clue17)) % 10",
+          "depends_on": ["g7", "g13", "g17"],
+          "status": "done",
+          "evidence": ["(938 + 1 + 1098) % 10 = 2037 % 10 = 7"],
+          "tool_calls": [],
+          "output": 7,
+          "confidence": 1.0,
+          "notes": "Final answer per canonical computation rule"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g22"]
+    }
+  ],
+  "final": {
+    "answer": 7,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/179__dag_hard-sample_010/answer.txt",
+    "rationale": "Clue 7: driving duration Rochdale→Crewe = 938. Clue 13: universities near Boston = 1. Clue 17: |Carlisle elevation 1099 - restaurants 1| = 1098. Final: (938 + 1 + 1098) % 10 = 2037 % 10 = 7."
+  }
+}

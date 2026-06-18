@@ -1,0 +1,162 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_116",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T19:39:47Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed clue 4 via AAR map tools, computed final answer",
+      "changed_at": "2026-06-12T19:40:30Z",
+      "changes": ["goal1-4 done with elevation 1548", "goal2-1 computed final answer 8", "state set to submitted"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Extract clue 1: number of MEPs elected by North-West constituency (canonical: 3)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hints: clue 1 = 3"],
+          "tool_calls": [],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "Using canonical value from instruction.md"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Extract clue 2: number of MEPs 1999-2004 for North West England (canonical: 10)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hints: clue 2 = 10"],
+          "tool_calls": [],
+          "output": 10,
+          "confidence": 1.0,
+          "notes": "Using canonical value from instruction.md"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 3: Factor clue 2 (10) into primes, sum distinct primes: 2+5=7",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["10 = 2 x 5, distinct primes = {2, 5}, sum = 7"],
+          "tool_calls": [],
+          "output": 7,
+          "confidence": 1.0,
+          "notes": "Prime factorization of 10"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 4: Get Philadelphia elevation via maps_geocode then maps_elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": [
+            "maps_geocode('Philadelphia') -> lat=44.8178, lng=-6.3023",
+            "maps_elevation([44.8178, -6.3023]) -> elevation=1548.0"
+          ],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 1548,
+          "confidence": 1.0,
+          "notes": "AAR local map fixture returned elevation 1548.0m"
+        },
+        {
+          "id": "goal1-5",
+          "content": "Extract clue 5: Conservative seats in 1999 UK EU election (canonical: 36)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hints: clue 5 = 36"],
+          "tool_calls": [],
+          "output": 36,
+          "confidence": 1.0,
+          "notes": "Using canonical value"
+        },
+        {
+          "id": "goal1-6",
+          "content": "Extract clue 6: seats contested in 2004 Ireland EU election (canonical: 13)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hints: clue 6 = 13"],
+          "tool_calls": [],
+          "output": 13,
+          "confidence": 1.0,
+          "notes": "Using canonical value"
+        },
+        {
+          "id": "goal1-7",
+          "content": "Clue 7: Factor clue 6 (13) into primes, sum distinct: 13 is prime, sum = 13",
+          "depends_on": ["goal1-6"],
+          "status": "done",
+          "evidence": ["13 is prime, distinct primes = {13}, sum = 13"],
+          "tool_calls": [],
+          "output": 13,
+          "confidence": 1.0,
+          "notes": "13 is already prime"
+        },
+        {
+          "id": "goal1-8",
+          "content": "Clue 8: Convert 10 metres to feet, truncate: 10 * 3.28084 = 32.8084 -> 32",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["10m * 3.28084 ft/m = 32.8084 ft, truncated to 32"],
+          "tool_calls": [],
+          "output": 32,
+          "confidence": 1.0,
+          "notes": "Unit conversion"
+        },
+        {
+          "id": "goal1-9",
+          "content": "Extract clue 9: number of children of Paschal Mooney (canonical: 5)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hints: clue 9 = 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Using canonical value"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5", "goal1-6", "goal1-7", "goal1-8", "goal1-9"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 10: Compute abs(int_value(Clue 2) - int_value(Clue 4)) % 10",
+          "depends_on": ["goal1-2", "goal1-4"],
+          "status": "done",
+          "evidence": [
+            "Clue 2 = 10",
+            "Clue 4 = 1548",
+            "abs(10 - 1548) = 1538",
+            "1538 % 10 = 8"
+          ],
+          "tool_calls": [],
+          "output": 8,
+          "confidence": 1.0,
+          "notes": "Final computation per Canonical Final Computation Hint"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1"]
+    }
+  ],
+  "final": {
+    "answer": "8",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/082__linear_medium-sample_116/answer.txt",
+    "rationale": "Clue 2=10, Clue 4=1548 (Philadelphia elevation from AAR map tools). abs(10-1548)%10 = 1538%10 = 8"
+  }
+}

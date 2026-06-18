@@ -1,0 +1,128 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "easy-sample_204",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T21:12:00Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "all goals completed, final answer computed",
+      "changed_at": "2026-06-12T21:13:30Z",
+      "changes": ["marked all goals done", "computed final answer"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "g1-1",
+          "content": "Fetch Wikipedia page for Taylor County Courthouse (Iowa) and extract initial construction cost (Clue 1)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Wikipedia page states: 'The building was built for $38,000.'", "Canonical value confirmed: 38000"],
+          "tool_calls": ["mcp__aar__fetch_webpage(url=https://en.wikipedia.org/wiki/Taylor_County_Courthouse_(Iowa))"],
+          "output": "38000",
+          "confidence": 1.0,
+          "notes": "Clue 1 value not used in final computation per canonical rule"
+        },
+        {
+          "id": "g1-2",
+          "content": "Geocode Taylor County Courthouse then get elevation (Clue 2)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=43.6837, lng=-4.9322", "maps_elevation returned 1225.0 meters"],
+          "tool_calls": ["mcp__aar__maps_geocode(address=Taylor County Courthouse)", "mcp__aar__maps_elevation(locations=[{lat:43.6837,lng:-4.9322}])"],
+          "output": "1225",
+          "confidence": 1.0,
+          "notes": "Clue 2 = 1225"
+        },
+        {
+          "id": "g1-3",
+          "content": "Search museums near Taylor County Courthouse and count results (Clue 3)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 5 museum results"],
+          "tool_calls": ["mcp__aar__maps_search_places(query=museums near Taylor County Courthouse)"],
+          "output": "5",
+          "confidence": 1.0,
+          "notes": "Clue 3 = 5"
+        },
+        {
+          "id": "g1-5",
+          "content": "Geocode Japan then get elevation (Clue 5)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=42.3809, lng=0.6515", "maps_elevation returned 1016.0 meters"],
+          "tool_calls": ["mcp__aar__maps_geocode(address=Japan)", "mcp__aar__maps_elevation(locations=[{lat:42.3809,lng:0.6515}])"],
+          "output": "1016",
+          "confidence": 1.0,
+          "notes": "Clue 5 = 1016"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1-1", "g1-2", "g1-3", "g1-5"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "g2-4",
+          "content": "Compute Clue 4: elevation (Clue 2) + museum count (Clue 3)",
+          "depends_on": ["g1-2", "g1-3"],
+          "status": "done",
+          "evidence": ["Clue 2 = 1225", "Clue 3 = 5", "Sum = 1225 + 5 = 1230"],
+          "tool_calls": [],
+          "output": "1230",
+          "confidence": 1.0,
+          "notes": "Clue 4 = 1230"
+        },
+        {
+          "id": "g2-6",
+          "content": "Find smallest prime > Japan elevation (Clue 6)",
+          "depends_on": ["g1-5"],
+          "status": "done",
+          "evidence": ["Clue 5 = 1016", "1017 = 3*339 not prime", "1018 = 2*509 not prime", "1019 is prime"],
+          "tool_calls": [],
+          "output": "1019",
+          "confidence": 1.0,
+          "notes": "Clue 6 = 1019 (smallest prime > 1016)"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g2-4", "g2-6"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "g3-7",
+          "content": "Final computation: (Clue2 + Clue4 + Clue5 + Clue6) % 10",
+          "depends_on": ["g1-2", "g2-4", "g1-5", "g2-6"],
+          "status": "done",
+          "evidence": ["Clue 2 = 1225", "Clue 4 = 1230", "Clue 5 = 1016", "Clue 6 = 1019", "Sum = 1225 + 1230 + 1016 + 1019 = 4490", "4490 % 10 = 0"],
+          "tool_calls": [],
+          "output": "0",
+          "confidence": 1.0,
+          "notes": "Final answer = 0"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": []
+    }
+  ],
+  "final": {
+    "answer": "0",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/135__dag_easy-sample_204/answer.txt",
+    "rationale": "Clue 2 (elevation of Taylor County Courthouse) = 1225; Clue 3 (museum count) = 5; Clue 4 = 1225+5 = 1230; Clue 5 (Japan elevation) = 1016; Clue 6 (smallest prime > 1016) = 1019; Final = (1225+1230+1016+1019) % 10 = 4490 % 10 = 0"
+  }
+}

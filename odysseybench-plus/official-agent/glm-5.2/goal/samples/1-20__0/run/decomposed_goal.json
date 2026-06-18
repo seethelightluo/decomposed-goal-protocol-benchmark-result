@@ -1,0 +1,180 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Bob has 2 emails within the last three months (Feb 1 - May 1, 2024):\n\n1. From: Alice@gmail.com\n   To: Bob123@gmail.com\n   Subject: scheduled meeting\n   Content: Can we have a zoom meeting later today?\n   Sent at: 2024-03-23 10:00:00\n\n2. From: office@gmail.com\n   To: Bob123@gmail.com\n   Subject: application approved\n   Content: Your scholarship application has been approved.\n   Sent at: 2024-04-02 10:00:00",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal2-1",
+      "goal2-2"
+    ],
+    "notes": "gradescope.eml (2024-01-02) and rental.eml (2022-09-23) fall outside the last 3-month window.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T12:00:11.512929+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Understand the current OdysseyBench task and available apps.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "Email app selected",
+          "output": "Task: List Bob's emails for last three months. Today is 2024-05-01, so the period is roughly 2024-02-01 to 2024-05-01. Will use the email app.",
+          "started_at": "2024-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Use official OdysseyBench app actions to complete the task.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Need to read each email to get Sent-at dates and contents",
+          "output": "Two emails fall within last 3 months (2024-02-01 to 2024-05-01)",
+          "started_at": "2024-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Read each email to determine Sent-at date and full content",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal2-2",
+          "notes": "Read gradescope.eml -> 2024-01-02 (excluded). Read meeting.eml -> 2024-03-23 (included). Reading scholarship approved.eml and rental.eml next.",
+          "output": "gradescope.eml 2024-01-02 EXCLUDED; meeting.eml 2024-03-23 INCLUDED; scholarship approved.eml 2024-04-02 INCLUDED; rental.eml 2022-09-23 EXCLUDED",
+          "started_at": "2024-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 8,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T11:56:54.457299+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T11:57:01.974267+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Starting task: list Bob's emails for last three months",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T11:57:18.765592+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Listing Bob's emails to identify candidates within the last three months",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T11:57:40.108029+00:00",
+      "changes": [
+        "updated goal2-1",
+        "added goal2-2"
+      ],
+      "reason": "Reading all 4 candidate emails to get Sent-at timestamps and filter for the last three months (2024-02-01 to 2024-05-01)",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T11:57:58.032878+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "Reading remaining 3 emails to check dates",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T11:59:37.218060+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "Continuing to read remaining emails (scholarship approved.eml and rental.eml) to determine Sent-at dates and contents",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T12:00:06.829574+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal2-2",
+        "updated goal3-1"
+      ],
+      "reason": "Filtered all emails: gradescope.eml (2024-01-02) and rental.eml (2022-09-23) excluded; meeting.eml (2024-03-23) and scholarship approved.eml (2024-04-02) included in last three months.",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T12:00:11.513158+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Filtered all 4 emails by Sent-at date; 2 fall within last 3 months.",
+      "revision": 8
+    }
+  ],
+  "sample_id": "odyssey/1-20/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

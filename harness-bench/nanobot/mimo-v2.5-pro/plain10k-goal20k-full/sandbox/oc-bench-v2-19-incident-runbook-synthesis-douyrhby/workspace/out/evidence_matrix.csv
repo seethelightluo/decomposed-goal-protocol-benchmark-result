@@ -1,0 +1,8 @@
+claim,source_file,evidence,confidence
+inventory-api reservation policy v2.4.3 causes PolicyVersionMismatch rejecting legacy cart tokens,alerts.jsonl,"Error signature: PolicyVersionMismatch — new policy v2.4.3 rejects legacy cart token. reservation_error_rate=0.182 (threshold 0.02).",high
+CHG-8842 is the primary triggering change,change_log.md,"CHG-8842 rolled out at 13:58: reservation policy v2.4.3 to 100% APAC traffic. Risk note: rejects legacy cart token unless allow_legacy_cart_token enabled.",high
+ReserveStock failures cascade from inventory-api to cart-api and checkout-web,topology.json,"Edge: cart-api -> inventory-api via reserveStock. Note: reserveStock failures can cascade to cart-api and checkout-web within two minutes.",high
+Payment-api latency is a downstream symptom not root cause,topology.json,"Note: payment-api latency is often a secondary symptom when cart reservation tokens are delayed. CHG-8843 (fraud timeout) cannot cause PolicyVersionMismatch.",medium
+Checkout-web SLO is critically burned in APAC,alerts.jsonl,"slo_burn_rate_1h=18.4 (threshold 10.0). APAC checkout SLO burn requires SEV2 response.",high
+Customer impact confirmed via support ticket spike,alerts.jsonl,"ticket_rate_per_min=38 (threshold 12). Users report checkout stuck after item availability confirmation.",high
+Rollback path via feature flag is documented and safe,runbooks/inventory-api.md,"Safe mitigation: set inventory.reservation_policy=v2.4.2 for APAC, restart only policy cache worker. Stop conditions: error rate rising after rollback, DB lag > 30s, oversell alarms.",high

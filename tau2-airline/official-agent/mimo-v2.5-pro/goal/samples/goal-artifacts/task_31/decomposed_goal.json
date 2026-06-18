@@ -1,0 +1,200 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Reservation DF89BM (JFK-DTW round trip, basic economy, May 17) cannot be modified or cancelled per policy. Basic economy flights cannot be modified. Cancellation not allowed without travel insurance or other qualifying reasons. Direct flights are available but cannot be changed.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Customer wanted to change flight due to sick cat. Policy prohibits modification of basic economy flights. Cancellation not allowed. Informed customer of policy.",
+    "status": "submitted",
+    "submitted_at": "2026-06-16T05:40:00.721827+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:00Z",
+          "confidence": 1.0,
+          "content": "Understand the customer request and policy constraints.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "summary": "",
+              "user_details": "daiki_lee_6144"
+            },
+            {
+              "reservation_details": "DF89BM, JFK-DTW round trip basic economy May 17",
+              "summary": ""
+            },
+            {
+              "policy_constraint": "Basic economy flights cannot be modified",
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "Identified reservation and policy constraint.",
+          "output": "Reservation DF89BM is JFK to DTW round trip basic economy on May 17. Policy: basic economy flights cannot be modified.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "parameters": {
+                "user_id": "daiki_lee_6144"
+              },
+              "tool_name": "get_user_details"
+            },
+            {
+              "parameters": {
+                "reservation_id": "DF89BM"
+              },
+              "tool_name": "get_reservation_details"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:00Z",
+          "confidence": 1.0,
+          "content": "Use official tau2 tools or user interaction to resolve the request.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "search_direct_flight": "Found direct flights JFK-DTW May 17",
+              "summary": ""
+            },
+            {
+              "flight_status": "Current flight HAT079 is available",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Cannot modify basic economy flights. Must inform user.",
+          "output": "Direct flights exist, but reservation is basic economy and cannot be modified per policy.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "parameters": {
+                "date": "2024-05-17",
+                "destination": "DTW",
+                "origin": "JFK"
+              },
+              "tool_name": "search_direct_flight"
+            },
+            {
+              "parameters": {
+                "date": "2024-05-17",
+                "flight_number": "HAT079"
+              },
+              "tool_name": "get_flight_status"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:00Z",
+          "confidence": 1.0,
+          "content": "Provide the final customer-facing response or official tool action.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "policy_constraint": "Basic economy flights cannot be modified",
+              "summary": ""
+            },
+            {
+              "cancellation_rules": "Cannot cancel without insurance or other qualifying reasons",
+              "summary": ""
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Final response.",
+          "output": "Inform user that basic economy reservation cannot be modified. Cancellation also not allowed per policy. Suggest contacting human agent if needed.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-16T05:37:54.898108+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-16T05:39:25.901609+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "Updated goal1-1 with findings",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-16T05:39:35.614684+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Updated goal2-1 with findings",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-16T05:39:55.812393+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Updated goal3-1 with final response",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-16T05:40:00.722037+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 5
+    }
+  ],
+  "sample_id": "tau2/31",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "submitted"
+}

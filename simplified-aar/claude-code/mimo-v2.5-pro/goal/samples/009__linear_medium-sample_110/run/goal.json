@@ -1,0 +1,152 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_110",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:15:00Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed layer 1 (canonical hints) and layer 2 (date calc + map chain)",
+      "changed_at": "2026-06-12T12:16:00Z",
+      "changes": ["goal2-1 done: 7745 days", "goal2-2 done: 963.3 km from map tools", "moving to layer 3"]
+    },
+    {
+      "revision": 3,
+      "reason": "completed all layers and computed final answer",
+      "changed_at": "2026-06-12T12:17:00Z",
+      "changes": ["goal3-1 done: 5477 (reverse of 7745)", "goal3-2 done: 7753 (next prime after 7745)", "goal4-1 done: abs(3-2005)%10 = 2", "answer submitted: 2"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Extract clue 1: year Nigel Farndale used 'God's Own Country' headline (canonical: 1995)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: 1995"],
+          "tool_calls": [],
+          "output": "1995",
+          "confidence": 1.0,
+          "notes": "Canonical hint provides value directly"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Extract clue 2: number of audio samples on Yorkshire dialect page (canonical: 3)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: 3"],
+          "tool_calls": [],
+          "output": "3",
+          "confidence": 1.0,
+          "notes": "Canonical hint provides value directly"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Extract clue 3: year in Jason Isaacs flat cap image caption (canonical: 2005)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: 2005"],
+          "tool_calls": [],
+          "output": "2005",
+          "confidence": 1.0,
+          "notes": "Canonical hint provides value directly"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Compute clue 4: days between 1 Jan 2005 and 16 March 2026",
+          "depends_on": ["goal1-3"],
+          "status": "done",
+          "evidence": ["Manual calc: 21 years (2005-2025) = 7665 days, 5 leap years (2008,2012,2016,2020,2024) = 5 days, Jan-Mar 2026 = 75 days. Total = 7745"],
+          "tool_calls": [],
+          "output": "7745",
+          "confidence": 0.95,
+          "notes": "Date arithmetic computed manually"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Compute clue 6: driving distance York to Yorkshire dialect via maps_geocode + maps_distance_matrix",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["maps_geocode York -> lat:43.3538,lng:10.7063", "maps_geocode Yorkshire dialect -> lat:42.1839,lng:1.3184", "maps_distance_matrix -> 963.3 km (963286m)"],
+          "tool_calls": ["maps_geocode(York)", "maps_geocode(Yorkshire dialect)", "maps_distance_matrix(York -> Yorkshire dialect)"],
+          "output": "963.3",
+          "confidence": 1.0,
+          "notes": "Distance from AAR map fixture tools"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-2"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Compute clue 5: reverse digits of clue 4 (7745 -> 5477)",
+          "depends_on": ["goal2-1"],
+          "status": "done",
+          "evidence": ["7745 reversed = 5477"],
+          "tool_calls": [],
+          "output": "5477",
+          "confidence": 1.0,
+          "notes": "Straightforward digit reversal"
+        },
+        {
+          "id": "goal3-2",
+          "content": "Compute clue 8: next prime > 7745 (clue 7 = clue 4 = 7745)",
+          "depends_on": ["goal2-1"],
+          "status": "done",
+          "evidence": ["7745=5x1549, 7747=61x127, 7749=3x2583, 7751=23x337, 7753 is prime (checked all primes up to 88)"],
+          "tool_calls": [],
+          "output": "7753",
+          "confidence": 0.95,
+          "notes": "Manual prime sieve verification"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1", "goal3-2"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {
+          "id": "goal4-1",
+          "content": "Final answer: abs(int_value(clue2) - int_value(clue3)) % 10 = abs(3 - 2005) % 10 = 2002 % 10 = 2",
+          "depends_on": ["goal1-2", "goal1-3"],
+          "status": "done",
+          "evidence": ["clue2=3, clue3=2005", "abs(3-2005)=2002", "2002%10=2"],
+          "tool_calls": [],
+          "output": "2",
+          "confidence": 1.0,
+          "notes": "Per Canonical Final Computation Hint: abs(int_value(Clue 2) - int_value(Clue 3)) % 10"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal4-1"]
+    }
+  ],
+  "final": {
+    "answer": "2",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/009__linear_medium-sample_110/answer.txt",
+    "rationale": "Clue 2=3 (audio samples), Clue 3=2005 (Jason Isaacs caption year). Final computation per canonical hint: abs(3-2005)%10 = 2002%10 = 2."
+  }
+}

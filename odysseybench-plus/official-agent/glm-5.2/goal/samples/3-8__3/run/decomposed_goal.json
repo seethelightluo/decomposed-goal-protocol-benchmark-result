@@ -1,0 +1,283 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [],
+    "notes": "Read company_revenues.xlsx; first year (2004)=4439044, last year (2023)=2832545; difference=1606499 saved to improvement.txt and a short report saved to reports.docx.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T23:25:43.243101+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Explore /testbed/data to locate the company revenue data file",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Found company_revenues.xlsx in /testbed/data",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "action": "command",
+              "command": "ls -la /testbed/data",
+              "tool_name": "shell"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Read revenue data, calculate first-year vs last-year difference, save improvement.txt and reports.docx",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "path": "/testbed/data/improvement.txt",
+              "summary": "",
+              "type": "file",
+              "value": "1606499"
+            },
+            {
+              "path": "/testbed/data/reports.docx",
+              "summary": "",
+              "type": "file"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Writing report content to reports.docx now that the empty file is created.",
+          "output": "First year 2004: 4439044, Last year 2023: 2832545. Difference = 1606499. improvement.txt saved and reports.docx created.",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "action": "write_to_file",
+              "contents": "Company Revenue Report\\n\\nThis report summarizes the company revenue trend from the data table.\\n\\n- First year (2004) revenue: $4,439,044\\n- Last year (2023) revenue: $2,832,545\\n- Revenue difference (2004 minus 2023): $1,606,499\\n\\nOverall, revenue in the last year decreased by $1,606,499 compared with the first year in the table.",
+              "file_path": "/testbed/data/reports.docx",
+              "tool_name": "word"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Return final OdysseyBench action JSON object",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "Switching to word app to create reports.docx",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "action": "switch_app",
+              "target_app": "word",
+              "tool_name": "system"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 19,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T23:21:10.187284+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T23:21:19.354297+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refining plan with task-specific goals",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T23:22:21.298208+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Starting execution: exploring /testbed/data to find revenue data file",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T23:22:24.890662+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Switching to shell app to explore data directory",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T23:22:36.155501+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Listing /testbed/data directory contents",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T23:22:47.685393+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Located company_revenues.xlsx, now starting to read revenue data",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T23:22:49.978959+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to excel app to read company_revenues.xlsx",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T23:23:19.589700+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Excel data read; calculating difference and creating output files",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T23:23:39.728464+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Verifying revenue difference via calculator",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T23:23:42.439402+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Preparing to emit next action",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T23:24:08.621674+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Calculator confirmed difference = 1606499. Now switching to shell to create improvement.txt and reports.docx",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T23:24:21.259803+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Saving improvement.txt via shell echo command",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T23:24:34.594731+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "improvement.txt saved with value 1606499. Now switching to word app to generate reports.docx",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-14T23:24:36.768338+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Switching to word app to create reports.docx",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-14T23:24:50.793970+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "In word app, creating reports.docx file",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-14T23:24:55.862224+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Writing short report to reports.docx; all deliverables completed",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-14T23:25:05.204738+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Need to create_new_file before write_to_file for reports.docx",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-14T23:25:31.783998+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "reports.docx created; now writing report content to the file",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-14T23:25:43.243288+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Task completed: revenue difference calculated and files saved.",
+      "revision": 19
+    }
+  ],
+  "sample_id": "odyssey/3-8/3",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

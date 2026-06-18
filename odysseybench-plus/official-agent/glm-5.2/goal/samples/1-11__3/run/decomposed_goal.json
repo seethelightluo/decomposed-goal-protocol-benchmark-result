@@ -1,0 +1,170 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal3-1"
+    ],
+    "notes": "Budget items in /testbed/data/company_budget.xlsx were already sorted in descending order by amount: salary=2000000, computer=50000, entertain=1000. No reordering required.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T10:53:04.176196+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Understand the current OdysseyBench task and available apps.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Task: sort items in budget descently in budget excel file. Available apps include excel.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Find the budget Excel file and switch to excel app",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Switching to shell to list files in /testbed/data",
+          "output": "Found company_budget.xlsx in /testbed/data",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Read, sort by budget descending, and save the Excel file",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "file": "/testbed/data/company_budget.xlsx",
+              "rows": "salary=2000000 > computer=50000 > entertain=1000",
+              "summary": ""
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "No cell edits required since rows are already in descending budget order",
+          "output": "Data already sorted descending: salary=2000000, computer=50000, entertain=1000",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 8,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T10:51:56.187851+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T10:52:08.993918+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Updated plan to sort items in budget excel file in descending order",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T10:52:20.134431+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to shell to find the budget excel file",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T10:52:33.212932+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "starting execution: read budget file",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T10:52:36.107254+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Found budget file, moving to reading it",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T10:52:45.974181+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Starting to read the budget Excel file",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T10:53:01.328890+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Budget data already in descending order; no reordering needed",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T10:53:04.176409+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 8
+    }
+  ],
+  "sample_id": "odyssey/1-11/3",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

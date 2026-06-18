@@ -1,0 +1,283 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Company budget Excel updated successfully: added header 'Increase Percentage Per Year' at (1,3), salary=5% at (2,3), computer=-10% at (3,3), entertain=10% at (4,3). All changes verified by reading the file.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T06:09:39.484074+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Locate the company budget Excel file under /testbed/data and inspect its structure (sheets, headers, data layout).",
+          "depends_on": [],
+          "evidence": [
+            {
+              "summary": "",
+              "type": "shell_output",
+              "value": "ls -la /testbed/data confirmed company_budget.xlsx (8509 bytes) exists"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "File read successfully via excel app",
+          "output": "Structure: (1,1)=Name, (1,2)=amount; (2,1)=salary/2000000, (3,1)=computer/50000, (4,1)=entertain/1000",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "purpose": "read company_budget.xlsx structure",
+              "result": "in progress",
+              "tool_name": "excel"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Add new header 'Increase Percentage Per Year', increase base salaries by 5%/yr, reduce computer expenses 10%/yr, increase entertainment expenses 10%/yr using the excel app.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "summary": "Header added at (1,3)",
+              "type": "tool_call",
+              "value": "set_cell (1,3)='Increase Percentage Per Year'"
+            },
+            {
+              "summary": "Salary percentage added at (2,3)",
+              "type": "tool_call",
+              "value": "set_cell (2,3)=5%"
+            },
+            {
+              "summary": "Computer percentage added at (3,3)",
+              "type": "tool_call",
+              "value": "set_cell (3,3)=-10%"
+            },
+            {
+              "summary": "Entertain percentage added at (4,3)",
+              "type": "tool_call",
+              "value": "set_cell (4,3)=10%"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "All four cells written to column 3 successfully",
+          "output": "Column 3 populated: header 'Increase Percentage Per Year', salary=5%, computer=-10%, entertain=10%",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Verify changes saved to the file and return one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "summary": "Read file to verify changes",
+              "type": "tool_call",
+              "value": "read_file confirmed (1,3)=Increase Percentage Per Year, (2,3)=5%, (3,3)=-10%, (4,3)=10%"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Verified file contents match expected changes - all 4 cells in column 3 correct",
+          "output": "All changes saved and verified: header added, salary=5%, computer=-10%, entertain=10%",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 17,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T06:02:15.324281+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T06:02:41.076728+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1",
+        "updated layer 1 exports_to_next_layer",
+        "updated layer 2 exports_to_next_layer",
+        "updated layer 3 exports_to_next_layer"
+      ],
+      "reason": "Revised plan for company budget Excel update task",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T06:02:45.278361+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T06:02:53.689884+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T06:03:07.992956+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Marking goal1-1 as in progress",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T06:03:29.827404+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "File located, switching to excel app to inspect structure",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T06:03:39.222859+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T06:04:26.992418+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "File structure inspected: Headers in row 1 (Name, amount), data rows 2-4 (salary=2000000, computer=50000, entertain=1000). Proceeding to add new column 3 with increase percentages.",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T06:04:34.613960+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "All Excel cells updated successfully via excel app",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T06:04:52.058491+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Correcting premature done status - set_cell commands not yet executed in OdysseyBench environment",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T06:04:56.012292+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Logging first set_cell execution for header",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T06:07:58.447656+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Header done; proceeding to set percentage values per row",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T06:08:40.229533+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Header (1,3), salary=5% (2,3), computer=-10% (3,3) executed. Next: set entertain=10% at (4,3).",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-14T06:09:11.576621+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "All percentage cells set: (1,3) header, (2,3)=5% salary, (3,3)=-10% computer, (4,3)=10% entertain. goal2-1 done; verify file next.",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-14T06:09:36.649303+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "File verified: header 'Increase Percentage Per Year' added at (1,3), salary=5% (2,3), computer=-10% (3,3), entertain=10% (4,3). All changes confirmed saved.",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-14T06:09:39.484295+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-14T06:09:47.701556+00:00",
+      "changes": [
+        "updated layer 1 carry_forward",
+        "updated layer 1 exports_to_next_layer"
+      ],
+      "reason": "updating layer 1 exports_to_next_layer",
+      "revision": 17
+    }
+  ],
+  "sample_id": "odyssey/1-6/4",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

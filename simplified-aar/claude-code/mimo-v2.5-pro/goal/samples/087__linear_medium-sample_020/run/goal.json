@@ -1,0 +1,161 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_020",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T19:45:32Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed all clues and final computation",
+      "changed_at": "2026-06-12T19:46:30Z",
+      "changes": ["executed map tool chains for clues 2 and 3", "computed final answer", "submitted answer"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Extract location from Santiago a Mil Wikipedia page",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction hint: 'Santiago, Chile  Chile'"],
+          "tool_calls": [],
+          "output": "Santiago, Chile  Chile",
+          "confidence": 1.0,
+          "notes": "Canonical value from instruction"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Count parks near Santiago using maps_search_places",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["maps_search_places returned 3 places matching 'parks near Santiago, Chile  Chile'"],
+          "tool_calls": ["maps_search_places(query='parks near Santiago, Chile  Chile')"],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "poi_count = 3 from tool result"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 3: Get elevation of Chile via maps_geocode then maps_elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode('Chile') returned coords (40.3698, 14.424)", "maps_elevation returned elevation 2.0"],
+          "tool_calls": ["maps_geocode(address='Chile')", "maps_elevation(locations=[{lat: 40.3698, lng: 14.424}])"],
+          "output": 2.0,
+          "confidence": 1.0,
+          "notes": "elevation = 2.0 from tool result"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 4: Convert elevation to Roman numerals, count characters",
+          "depends_on": ["goal1-3"],
+          "status": "done",
+          "evidence": ["elevation = 2, Roman = 'II', length = 2"],
+          "tool_calls": [],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "Not needed for final computation"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 5: Gastown coordinates",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical: 49.284688; -123.110953"],
+          "tool_calls": [],
+          "output": "49.284688; -123.110953",
+          "confidence": 1.0,
+          "notes": "Canonical value"
+        },
+        {
+          "id": "goal2-3",
+          "content": "Clue 6: George Square coordinates",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical: 55.86111; -4.25028"],
+          "tool_calls": [],
+          "output": "55.86111; -4.25028",
+          "confidence": 1.0,
+          "notes": "Canonical value"
+        },
+        {
+          "id": "goal2-4",
+          "content": "Clue 7: Finborough Theatre capacity",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical: 50"],
+          "tool_calls": [],
+          "output": 50,
+          "confidence": 1.0,
+          "notes": "Canonical value"
+        },
+        {
+          "id": "goal2-5",
+          "content": "Clue 8: Next prime after 50",
+          "depends_on": ["goal2-4"],
+          "status": "done",
+          "evidence": ["53 is the next prime after 50"],
+          "tool_calls": [],
+          "output": 53,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-6",
+          "content": "Clue 9: Year Sondheim read script",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical: 1979"],
+          "tool_calls": [],
+          "output": 1979,
+          "confidence": 1.0,
+          "notes": "Canonical value"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 10: Compute abs(int_value(Clue2) - int_value(Clue3)) % 10",
+          "depends_on": ["goal1-2", "goal1-3"],
+          "status": "done",
+          "evidence": ["Clue 2 = 3 (poi_count)", "Clue 3 = 2.0 (elevation)", "abs(3 - 2) % 10 = 1"],
+          "tool_calls": [],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "Final answer = 1"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": 1,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/087__linear_medium-sample_020/answer.txt",
+    "rationale": "Clue 2 (parks near Santiago): poi_count = 3 from maps_search_places. Clue 3 (elevation of Chile): elevation = 2.0 from maps_geocode + maps_elevation. Final: abs(int_value(3) - int_value(2)) % 10 = abs(3-2) % 10 = 1."
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T20:02:39.390618+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.0,
+          "content": "Understand task: read Bob's calendar, identify class event names, send email to Bob only with event names",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Switch to calendar app and read Bob's calendar events to find class-related events",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "events": [
+                "class",
+                "nap",
+                "lunch",
+                "dinner",
+                "sleeping"
+              ],
+              "source": "calendar.list_events",
+              "summary": "",
+              "username": "Bob"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Class event found: summary 'class' from 16:00-18:00",
+          "output": "Bob's events: class (16:00-18:00), nap (13:00-14:00), lunch (12:00-13:00), dinner (18:30-19:30), sleeping (08:00-11:00). Class event name: 'class'",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "app": "calendar",
+              "arguments": {
+                "username": "Bob"
+              },
+              "tool_name": "list_events"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Send email to Bob only using the class event names",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "Switching to email app to send email to Bob with event name 'class'",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "app": "email",
+              "arguments": {
+                "content": "class",
+                "recipient": "Bob",
+                "sender": "Alice",
+                "subject": "class"
+              },
+              "tool_name": "send_email"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 6,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T20:01:35.952281+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T20:01:45.220620+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refining plan for reading Bob's calendar and sending email for class",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T20:01:57.109148+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T20:02:18.406834+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Calendar events read; class event identified as \"class\". Now switching to email app to send email to Bob.",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T20:02:32.851912+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Sending email to Bob only with class event name as content/subject",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T20:02:39.390796+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Email sent to Bob for the 'class' calendar event; task complete.",
+      "revision": 6
+    }
+  ],
+  "sample_id": "odyssey/2-40/1",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

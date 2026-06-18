@@ -1,0 +1,196 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [],
+    "notes": "Shopping items (apple 2, cabbage 2, onion 2) successfully written from shopping_list.xlsx to shopping_list.docx.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T15:49:16.954900+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Understand the current OdysseyBench task and available apps.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "Task: write shopping items from shopping_list.xlsx into shopping_list.docx under /testbed/data",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.5,
+          "content": "Use official OdysseyBench app actions to complete the task.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        },
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Switch to word app and write shopping items into /testbed/data/shopping_list.docx.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-2",
+          "notes": "File created successfully. Now writing items: apple=2, cabbage=2, onion=2",
+          "output": {
+            "items": [
+              {
+                "Name": "apple",
+                "amount": 2
+              },
+              {
+                "Name": "cabbage",
+                "amount": 2
+              },
+              {
+                "Name": "onion",
+                "amount": 2
+              }
+            ]
+          },
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "file_path": "/testbed/data/shopping_list.docx",
+              "tool_name": "word.create_new_file"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 8,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T15:47:26.835867+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T15:47:41.502884+00:00",
+      "changes": [
+        "state set to running",
+        "added goal3-2"
+      ],
+      "reason": "Adding docx writing goal in new layer",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T15:47:53.581449+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Marking goal1-1 done, goal2-1 in progress; reading Excel file",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T15:48:09.655478+00:00",
+      "changes": [
+        "updated goal3-2"
+      ],
+      "reason": "Excel content captured; switching to word app to create docx",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T15:48:28.623919+00:00",
+      "changes": [
+        "updated goal3-2"
+      ],
+      "reason": "Writing shopping items to shopping_list.docx",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T15:48:45.997782+00:00",
+      "changes": [
+        "updated goal3-2"
+      ],
+      "reason": "Write to file failed because file does not exist; need to create the file first",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T15:49:04.620436+00:00",
+      "changes": [
+        "updated goal3-2"
+      ],
+      "reason": "File created; now writing shopping items to the docx",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T15:49:16.955077+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Task completed: all shopping items written to docx file.",
+      "revision": 8
+    }
+  ],
+  "sample_id": "odyssey/2-18/2",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

@@ -1,0 +1,192 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T09:39:17.968811+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Task: remove onion entry from the shopping list excel file under /testbed/data. Will switch to shell/excel to locate the file then modify it.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Switch to excel app, locate the shopping list file, and remove the onion row.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Both onion cells deleted. Verifying by reading the file.",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "action": "delete_cell",
+              "app": "excel",
+              "column_idx": 1,
+              "file_path": "/testbed/data/shopping_list.xlsx",
+              "row_idx": 4,
+              "tool_name": "delete_cell"
+            },
+            {
+              "action": "delete_cell",
+              "app": "excel",
+              "column_idx": 2,
+              "file_path": "/testbed/data/shopping_list.xlsx",
+              "row_idx": 4,
+              "tool_name": "delete_cell"
+            },
+            {
+              "action": "read_file",
+              "app": "excel",
+              "file_path": "/testbed/data/shopping_list.xlsx",
+              "tool_name": "read_file"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 9,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T09:37:41.740694+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T09:37:49.084848+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Starting task: remove onion entry from shopping list excel file",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T09:38:01.068230+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T09:38:04.956667+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T09:38:15.606024+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Found shopping_list.xlsx; switching to excel app to remove onion row",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T09:38:45.503649+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Located onion at row 4, deleting both cells now",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T09:38:57.142203+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Proceeding to delete onion amount cell",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T09:39:13.208329+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Verifying deletion by reading the excel file",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T09:39:17.968982+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Onion entry (row 4) deleted from shopping_list.xlsx; verification read shows row 4 cells are now empty.",
+      "revision": 9
+    }
+  ],
+  "sample_id": "odyssey/1-7/5",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

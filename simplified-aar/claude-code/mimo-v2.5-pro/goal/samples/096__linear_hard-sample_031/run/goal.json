@@ -1,0 +1,245 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "hard-sample_031",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T20:00:00Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed all goals and computed final answer",
+      "changed_at": "2026-06-12T20:05:00Z",
+      "changes": ["updated all goal statuses to done", "computed final answer = 1"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "g1-1",
+          "content": "Clue 1: Extract coordinates from Denmark Vesey House Wikipedia page",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical extraction hint: 32°46′55.7″N 79°56′28″W"],
+          "tool_calls": [],
+          "output": "32°46′55.7″N 79°56′28″W",
+          "confidence": 1.0,
+          "notes": "Canonical value from instruction.md"
+        },
+        {
+          "id": "g1-2",
+          "content": "Clue 2: Extract cause of death of Denmark Vesey",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical extraction hint: Execution by hanging"],
+          "tool_calls": [],
+          "output": "Execution by hanging",
+          "confidence": 1.0,
+          "notes": "Canonical value from instruction.md"
+        },
+        {
+          "id": "g1-3",
+          "content": "Clue 3: Alphabetical position of first letter of cause-of-death term (E=5)",
+          "depends_on": ["g1-2"],
+          "status": "done",
+          "evidence": ["cause of death starts with E", "E = 5th letter"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Execution -> E -> 5"
+        },
+        {
+          "id": "g1-4",
+          "content": "Clue 4: Charleston Historic District added to NRHP date",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical extraction hint: October 15, 1966"],
+          "tool_calls": [],
+          "output": "October 15, 1966",
+          "confidence": 1.0,
+          "notes": "Canonical value from instruction.md"
+        },
+        {
+          "id": "g1-7",
+          "content": "Clue 7: Year New Orleans established historic district / Vieux Carré Commission",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical extraction hint: 1937"],
+          "tool_calls": [],
+          "output": "1937",
+          "confidence": 1.0,
+          "notes": "Canonical value from instruction.md"
+        },
+        {
+          "id": "g1-8",
+          "content": "Clue 8: NHPA effective date",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical extraction hint: October 15, 1966"],
+          "tool_calls": [],
+          "output": "October 15, 1966",
+          "confidence": 1.0,
+          "notes": "Canonical value from instruction.md"
+        },
+        {
+          "id": "g1-9",
+          "content": "Clue 9: Compute span in days between 1937-01-01 and 2026-03-16",
+          "depends_on": ["g1-7"],
+          "status": "done",
+          "evidence": ["python3 datetime computation"],
+          "tool_calls": ["python_execute_code"],
+          "output": 32581,
+          "confidence": 1.0,
+          "notes": "(2026-03-16 - 1937-01-01).days = 32581"
+        },
+        {
+          "id": "g1-10",
+          "content": "Clue 10: National Trust for Historic Preservation supporters count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical extraction hint: 1000000"],
+          "tool_calls": [],
+          "output": 1000000,
+          "confidence": 1.0,
+          "notes": "Canonical value from instruction.md"
+        },
+        {
+          "id": "g1-11",
+          "content": "Clue 11: Advisory Council on Historic Preservation formation year",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical extraction hint: 1966"],
+          "tool_calls": [],
+          "output": "1966",
+          "confidence": 1.0,
+          "notes": "Canonical value from instruction.md"
+        },
+        {
+          "id": "g1-14",
+          "content": "Clue 14: Historic Preservation Fund - NHPA enacted year",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical extraction hint: 1966"],
+          "tool_calls": [],
+          "output": 1966,
+          "confidence": 1.0,
+          "notes": "Canonical value from instruction.md"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1-3", "g1-9", "g1-14"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "g2-5",
+          "content": "Clue 5: Use maps_search_places for 'restaurants near Roosevelt Avenue' → poi_count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 5 places"],
+          "tool_calls": ["mcp__aar__maps_search_places"],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "5 restaurants found near Roosevelt Avenue"
+        },
+        {
+          "id": "g2-12",
+          "content": "Clue 12: Geocode Armstrong County, then historical weather for 1966-10-15 sunshine duration",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode coords: 39.4067,17.8816", "weather_historical sunshine_duration: 22483"],
+          "tool_calls": ["mcp__aar__maps_geocode", "weather_historical"],
+          "output": 22483,
+          "confidence": 1.0,
+          "notes": "sunshine_duration[0] = 22483 seconds"
+        },
+        {
+          "id": "g2-15",
+          "content": "Clue 15: Driving duration from '9 Channel Nine Court Toronto' to Charleston",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_directions duration: 1148 mins"],
+          "tool_calls": ["mcp__aar__maps_directions"],
+          "output": 1148,
+          "confidence": 1.0,
+          "notes": "driving duration = 1148 minutes"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g2-5", "g2-12", "g2-15"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "g3-6",
+          "content": "Clue 6: Reverse digits of restaurant count (clue 5 = 5)",
+          "depends_on": ["g2-5"],
+          "status": "done",
+          "evidence": ["str(5)[::-1] = '5' -> int = 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Single digit reversed is same: 5"
+        },
+        {
+          "id": "g3-13",
+          "content": "Clue 13: Digital root of sunshine seconds (clue 12 = 22483)",
+          "depends_on": ["g2-12"],
+          "status": "done",
+          "evidence": ["2+2+4+8+3=19 -> 1+9=10 -> 1+0=1"],
+          "tool_calls": [],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "digital_root(22483) = 1"
+        },
+        {
+          "id": "g3-16",
+          "content": "Clue 16: Largest prime factor of driving duration minutes (clue 15 = 1148)",
+          "depends_on": ["g2-15"],
+          "status": "done",
+          "evidence": ["1148 = 2^2 * 7 * 41, largest prime = 41"],
+          "tool_calls": [],
+          "output": 41,
+          "confidence": 1.0,
+          "notes": "largest_prime_factor(1148) = 41"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g3-6"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {
+          "id": "g4-17",
+          "content": "Clue 17: digital_root(int_value(Clue 3) + int_value(Clue 5) + int_value(Clue 6) + int_value(Clue 14))",
+          "depends_on": ["g1-3", "g2-5", "g3-6", "g1-14"],
+          "status": "done",
+          "evidence": ["5 + 5 + 5 + 1966 = 1981", "1+9+8+1=19 -> 1+9=10 -> 1+0=1"],
+          "tool_calls": [],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "digital_root(5+5+5+1966) = digital_root(1981) = 1"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": []
+    }
+  ],
+  "final": {
+    "answer": 1,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/096__linear_hard-sample_031/answer.txt",
+    "rationale": "Clue 3=5 (E=5), Clue 5=5 (restaurants), Clue 6=5 (reverse of 5), Clue 14=1966. Sum=1981, digital_root=1."
+  }
+}

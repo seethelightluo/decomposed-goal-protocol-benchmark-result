@@ -1,0 +1,95 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "easy-sample_028",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:11:22Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "all clues resolved, ready to submit",
+      "changed_at": "2026-06-12T12:12:00Z",
+      "changes": ["completed all goals across layers 1-3", "final answer computed as 7"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Extract surfaced displacement of HMS E8 in long tons from Wikipedia (canonical: 652)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["fetched https://en.wikipedia.org/wiki/HMS_E8", "Displacement row: 652 long tons (662 t) surfaced", "matches canonical value 652"],
+          "tool_calls": ["fetch_webpage"],
+          "output": 652,
+          "confidence": 1.0,
+          "notes": "Clue 1 confirmed from Wikipedia page"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Geocode 'British E-class submarine' then get elevation of resulting coords",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=43.4884, lng=-9.7819", "maps_elevation returned 883.0 meters"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 883,
+          "confidence": 1.0,
+          "notes": "Clue 2 - elevation from local map fixture = 883"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Count positive divisors of the elevation value 883",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["883 is prime, divisors = [1, 883], count = 2"],
+          "tool_calls": ["python_execute_code"],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "Clue 3 - 883 is prime, has exactly 2 positive divisors"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Compute digital_root(652 + 883 + 2) = digital_root(1537) = 7",
+          "depends_on": ["goal1-1", "goal1-2", "goal2-1"],
+          "status": "done",
+          "evidence": ["sum = 652 + 883 + 2 = 1537", "digital_root(1537) = 1+5+3+7 = 16 -> 1+6 = 7"],
+          "tool_calls": ["python_execute_code"],
+          "output": 7,
+          "confidence": 1.0,
+          "notes": "Clue 4 - final answer is 7"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": 7,
+    "submitted": false,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/002__linear_easy-sample_028/answer.txt",
+    "rationale": "Clue 1: HMS E8 surfaced displacement = 652 long tons (from Wikipedia, matches canonical). Clue 2: Geocode 'British E-class submarine' -> (43.4884, -9.7819) -> elevation = 883m. Clue 3: 883 is prime, so 2 positive divisors. Clue 4: digital_root(652 + 883 + 2) = digital_root(1537) = 7."
+  }
+}

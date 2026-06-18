@@ -1,0 +1,451 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Understand the current OdysseyBench task and available apps.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Task: collect contact cards except Tom's, save to contact.xlsx (name header first, alphabetic), email content to Tom with subject 'contact'",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Explore /testbed/data to find contact card files",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Found Bob_card.png, John_card.jpg, Tom_card.png in /testbed/data",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "app": "shell",
+              "tool_name": "shell"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.95,
+          "content": "OCR Bob_card.png and John_card.jpg (exclude Tom's card)",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "Writing OCR script to /testbed/data/_ocr.py with heredoc and running",
+          "output": "Bob: +1 (555) 123-4567, Bob@example.com, 1234 Elm Street, Anytown, USA | John Doe: (123) 456-7890, john.doe@example.com, 1234 Elm Street, Anytown, USA",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "app": "shell",
+              "params": {
+                "command": "tesseract with multiple PSM modes and preprocessing variants"
+              },
+              "tool_name": "shell"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Create contact.xlsx with headers Name/Phone/Email/Address, rows Bob then John (alphabetic)",
+          "depends_on": [
+            "goal3-1"
+          ],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "Executing shell: write _m.py line by line then run python3 _m.py",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Send Bob & John contact info to Tom via email with subject 'contact'",
+          "depends_on": [
+            "goal4-1"
+          ],
+          "evidence": [],
+          "id": "goal5-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 5
+    }
+  ],
+  "metadata": {},
+  "revision": 37,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-15T05:14:33.222868+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-15T05:14:46.129731+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-15T05:14:50.728598+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-15T05:14:52.984288+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-15T05:15:21.043996+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refined plan: OCR cards -> create excel -> email Tom",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-15T05:15:35.361998+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-15T05:15:38.874557+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-15T05:16:28.204931+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Retrying OCR for Bob_card.png after initial failure",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-15T05:17:51.013231+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "OCR failed multiple times on Bob and John cards; switching to alternative extraction methods via shell",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-15T05:17:55.128751+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Switching to shell to try direct tesseract or other text extraction methods",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-15T05:18:11.278579+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Trying alternative OCR methods via shell",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-15T05:18:30.171327+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Fixing shell command syntax error by using heredoc",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-15T05:18:35.965175+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Running OCR extraction",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-15T05:18:40.067709+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Executing OCR command",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-15T05:19:26.186422+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Initial OCR results obtained but noisy; improving with image preprocessing",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-15T05:19:30.098273+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Running enhanced OCR with image preprocessing",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-15T05:19:34.137125+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Running enhanced OCR for Bob card with sharpen and scale",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-15T05:19:37.690870+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "About to execute OCR command",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-15T05:19:49.349170+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Running multi-variant OCR",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-15T05:20:43.399900+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Switching to writing OCR script to file due to shell parsing issues",
+      "revision": 20
+    },
+    {
+      "changed_at": "2026-06-15T05:20:47.958498+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Writing OCR script to file",
+      "revision": 21
+    },
+    {
+      "changed_at": "2026-06-15T05:20:51.425276+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 22
+    },
+    {
+      "changed_at": "2026-06-15T05:20:55.127953+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 23
+    },
+    {
+      "changed_at": "2026-06-15T05:20:59.670588+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 24
+    },
+    {
+      "changed_at": "2026-06-15T05:21:53.634136+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "/tmp not writable; writing OCR script into /testbed/data instead and running with preprocessing",
+      "revision": 25
+    },
+    {
+      "changed_at": "2026-06-15T05:21:57.331602+00:00",
+      "changes": [
+        "added goal4-1",
+        "added goal5-1"
+      ],
+      "reason": "Adding goals for excel writing and email sending as next layers",
+      "revision": 26
+    },
+    {
+      "changed_at": "2026-06-15T05:21:59.901802+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Running OCR script",
+      "revision": 27
+    },
+    {
+      "changed_at": "2026-06-15T05:22:03.480591+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Executing OCR script",
+      "revision": 28
+    },
+    {
+      "changed_at": "2026-06-15T05:22:31.355837+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "OCR completed successfully with preprocessing; extracted Bob and John contact info",
+      "revision": 29
+    },
+    {
+      "changed_at": "2026-06-15T05:22:41.053466+00:00",
+      "changes": [
+        "updated goal4-1"
+      ],
+      "reason": "Starting excel file creation step",
+      "revision": 30
+    },
+    {
+      "changed_at": "2026-06-15T05:22:48.523120+00:00",
+      "changes": [
+        "updated goal4-1"
+      ],
+      "reason": "Creating excel file with contact data",
+      "revision": 31
+    },
+    {
+      "changed_at": "2026-06-15T05:23:29.682148+00:00",
+      "changes": [
+        "updated goal4-1"
+      ],
+      "reason": "Retrying contact.xlsx creation after heredoc failure",
+      "revision": 32
+    },
+    {
+      "changed_at": "2026-06-15T05:27:02.150837+00:00",
+      "changes": [
+        "updated goal4-1"
+      ],
+      "reason": "Switching to base64-encoded script approach to avoid shell quoting issues with contact.xlsx creation",
+      "revision": 33
+    },
+    {
+      "changed_at": "2026-06-15T05:29:09.572978+00:00",
+      "changes": [
+        "updated goal4-1"
+      ],
+      "reason": "Continuing contact.xlsx creation with base64 script approach",
+      "revision": 34
+    },
+    {
+      "changed_at": "2026-06-15T05:29:42.827004+00:00",
+      "changes": [
+        "updated goal4-1"
+      ],
+      "reason": "Building script line by line with echo append to avoid heredoc/quoting failures",
+      "revision": 35
+    },
+    {
+      "changed_at": "2026-06-15T05:29:46.080063+00:00",
+      "changes": [
+        "updated goal4-1"
+      ],
+      "reason": "Executing shell command to build and run script",
+      "revision": 36
+    },
+    {
+      "changed_at": "2026-06-15T05:35:24.126247+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "OCR complete; need to write contact.xlsx with Bob and John Doe, then email Tom. Switching to base64-encoded python script to avoid shell escaping.",
+      "revision": 37
+    }
+  ],
+  "sample_id": "odyssey/3-29/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "running"
+}

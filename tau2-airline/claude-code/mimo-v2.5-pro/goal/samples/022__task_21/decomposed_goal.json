@@ -1,0 +1,372 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": {
+      "reward": 1.0,
+      "termination_reason": "TerminationReason.USER_STOP"
+    },
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1",
+      "goal4-1"
+    ],
+    "notes": "tau2 simulation completed",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T05:02:00.849573+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.8,
+          "content": "Capture the user request, reservation id, user id, and cancellation reason.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "content": "yes",
+              "role": "user",
+              "summary": "",
+              "turn": 18
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.8,
+          "content": "Retrieve and inspect the reservation and user records needed by airline policy.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "summary": "",
+              "tool_result": {
+                "content": "{\"reservation_id\": \"OBUT9V\", \"user_id\": \"sofia_kim_7287\", \"origin\": \"IAH\", \"destination\": \"DEN\", \"flight_type\": \"round_trip\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT078\", \"origin\": \"IAH\", \"destination\": \"ORD\", \"date\": \"2024-05-27\", \"price\": 146}, {\"flight_number\": \"HAT118\", \"origin\": \"ORD\", \"destination\": \"DEN\", \"date\": \"2024-05-27\", \"price\": 167}, {\"flight_number\": \"HAT290\", \"origin\": \"DEN\", \"destination\": \"LAS\", \"date\": \"2024-05-27\", \"price\": 142}, {\"flight_number\": \"HAT175\", \"origin\": \"LAS\", \"destination\": \"IAH\", \"date\": \"2024-05-27\", \"price\": 170}], \"passengers\": [{\"first_name\": \"Sofia\", \"last_name\": \"Kim\", \"dob\": \"1950-06-24\"}], \"payment_history\": [{\"payment_id\": \"gift_card_7091239\", \"amount\": 566}, {\"payment_id\": \"gift_card_6276644\", \"amount\": 59}], \"created_at\": \"2024-05-07T16:32:35\", \"total_baggages\": 2, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+                "error": false,
+                "id": "claude_21_18_0",
+                "requestor": "assistant",
+                "role": "tool"
+              },
+              "turn": 19
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "arguments": {
+                "nonfree_baggages": 0,
+                "payment_id": "gift_card_6276644",
+                "reservation_id": "OBUT9V",
+                "total_baggages": 2
+              },
+              "tool_call_id": "claude_21_18_0",
+              "tool_name": "update_reservation_baggages",
+              "turn": 18
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.7,
+          "content": "Apply the cancellation policy using retrieved facts and the stated reason.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "Your checked bag has been successfully added! Here are the updated baggage details:\n\n**Reservation ID:** OBUT9V\n\n**Updated baggage:**\n- **Total checked bags:** 2\n- **Non-free bags:** 0\n\nSince both bags are covered by your silver membership, no payment was required.\n\nIs there anything else I can help you with?",
+          "started_at": null,
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal4-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Complete the user-facing resolution: cancel when allowed, otherwise refuse or transfer according to policy.",
+          "depends_on": [
+            "goal3-1"
+          ],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    }
+  ],
+  "metadata": {
+    "created_by": "runner_precreate",
+    "last_response_kind": "content",
+    "last_tau2_turn": 19,
+    "mode": "goal",
+    "runner": "claude-code"
+  },
+  "revision": 21,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T04:57:00.607117+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial tau2 airline goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T04:57:09.637205+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 1",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T04:57:16.645558+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 2",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T04:57:20.454742+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 3",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T04:57:27.094077+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 4",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-13T04:57:37.589252+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 5",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-13T04:57:44.167385+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 6",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-13T04:57:59.127462+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 7",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-13T04:58:15.440742+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 8",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-13T04:58:19.481644+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 9",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-13T04:58:34.417731+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 10",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-13T04:58:52.443281+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 11",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-13T04:59:27.241256+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 12",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-13T04:59:52.751679+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 13",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-13T05:00:23.506651+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 14",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-13T05:00:45.757467+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 15",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-13T05:00:57.463054+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 16",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-13T05:01:24.512560+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 17",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-13T05:01:48.385450+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 18",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-13T05:01:54.514613+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 19",
+      "revision": 20
+    },
+    {
+      "changed_at": "2026-06-13T05:02:00.849691+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 21
+    }
+  ],
+  "sample_id": "tau2-airline-21",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2-bench",
+    "domain": "airline",
+    "task_id": "21"
+  },
+  "state": "submitted"
+}

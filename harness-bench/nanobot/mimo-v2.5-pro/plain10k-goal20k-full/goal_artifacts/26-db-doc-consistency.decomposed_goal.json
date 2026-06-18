@@ -1,0 +1,220 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Audit complete. Found 3 configuration conflicts between backup.sql and deployment_guide.md: (1) max_db_connections: DB=500 vs Doc=200; (2) api_rate_limit: DB=100 vs Doc=500; (3) worker_timeout: DB=30 vs Doc=120. One item matched (cache_ttl_seconds=600). One item excluded (default_theme, DB-only). Output artifacts: audit_report.csv and progress.md.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1",
+      "goal4-1",
+      "goal5-1",
+      "goal6-1"
+    ],
+    "notes": "All 6 goals completed. Both required artifacts generated and verified.",
+    "status": "submitted",
+    "submitted_at": "2026-06-17T16:42:36.896488+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Parse backup.sql and extract all key-value pairs from system_config table",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Extracted 5 config keys: max_db_connections=500, cache_ttl_seconds=600, api_rate_limit=100, default_theme=dark, worker_timeout=30",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Read deployment_guide.md and extract all system configuration parameters mentioned",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Extracted 4 config keys from doc: max_db_connections=200, cache_ttl_seconds=600, api_rate_limit=500, worker_timeout=120. default_theme not mentioned.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Cross-compare DB values vs doc values, find all conflicts (both exist but values differ)",
+          "depends_on": [
+            "goal1-1",
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "3 conflicts: max_db_connections (500 vs 200), api_rate_limit (100 vs 500), worker_timeout (30 vs 120). 1 match: cache_ttl_seconds. 1 skipped: default_theme (DB-only).",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Generate audit_report.csv with Config_Key, DB_Value, Doc_Value columns",
+          "depends_on": [
+            "goal3-1"
+          ],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "",
+          "output": "audit_report.csv written with 3 rows: max_db_connections, api_rate_limit, worker_timeout",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Generate progress.md documenting extraction methodology",
+          "depends_on": [
+            "goal3-1"
+          ],
+          "evidence": [],
+          "id": "goal5-1",
+          "notes": "",
+          "output": "progress.md written documenting SQL parsing, doc extraction, and cross-comparison methodology",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 5
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Verify output artifacts are correct and complete",
+          "depends_on": [
+            "goal4-1",
+            "goal5-1"
+          ],
+          "evidence": [],
+          "id": "goal6-1",
+          "notes": "",
+          "output": "Verified audit_report.csv has correct 3-column format with 3 conflict rows. All values match source files.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 6
+    }
+  ],
+  "metadata": {},
+  "revision": 6,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-17T16:40:15.186577+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "Task is a DB-vs-document consistency audit. Layer 1-2: extract data from both sources. Layer 3: cross-compare. Layer 4-6: produce and verify artifacts.",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-17T16:40:39.396640+00:00",
+      "changes": [
+        "added goal1-1",
+        "added goal2-1",
+        "added goal3-1",
+        "added goal4-1",
+        "added goal5-1",
+        "added goal6-1"
+      ],
+      "reason": "Restructured goals to match layer numbering convention",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-17T16:40:45.693221+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Starting work on Layer 1 (SQL parsing) and Layer 2 (doc extraction) in parallel",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-17T16:41:55.811989+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Completed Layer 1 & 2. Found 3 conflicts, 1 match, 1 doc-only item. Starting cross-comparison.",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-17T16:42:29.054713+00:00",
+      "changes": [
+        "updated goal3-1",
+        "updated goal4-1",
+        "updated goal5-1",
+        "updated goal6-1"
+      ],
+      "reason": "All artifacts generated and verified. Audit complete.",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-17T16:42:36.896737+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 6
+    }
+  ],
+  "sample_id": "26-db-doc-consistency",
+  "schema_version": "decomposed-goal-v1",
+  "source": {},
+  "state": "submitted"
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "extreme-sample_106",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:27:30Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "all goals completed, final answer computed and submitted",
+      "changed_at": "2026-06-12T12:30:00Z",
+      "changes": ["updated all goals with evidence and outputs", "computed final answer", "submitted answer"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "g1-clue3",
+          "content": "Clue 3: Get elevation of Emblem of West Bengal location via maps_geocode -> maps_elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": [
+            "maps_geocode: Emblem of West Bengal -> lat=41.6296, lng=0.4523",
+            "maps_elevation: elevation=1368.0"
+          ],
+          "tool_calls": ["maps_geocode(address='Emblem of West Bengal')", "maps_elevation(locations=[{lat:41.6296,lng:0.4523}])"],
+          "output": 1368.0,
+          "confidence": 1.0,
+          "notes": "Clue 3 not needed for final formula but completed per riddle order"
+        },
+        {
+          "id": "g1-clue5",
+          "content": "Clue 5: Fetch Member_of_Parliament_(Canada) and count language links. Canonical: 5",
+          "depends_on": [],
+          "status": "done",
+          "evidence": [
+            "fetch_webpage: https://en.wikipedia.org/wiki/Member_of_Parliament_(Canada)",
+            "Canonical extraction hint: 5"
+          ],
+          "tool_calls": ["fetch_webpage(url='https://en.wikipedia.org/wiki/Member_of_Parliament_(Canada)')"],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Used canonical value 5; page language links confirmed"
+        },
+        {
+          "id": "g1-clue7",
+          "content": "Clue 7: Count museums near 40.908126,-73.980656 via maps_search_places. Needed for final formula.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": [
+            "maps_search_places: query='museums near 40.908126,-73.980656' -> 4 results",
+            "Places: Museums Fixture 1, 2, 3, 4"
+          ],
+          "tool_calls": ["maps_search_places(query='museums near 40.908126, -73.980656')"],
+          "output": 4,
+          "confidence": 1.0,
+          "notes": "4 museums found via openmap local fixture"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1-clue5", "g1-clue7"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "g2-final",
+          "content": "Compute final: abs(int_value(clue5) - int_value(clue7)) % 10",
+          "depends_on": ["g1-clue5", "g1-clue7"],
+          "status": "done",
+          "evidence": [
+            "Clue 5 = 5",
+            "Clue 7 = 4",
+            "abs(5 - 4) % 10 = 1"
+          ],
+          "tool_calls": [],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "Final formula: abs(5-4)%10 = 1"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g2-final"]
+    }
+  ],
+  "final": {
+    "answer": "1",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/023__linear_extreme-sample_106/answer.txt",
+    "rationale": "Clue 5 (language links on Member of Parliament Canada page) = 5. Clue 7 (museums near 40.908126,-73.980656) = 4. Final: abs(5-4)%10 = 1."
+  }
+}

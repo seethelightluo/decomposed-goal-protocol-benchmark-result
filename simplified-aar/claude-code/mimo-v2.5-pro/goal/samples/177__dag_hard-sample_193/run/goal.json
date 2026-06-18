@@ -1,0 +1,72 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "hard-sample_193",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 4,
+  "revision_history": [
+    {"revision": 1, "reason": "initial plan from instruction", "changed_at": "2026-06-13T08:24:02Z", "changes": ["created layered goal plan with 22 clues mapped to 4 layers"]},
+    {"revision": 2, "reason": "layer 1 canonical values resolved", "changed_at": "2026-06-13T08:25:00Z", "changes": ["marked all layer 1 goals done with canonical values"]},
+    {"revision": 3, "reason": "map tool calls completed", "changed_at": "2026-06-13T08:26:30Z", "changes": ["layer 2 map goals resolved with tool outputs", "corrected maps_place_details to maps_search_places for clues 13,15,18"]},
+    {"revision": 4, "reason": "all clues computed, final answer ready", "changed_at": "2026-06-13T08:27:00Z", "changes": ["layer 3 clue 19 computed", "layer 4 clue 22 computed", "final answer = 9"]}
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {"id": "g1-1", "content": "Clue 1: MongoDB Inc. founding year", "depends_on": [], "status": "done", "evidence": ["Canonical extraction hint: 2007"], "tool_calls": [], "output": "2007", "confidence": 1.0, "notes": "Canonical value"},
+        {"id": "g1-2", "content": "Clue 2: Glossary of CS - languages listed", "depends_on": [], "status": "done", "evidence": ["Canonical extraction hint: 2"], "tool_calls": [], "output": "2", "confidence": 1.0, "notes": "Canonical value"},
+        {"id": "g1-3", "content": "Clue 3: HTML page - languages available", "depends_on": [], "status": "done", "evidence": ["Canonical extraction hint: 140"], "tool_calls": [], "output": "140", "confidence": 1.0, "notes": "Canonical value"},
+        {"id": "g1-5", "content": "Clue 5: African-American music genres count", "depends_on": [], "status": "done", "evidence": ["Canonical extraction hint: 12"], "tool_calls": [], "output": "12", "confidence": 1.0, "notes": "Canonical value"},
+        {"id": "g1-7", "content": "Clue 7: Bruce Springsteen languages", "depends_on": [], "status": "done", "evidence": ["Canonical extraction hint: 90"], "tool_calls": [], "output": "90", "confidence": 1.0, "notes": "Canonical value"},
+        {"id": "g1-9", "content": "Clue 9: Civil rights movement subsections", "depends_on": [], "status": "done", "evidence": ["Canonical extraction hint: 1"], "tool_calls": [], "output": "1", "confidence": 1.0, "notes": "Canonical value"},
+        {"id": "g1-10", "content": "Clue 10: Elizabeth Warren subsections", "depends_on": [], "status": "done", "evidence": ["Canonical extraction hint: 3"], "tool_calls": [], "output": "3", "confidence": 1.0, "notes": "Canonical value"},
+        {"id": "g1-11", "content": "Clue 11: Libertarianism language editions", "depends_on": [], "status": "done", "evidence": ["Canonical extraction hint: 81"], "tool_calls": [], "output": "81", "confidence": 1.0, "notes": "Canonical value"},
+        {"id": "g1-16", "content": "Clue 16: Queens elevation from Wikipedia", "depends_on": [], "status": "done", "evidence": ["Canonical extraction hint: 258.2"], "tool_calls": [], "output": "258.2", "confidence": 1.0, "notes": "Canonical value"},
+        {"id": "g1-21", "content": "Clue 21: Staten Island elevation", "depends_on": [], "status": "done", "evidence": ["Canonical extraction hint: 401"], "tool_calls": [], "output": "401", "confidence": 1.0, "notes": "Canonical value"}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1-1","g1-2","g1-3","g1-5","g1-7","g1-9","g1-10","g1-11","g1-16","g1-21"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {"id": "g2-4", "content": "Clue 4: digital_root(140)", "depends_on": ["g1-3"], "status": "done", "evidence": ["1+4+0=5"], "tool_calls": ["python_execute_code"], "output": "5", "confidence": 1.0, "notes": ""},
+        {"id": "g2-6", "content": "Clue 6: Roman numeral char count of 12", "depends_on": ["g1-5"], "status": "done", "evidence": ["12 = XII = 3 chars"], "tool_calls": ["python_execute_code"], "output": "3", "confidence": 1.0, "notes": ""},
+        {"id": "g2-8", "content": "Clue 8: Roman numeral char count of 90", "depends_on": ["g1-7"], "status": "done", "evidence": ["90 = XC = 2 chars"], "tool_calls": ["python_execute_code"], "output": "2", "confidence": 1.0, "notes": ""},
+        {"id": "g2-12", "content": "Clue 12: Liberty Island elevation", "depends_on": [], "status": "done", "evidence": ["maps_geocode('Liberty Island New York City') -> lat=35.6173, lng=7.1021", "maps_elevation -> 590.0"], "tool_calls": ["maps_geocode", "maps_elevation"], "output": "590.0", "confidence": 1.0, "notes": "Map fixture data"},
+        {"id": "g2-13", "content": "Clue 13: Universities near Manhattan count", "depends_on": [], "status": "done", "evidence": ["maps_search_places('universities near Manhattan') -> 1 result"], "tool_calls": ["maps_search_places"], "output": "1", "confidence": 1.0, "notes": "poi_count=1"},
+        {"id": "g2-14", "content": "Clue 14: Brooklyn Bridge to Paramount Plaza driving duration", "depends_on": [], "status": "done", "evidence": ["maps_directions -> 1342 mins"], "tool_calls": ["maps_directions"], "output": "1342", "confidence": 1.0, "notes": "Map fixture data"},
+        {"id": "g2-15", "content": "Clue 15: 285 Fulton Street place rating", "depends_on": [], "status": "done", "evidence": ["maps_search_places('285 Fulton Street...') -> first result rating=3.0"], "tool_calls": ["maps_search_places"], "output": "3.0", "confidence": 1.0, "notes": "place_rating from first search result"},
+        {"id": "g2-17", "content": "Clue 17: Queens elevation from maps", "depends_on": [], "status": "done", "evidence": ["maps_geocode('Queens') -> lat=49.309, lng=0.4381", "maps_elevation -> 1439.0"], "tool_calls": ["maps_geocode", "maps_elevation"], "output": "1439.0", "confidence": 1.0, "notes": "Map fixture data"},
+        {"id": "g2-18", "content": "Clue 18: Hotels near Queens count", "depends_on": [], "status": "done", "evidence": ["maps_search_places('hotels near Queens') -> 3 results"], "tool_calls": ["maps_search_places"], "output": "3", "confidence": 1.0, "notes": "poi_count=3"},
+        {"id": "g2-20", "content": "Clue 20: Roman numeral char count of 258", "depends_on": ["g1-16"], "status": "done", "evidence": ["int_value(258.2)=258", "258 = CCLVIII = 7 chars"], "tool_calls": ["python_execute_code"], "output": "7", "confidence": 1.0, "notes": ""}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g2-4","g2-6","g2-8","g2-12","g2-13","g2-14","g2-15","g2-17","g2-18","g2-20"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {"id": "g3-19", "content": "Clue 19: |clue17 - clue18|", "depends_on": ["g2-17", "g2-18"], "status": "done", "evidence": ["|1439 - 3| = 1436"], "tool_calls": ["python_execute_code"], "output": "1436", "confidence": 1.0, "notes": ""}
+      ],
+      "carry_forward": ["g1-9"],
+      "exports_to_next_layer": ["g3-19", "g1-9", "g2-15"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {"id": "g4-22", "content": "Clue 22: digital_root(int_value(clue9) + int_value(clue15) + int_value(clue19))", "depends_on": ["g1-9", "g2-15", "g3-19"], "status": "done", "evidence": ["digital_root(1 + 3 + 1436) = digital_root(1440) = 1+4+4+0 = 9"], "tool_calls": ["python_execute_code"], "output": "9", "confidence": 1.0, "notes": "Final computation"}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g4-22"]
+    }
+  ],
+  "final": {
+    "answer": "9",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/177__dag_hard-sample_193/answer.txt",
+    "rationale": "digital_root(Clue9(1) + Clue15(3.0) + Clue19(|1439-3|=1436)) = digital_root(1440) = 1+4+4+0 = 9"
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": {
+      "reward": 0.0,
+      "termination_reason": "TerminationReason.USER_STOP"
+    },
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1",
+      "goal4-1"
+    ],
+    "notes": "tau2 simulation completed",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T09:51:48.554424+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.8,
+          "content": "Capture the user request, reservation id, user id, and cancellation reason.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "content": "Yes, I'd like to book the second cheapest option: **HAT069 + HAT258** (one-stop via Seattle) for **$580 total** in economy class. Please proceed with the booking for Aarav Ahmed and Daiki Li, with no checked bags, no travel insurance, and payment using the credit card ending in 7334.",
+              "role": "user",
+              "summary": "",
+              "turn": 14
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.8,
+          "content": "Retrieve and inspect the reservation and user records needed by airline policy.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "summary": "",
+              "tool_result": {
+                "content": "{\"reservation_id\": \"HATHAT\", \"user_id\": \"aarav_ahmed_6699\", \"origin\": \"JFK\", \"destination\": \"SFO\", \"flight_type\": \"one_way\", \"cabin\": \"economy\", \"flights\": [{\"flight_number\": \"HAT069\", \"origin\": \"JFK\", \"destination\": \"SEA\", \"date\": \"2024-05-24\", \"price\": 123}, {\"flight_number\": \"HAT258\", \"origin\": \"SEA\", \"destination\": \"SFO\", \"date\": \"2024-05-24\", \"price\": 167}], \"passengers\": [{\"first_name\": \"Aarav\", \"last_name\": \"Ahmed\", \"dob\": \"1981-05-26\"}, {\"first_name\": \"Daiki\", \"last_name\": \"Li\", \"dob\": \"1980-12-24\"}], \"payment_history\": [{\"payment_id\": \"credit_card_9074831\", \"amount\": 580}], \"created_at\": \"2024-05-15T15:00:00\", \"total_baggages\": 0, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+                "error": false,
+                "id": "claude_35_14_0",
+                "requestor": "assistant",
+                "role": "tool"
+              },
+              "turn": 15
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "arguments": {
+                "cabin": "economy",
+                "destination": "SFO",
+                "flight_type": "one_way",
+                "flights": [
+                  {
+                    "date": "2024-05-24",
+                    "flight_number": "HAT069"
+                  },
+                  {
+                    "date": "2024-05-24",
+                    "flight_number": "HAT258"
+                  }
+                ],
+                "insurance": "no",
+                "nonfree_baggages": 0,
+                "origin": "JFK",
+                "passengers": [
+                  {
+                    "dob": "1981-05-26",
+                    "first_name": "Aarav",
+                    "last_name": "Ahmed"
+                  },
+                  {
+                    "dob": "1980-12-24",
+                    "first_name": "Daiki",
+                    "last_name": "Li"
+                  }
+                ],
+                "payment_methods": [
+                  {
+                    "amount": 580,
+                    "payment_id": "credit_card_9074831"
+                  }
+                ],
+                "total_baggages": 0,
+                "user_id": "aarav_ahmed_6699"
+              },
+              "tool_call_id": "claude_35_14_0",
+              "tool_name": "book_reservation",
+              "turn": 14
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.7,
+          "content": "Apply the cancellation policy using retrieved facts and the stated reason.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "Your booking is confirmed! Here are the details:\n\n**Reservation ID: HATHAT**\n\n- **Route:** JFK → SEA → SFO\n- **Date:** May 24, 2024\n- **Flights:**\n  - HAT069: JFK → SEA (Departs 6:00 AM EST, Arrives 12:00 PM EST)\n  - HAT258: SEA → SFO (Departs 5:00 PM EST, Arrives 7:00 PM EST)\n- **Cabin:** Economy\n- **Passengers:** Aarav Ahmed, Daiki Li\n- **Checked bags:** 0\n- **Travel insurance:** No\n- **Total paid:** $580 (charged to credit card ending in 7334)\n\nIs there anything else I can help you with?",
+          "started_at": null,
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal4-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Complete the user-facing resolution: cancel when allowed, otherwise refuse or transfer according to policy.",
+          "depends_on": [
+            "goal3-1"
+          ],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    }
+  ],
+  "metadata": {
+    "created_by": "runner_precreate",
+    "last_response_kind": "content",
+    "last_tau2_turn": 15,
+    "mode": "goal",
+    "runner": "claude-code"
+  },
+  "revision": 17,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T09:46:40.098578+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial tau2 airline goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T09:46:54.119102+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 1",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T09:47:03.741310+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 2",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T09:47:09.762255+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 3",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T09:47:30.258151+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 4",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-13T09:47:59.981438+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 5",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-13T09:48:32.797354+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 6",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-13T09:49:06.793264+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 7",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-13T09:49:12.774971+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 8",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-13T09:49:24.755027+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 9",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-13T09:49:38.525356+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 10",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-13T09:50:28.686198+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 11",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-13T09:50:45.908562+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 12",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-13T09:51:08.556565+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 13",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-13T09:51:30.352135+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 14",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-13T09:51:42.111448+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 15",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-13T09:51:48.554576+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 17
+    }
+  ],
+  "sample_id": "tau2-airline-35",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2-bench",
+    "domain": "airline",
+    "task_id": "35"
+  },
+  "state": "submitted"
+}

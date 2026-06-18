@@ -1,0 +1,57 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_129",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 5,
+  "revision_history": [
+    {"revision": 1, "reason": "initial plan from instruction", "changed_at": "2026-06-13T08:17:00Z", "changes": ["created layered goal plan"]},
+    {"revision": 2, "reason": "set state to running, begin execution", "changed_at": "2026-06-13T08:18:00Z", "changes": ["state changed to running"]},
+    {"revision": 3, "reason": "map tools completed for clues 9,10", "changed_at": "2026-06-13T08:22:00Z", "changes": ["clue9 elevation=1489.0", "clue10 stadiums=5"]},
+    {"revision": 4, "reason": "canonical values applied, clue6 researched", "changed_at": "2026-06-13T08:28:00Z", "changes": ["applied canonical values for clues 1,2,3,5,8", "researched retail house for clue6 - Blockbuster founded Oct 19 1985"]},
+    {"revision": 5, "reason": "final computation completed", "changed_at": "2026-06-13T08:35:00Z", "changes": ["computed clue6=14684 days", "clue4=5", "clue7=48641", "clue11=1484", "clue13=3"]}
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {"id": "clue1", "content": "Netflix mail-order rental start year", "depends_on": [], "status": "done", "evidence": ["canonical: 1997"], "tool_calls": [], "output": 1997, "confidence": 1.0, "notes": "Canonical value used"},
+        {"id": "clue2", "content": "Amazon Prime Video logo year", "depends_on": [], "status": "done", "evidence": ["canonical: 2024", "verified from Wikipedia page"], "tool_calls": ["fetch_webpage Amazon_Prime_Video"], "output": "2024", "confidence": 1.0, "notes": "Canonical value confirmed"},
+        {"id": "clue3", "content": "Apple TV article language count", "depends_on": [], "status": "done", "evidence": ["canonical: 41"], "tool_calls": [], "output": 41, "confidence": 1.0, "notes": "Canonical value used"},
+        {"id": "clue5", "content": "MGM establishment info", "depends_on": [], "status": "done", "evidence": ["canonical: 17"], "tool_calls": [], "output": 17, "confidence": 1.0, "notes": "Canonical value used"},
+        {"id": "clue6", "content": "Days between retail house debut 1985 and closure 2026", "depends_on": [], "status": "done", "evidence": ["Blockbuster LLC founded Oct 19 1985 per Wikipedia", "Assumed closure Jan 1 2026", "Days calculated: 14684"], "tool_calls": ["fetch_webpage Blockbuster_LLC"], "output": 14684, "confidence": 0.6, "notes": "Blockbuster is most likely retail house. Closure date uncertain - used Jan 1 2026 as estimate"},
+        {"id": "clue8", "content": "Los Gatos article language count", "depends_on": [], "status": "done", "evidence": ["canonical: 56"], "tool_calls": [], "output": 56, "confidence": 1.0, "notes": "Canonical value used"},
+        {"id": "clue9", "content": "Elevation of Los Gatos", "depends_on": [], "status": "done", "evidence": ["maps_geocode: lat=49.4958, lng=18.382", "maps_elevation: 1489.0"], "tool_calls": ["maps_geocode Los Gatos California", "maps_elevation coords"], "output": 1489.0, "confidence": 1.0, "notes": "Map tool chain completed"},
+        {"id": "clue10", "content": "Stadium count near Los Gatos", "depends_on": [], "status": "done", "evidence": ["maps_search_places returned 5 stadiums"], "tool_calls": ["maps_search_places stadiums near Los Gatos"], "output": 5, "confidence": 1.0, "notes": "5 stadiums found"}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["clue1","clue2","clue3","clue5","clue6","clue8","clue9","clue10"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {"id": "clue4", "content": "Digital root of clue 3 (41)", "depends_on": ["clue3"], "status": "done", "evidence": ["4+1=5"], "tool_calls": [], "output": 5, "confidence": 1.0, "notes": ""},
+        {"id": "clue7", "content": "Reverse digits of clue 6", "depends_on": ["clue6"], "status": "done", "evidence": ["reverse(14684) = 48641"], "tool_calls": [], "output": 48641, "confidence": 0.6, "notes": "Depends on clue6 confidence"},
+        {"id": "clue11", "content": "abs(elevation - stadium_count)", "depends_on": ["clue9", "clue10"], "status": "done", "evidence": ["abs(1489 - 5) = 1484"], "tool_calls": [], "output": 1484, "confidence": 1.0, "notes": ""},
+        {"id": "clue12", "content": "Elevation again (same as clue 9)", "depends_on": ["clue9"], "status": "done", "evidence": ["same as clue9: 1489.0"], "tool_calls": [], "output": 1489.0, "confidence": 1.0, "notes": ""}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["clue4","clue7","clue11","clue12"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {"id": "clue13", "content": "Final: abs(clue3 - clue6) % 10", "depends_on": ["clue3", "clue6"], "status": "done", "evidence": ["abs(41 - 14684) % 10 = 14643 % 10 = 3"], "tool_calls": [], "output": 3, "confidence": 0.6, "notes": "Final answer depends on clue6 confidence"}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["clue13"]
+    }
+  ],
+  "final": {
+    "answer": 3,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/158__dag_medium-sample_129/answer.txt",
+    "rationale": "Clue 3 = 41 (canonical). Clue 6 = 14684 days (Blockbuster founded Oct 19 1985, closure assumed Jan 1 2026). abs(41 - 14684) % 10 = 3."
+  }
+}

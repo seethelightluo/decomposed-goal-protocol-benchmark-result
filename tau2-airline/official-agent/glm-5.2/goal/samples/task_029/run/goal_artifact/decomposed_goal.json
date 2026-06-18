@@ -1,0 +1,315 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Successfully changed customer's flights from DTW-PHX-LGA connecting flights to nonstop DTW-JFK flights. Updated flights to HAT169 (DTW→JFK) on 2024-05-17 and HAT033 (JFK→DTW) on 2024-05-19. Added 1 checked bag (free with economy class). Processed $374 refund to Mastercard ending in 2273. Customer has travel insurance which remains active.",
+    "confidence": 1,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal1-2",
+      "goal1-3",
+      "goal2-2",
+      "goal3-2",
+      "goal4-1"
+    ],
+    "notes": "Customer initially thought travel insurance would waive change fees, but insurance only covers cancellation. Since new flights were cheaper, customer received refund instead of paying fees.",
+    "status": "submitted",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:00Z",
+          "confidence": 1.0,
+          "content": "Get current reservation details and understand existing flights",
+          "depends_on": [],
+          "evidence": [
+            {
+              "cabin": "economy",
+              "current_flights": "DTW-PHX-LGA on 2024-05-17, LGA-PHX-DTW on 2024-05-19/20",
+              "insurance": "yes",
+              "reservation_id": "VA5SGQ",
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "Current booking has connecting flights through PHX, customer has travel insurance",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2024-05-15T15:01:00Z",
+          "confidence": 1.0,
+          "content": "Search for available nonstop DTW-JFK flights on 2024-05-17",
+          "depends_on": [],
+          "evidence": [
+            {
+              "flight_options": [
+                {
+                  "flight_number": "HAT169",
+                  "price": 171,
+                  "time": "04:00-06:00"
+                },
+                {
+                  "flight_number": "HAT240",
+                  "price": 173,
+                  "time": "16:00-18:00"
+                },
+                {
+                  "flight_number": "HAT263",
+                  "price": 109,
+                  "time": "15:00-17:00"
+                }
+              ],
+              "flights_found": 3,
+              "summary": ""
+            }
+          ],
+          "id": "goal1-2",
+          "notes": "",
+          "output": null,
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2024-05-15T15:01:00Z",
+          "confidence": 1.0,
+          "content": "Search for available nonstop JFK-DTW flights on 2024-05-19",
+          "depends_on": [],
+          "evidence": [
+            {
+              "flight_options": [
+                {
+                  "flight_number": "HAT033",
+                  "price": 111,
+                  "time": "00:00-02:00"
+                },
+                {
+                  "flight_number": "HAT088",
+                  "price": 185,
+                  "time": "04:00-06:00"
+                },
+                {
+                  "flight_number": "HAT092",
+                  "price": 154,
+                  "time": "00:00-02:00"
+                },
+                {
+                  "flight_number": "HAT212",
+                  "price": 192,
+                  "time": "04:00-06:00"
+                }
+              ],
+              "flights_found": 4,
+              "summary": ""
+            }
+          ],
+          "id": "goal1-3",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Use official tau2 tools or user interaction to resolve the request.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2024-05-15T15:02:00Z",
+          "confidence": 1.0,
+          "content": "Verify flight change rules and calculate any price difference",
+          "depends_on": [
+            "goal1-2",
+            "goal1-3"
+          ],
+          "evidence": [
+            {
+              "baggage_fee": 0,
+              "current_cost": 656,
+              "free_bags_allowed": 1,
+              "membership": "regular",
+              "new_cost": 282,
+              "refund_amount": 374,
+              "summary": "",
+              "total_refund": 374,
+              "user_wants": 1
+            }
+          ],
+          "id": "goal2-2",
+          "notes": "User is regular member, gets 1 free checked bag for economy, wants 1 bag total so no extra charge",
+          "output": null,
+          "started_at": "2024-05-15T15:01:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Provide the final customer-facing response or official tool action.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2024-05-15T15:03:00Z",
+          "confidence": 1.0,
+          "content": "Get user confirmation for flight changes and payment method",
+          "depends_on": [
+            "goal2-2"
+          ],
+          "evidence": [
+            {
+              "amount_refund": 374,
+              "payment_method": "credit_card_7686643",
+              "summary": "",
+              "user_confirmed": "yes"
+            }
+          ],
+          "id": "goal3-2",
+          "notes": "",
+          "output": null,
+          "started_at": "2024-05-15T15:02:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:03:00Z",
+          "confidence": 1.0,
+          "content": "Execute flight update if confirmed",
+          "depends_on": [
+            "goal3-2"
+          ],
+          "evidence": [
+            {
+              "baggage_updated": true,
+              "flights_updated": true,
+              "refund_processed": true,
+              "reservation_id": "VA5SGQ",
+              "summary": ""
+            }
+          ],
+          "id": "goal4-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T22:19:39.181190+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T22:20:11.748312+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "added goal1-2",
+        "added goal1-3",
+        "added goal2-2",
+        "added goal3-2",
+        "added goal4-1"
+      ],
+      "reason": "Customer wants to change DTW-LGA connecting flights to DTW-JFK nonstop flights on same dates, has travel insurance and health issue",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T22:20:26.771213+00:00",
+      "changes": [
+        "updated goal1-2",
+        "updated goal1-3",
+        "updated goal2-2"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T22:20:53.165745+00:00",
+      "changes": [
+        "updated goal2-2",
+        "updated goal3-2"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T22:21:27.851707+00:00",
+      "changes": [
+        "updated goal3-2",
+        "updated goal4-1",
+        "final patched"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 5
+    }
+  ],
+  "sample_id": "tau2/29",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "running"
+}

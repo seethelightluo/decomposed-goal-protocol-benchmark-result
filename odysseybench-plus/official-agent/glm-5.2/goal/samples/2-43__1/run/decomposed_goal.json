@@ -1,0 +1,218 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Task completed. Read company revenues from /testbed/data/company_revenues.xlsx. Sent an email to Bob (subject: revenues) containing the first 10 years of revenues (2004-2013), and sent an email to Tom (subject: revenues) containing the remaining revenues data (2014-2023).",
+    "confidence": 1.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T20:29:44.182159+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.0,
+          "content": "Understand the current OdysseyBench task and available apps.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Find and read the company revenues data file in /testbed/data",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "file": "/testbed/data/company_revenues.xlsx",
+              "rows": 21,
+              "summary": "",
+              "years": "2004-2023"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "File found: company_revenues.xlsx, switching to excel app",
+          "output": "company_revenues.xlsx read",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Identify first 10 years of revenues and the rest of the data",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal2-2",
+          "notes": "First 10 years (2004-2013): 4439044, 2212203, 1193225, 2793265, 2080460, 1791112, 3098049, 3975966, 3251777, 2918667. Rest (2014-2023): 4983791, 4611210, 3294631, 1463500, 3945846, 3907271, 3651262, 2005820, 2170828, 2832545",
+          "output": "First 10 years: 2004-2013. Rest: 2014-2023",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Send email revenues.eml to Bob containing first 10 years of revenues",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal2-3",
+          "notes": "",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": []
+        },
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Send email to Tom containing the rest of the revenue data",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal2-4",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 9,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T20:25:15.739672+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T20:25:22.015093+00:00",
+      "changes": [
+        "state set to running"
+      ],
+      "reason": "Starting exploration",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T20:25:26.638333+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T20:25:39.151814+00:00",
+      "changes": [
+        "updated goal2-1",
+        "added goal2-2",
+        "added goal2-3",
+        "added goal2-4"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T20:25:54.811956+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to excel app to read revenue data",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T20:26:31.789845+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal2-2"
+      ],
+      "reason": "Read company_revenues.xlsx successfully; identified first 10 years and remaining data",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T20:27:39.720444+00:00",
+      "changes": [
+        "updated goal2-3"
+      ],
+      "reason": "Starting to send email to Bob with first 10 years of revenues",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T20:29:32.975541+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Bob email sent (2004-2013); now sending rest of data (2014-2023) to Tom",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T20:29:44.182336+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "All task steps completed successfully: revenues read, email to Bob sent with first 10 years (2004-2013), email to Tom sent with remaining years (2014-2023).",
+      "revision": 9
+    }
+  ],
+  "sample_id": "odyssey/2-43/1",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

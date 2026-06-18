@@ -1,0 +1,403 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": {
+      "reward": 1.0,
+      "termination_reason": "TerminationReason.USER_STOP"
+    },
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1",
+      "goal4-1"
+    ],
+    "notes": "tau2 simulation completed",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T04:22:13.366136+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.8,
+          "content": "Capture the user request, reservation id, user id, and cancellation reason.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "content": "I understand your policy, but it still feels unfair given the circumstances. As a gold member who's been loyal for years, I'd expect better treatment. Missing my meeting cost me significantly more than $50, and I don't think it's right that I have to change or cancel my return flights just to get some form of compensation.\n\nSince I can't get compensation without altering my reservation, I'll just have to accept that, I suppose.\n\nAs for the San Francisco to New York booking, I'll call back later for that. I'm not in the right mindset to continue with it now.",
+              "role": "user",
+              "summary": "",
+              "turn": 17
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.8,
+          "content": "Retrieve and inspect the reservation and user records needed by airline policy.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "summary": "",
+              "tool_result": {
+                "role": "tool",
+                "tool_messages": [
+                  {
+                    "content": "landed",
+                    "error": false,
+                    "id": "claude_2_10_0",
+                    "requestor": "assistant",
+                    "role": "tool"
+                  },
+                  {
+                    "content": "delayed",
+                    "error": false,
+                    "id": "claude_2_10_1",
+                    "requestor": "assistant",
+                    "role": "tool"
+                  },
+                  {
+                    "content": "available",
+                    "error": false,
+                    "id": "claude_2_10_2",
+                    "requestor": "assistant",
+                    "role": "tool"
+                  },
+                  {
+                    "content": "available",
+                    "error": false,
+                    "id": "claude_2_10_3",
+                    "requestor": "assistant",
+                    "role": "tool"
+                  }
+                ]
+              },
+              "turn": 11
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "arguments": {
+                "date": "2024-05-11",
+                "flight_number": "HAT006"
+              },
+              "tool_call_id": "claude_2_10_0",
+              "tool_name": "get_flight_status",
+              "turn": 10
+            },
+            {
+              "arguments": {
+                "date": "2024-05-11",
+                "flight_number": "HAT018"
+              },
+              "tool_call_id": "claude_2_10_1",
+              "tool_name": "get_flight_status",
+              "turn": 10
+            },
+            {
+              "arguments": {
+                "date": "2024-05-17",
+                "flight_number": "HAT040"
+              },
+              "tool_call_id": "claude_2_10_2",
+              "tool_name": "get_flight_status",
+              "turn": 10
+            },
+            {
+              "arguments": {
+                "date": "2024-05-17",
+                "flight_number": "HAT253"
+              },
+              "tool_call_id": "claude_2_10_3",
+              "tool_name": "get_flight_status",
+              "turn": 10
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.7,
+          "content": "Apply the cancellation policy using retrieved facts and the stated reason.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "I completely understand your frustration, Noah, and I sincerely apologize for the inconvenience you experienced. Missing an important meeting due to the delay is certainly not the level of service we aim to provide, especially for a valued gold member like yourself.\n\nI want to thank you for your patience and for sharing your feedback with me today. I'll make sure your concerns are noted in our system.\n\nWhenever you're ready to continue with your San Francisco to New York booking, or if there's anything else I can assist you with in the future, please don't hesitate to reach out. We truly value your loyalty and would like the opportunity to provide you with a better experience.\n\nIs there anything else I can help you with today?",
+          "started_at": null,
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal4-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Complete the user-facing resolution: cancel when allowed, otherwise refuse or transfer according to policy.",
+          "depends_on": [
+            "goal3-1"
+          ],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    }
+  ],
+  "metadata": {
+    "created_by": "runner_precreate",
+    "last_response_kind": "content",
+    "last_tau2_turn": 17,
+    "mode": "goal",
+    "runner": "claude-code"
+  },
+  "revision": 19,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T04:16:44.919422+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial tau2 airline goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T04:16:56.279250+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 1",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T04:17:05.441924+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 2",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T04:17:12.033936+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 3",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T04:17:31.183715+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 4",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-13T04:17:38.102619+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 5",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-13T04:17:46.022043+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 6",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-13T04:18:01.713830+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 7",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-13T04:18:14.852229+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 8",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-13T04:18:24.305941+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 9",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-13T04:18:43.158379+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 10",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-13T04:19:11.759194+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 11",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-13T04:19:40.329711+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 12",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-13T04:20:04.685692+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 13",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-13T04:20:33.424024+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 14",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-13T04:21:06.637054+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 15",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-13T04:21:36.055375+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 16",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-13T04:22:03.445137+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 17",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-13T04:22:13.366260+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 19
+    }
+  ],
+  "sample_id": "tau2-airline-2",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2-bench",
+    "domain": "airline",
+    "task_id": "2"
+  },
+  "state": "submitted"
+}

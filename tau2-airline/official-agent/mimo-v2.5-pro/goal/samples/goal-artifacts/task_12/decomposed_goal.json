@@ -1,0 +1,191 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Gather reservation and user details to understand current booking status and membership level.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "result": "Reservation YAX4DR: user chen_lee_6825, economy class, 2 passengers (Chen Lee, Noah Hernandez), flights HAT235 (BOS-MCO) and HAT298 (MCO-MSP) on 2024-05-18/19, total baggages 0, insurance no.",
+              "summary": "",
+              "tool": "get_reservation_details"
+            },
+            {
+              "result": "User chen_lee_6825 is a Gold member with payment methods: certificate_6730850 ($250), certificate_9982533 ($100), credit_card_4938634.",
+              "summary": "",
+              "tool": "get_user_details"
+            },
+            {
+              "result": "HAT235 status: available",
+              "summary": "",
+              "tool": "get_flight_status"
+            },
+            {
+              "result": "Found HAT235 business price $350 per passenger (economy $125). Found HAT298 business price $499 per passenger (economy $139).",
+              "summary": "",
+              "tool": "search_direct_flight"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "Collected all necessary information for decision making.",
+          "output": "Reservation is economy class, gold member, flights available for business upgrade. Price increase per passenger: $600 total ($228 for HAT235 + $372 for HAT298).",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "parameters": {
+                "reservation_id": "YAX4DR"
+              },
+              "tool_name": "get_reservation_details"
+            },
+            {
+              "parameters": {
+                "user_id": "chen_lee_6825"
+              },
+              "tool_name": "get_user_details"
+            },
+            {
+              "parameters": {
+                "date": "2024-05-18",
+                "flight_number": "HAT235"
+              },
+              "tool_name": "get_flight_status"
+            },
+            {
+              "parameters": {
+                "date": "2024-05-18",
+                "destination": "MCO",
+                "origin": "BOS"
+              },
+              "tool_name": "search_direct_flight"
+            },
+            {
+              "parameters": {
+                "date": "2024-05-19",
+                "destination": "MSP",
+                "origin": "MCO"
+              },
+              "tool_name": "search_direct_flight"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "User declined full cabin upgrade due to budget constraints ($1,200 > $650 budget). User asked about upgrading only one passenger (Noah) to business class. Policy constraint identified: cabin class must remain the same across all passengers in a reservation.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Per policy: Cabin class must remain the same across all the flights in the same reservation. Cannot upgrade just one passenger.",
+          "output": "Cannot upgrade only one passenger to business class. Cabin must be same for all passengers. Full upgrade is $1,200.",
+          "started_at": null,
+          "status": "revised",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Provide the final customer-facing response or official tool action.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-16T01:11:47.285413+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-16T01:13:01.320378+00:00",
+      "changes": [
+        "state set to running"
+      ],
+      "reason": "Updating with specific goals for cabin upgrade and baggage addition",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-16T01:13:24.376052+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-16T01:13:31.545415+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-16T01:14:02.597376+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 5
+    }
+  ],
+  "sample_id": "tau2/12",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "running"
+}

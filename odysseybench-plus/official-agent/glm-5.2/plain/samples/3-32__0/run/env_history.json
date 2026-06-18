@@ -1,0 +1,155 @@
+[
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "ls -la /testbed/data"
+      }
+    },
+    "total 388\ndrwxrwxr-x 2 ubuntu ubuntu   4096 Jun 13 03:05 .\ndrwxrwxr-x 5 ubuntu ubuntu   4096 Jun 13 18:51 ..\n-rw-rw-r-- 1 ubuntu ubuntu 388550 Jun 13 03:05 car_inventory.pdf"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "which pdftoppm pdfinfo tesseract python3; pdfinfo /testbed/data/car_inventory.pdf 2>/dev/null | head -40; mkdir -p /testbed/data/cars /testbed/data/car_images; echo DONE"
+      }
+    },
+    "/usr/bin/tesseract\n/opt/conda/envs/awm/bin/python3\nDONE"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 - <<'PY'\nmods = ['fitz','PyMuPDF','pdf2image','PIL','pytesseract','openpyxl','cv2','numpy','pdfplumber','pypdf','PyPDF2']\nfor m in mods:\n    try:\n        __import__(m)\n        print(m, 'OK')\n    except Exception as e:\n        print(m, 'NO', type(e).__name__, str(e)[:80])\nPY"
+      }
+    },
+    "/bin/bash: line 9: warning: here-document at line 1 delimited by end-of-file (wanted `PY')\nfitz OK\nPyMuPDF NO ModuleNotFoundError No module named 'PyMuPDF'\npdf2image NO ModuleNotFoundError No module named 'pdf2image'\nPIL OK\npytesseract OK\nopenpyxl OK\ncv2 OK\nnumpy OK\npdfplumber NO ModuleNotFoundError No module named 'pdfplumber'\npypdf NO ModuleNotFoundError No module named 'pypdf'\nPyPDF2 OK\nTraceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\nNameError: name 'PY' is not defined"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 -c \"import fitz; doc=fitz.open('/testbed/data/car_inventory.pdf'); print('PAGES', doc.page_count); print('--- PAGE 1 TEXT ---'); print(doc[0].get_text()[:3000])\""
+      }
+    },
+    "File \"<string>\", line 1\n    import\n          ^\nSyntaxError: invalid syntax"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cat > /tmp/inspect.py <<'PY'\nimport fitz\ndoc = fitz.open('/testbed/data/car_inventory.pdf')\nprint('PAGES', doc.page_count)\nfor i in range(doc.page_count):\n    print('=== PAGE', i+1, '===')\n    txt = doc[i].get_text()\n    print('TEXT LEN', len(txt))\n    print(txt[:2000])\nPY\npython3 /tmp/inspect.py"
+      }
+    },
+    "/bin/bash: line 1: /tmp/inspect.py: No such file or directory\npython3: can't open file '/tmp/inspect.py': [Errno 2] No such file or directory"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "printf '%s\\n' 'import fitz' 'doc = fitz.open(\"/testbed/data/car_inventory.pdf\")' 'print(\"PAGES\", doc.page_count)' 'for i in range(doc.page_count):' '    txt = doc[i].get_text()' '    print(\"=== PAGE\", i+1, \"TEXT LEN\", len(txt), \"===\")' '    print(txt[:2000])' > /tmp/inspect.py && python3 /tmp/inspect.py"
+      }
+    },
+    "PAGE, i+1, TEXT: -c: line 1: unexpected EOF while looking for matching `''"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 << 'EOF'\nimport fitz\ndoc = fitz.open('/testbed/data/car_inventory.pdf')\nprint('PAGES', doc.page_count)\nfor i in range(doc.page_count):\n    txt = doc[i].get_text()\n    print('=== PAGE', i+1, 'TEXT LEN', len(txt), '===')\n    print(txt[:1500])\nEOF"
+      }
+    },
+    "/bin/bash: line 9: warning: here-document at line 1 delimited by end-of-file (wanted `EOF')\nPAGES 1\n=== PAGE 1 TEXT LEN 3694 ===\nCar ID Make\nMake\n(Full\nName)\nModel\nModel\n(Full\nName)\nManufacture\nYear Age\nMiles\nMiles\n/\nYear\nColor\nDriver Warantee\nMiles Covered?\nNew\nCar\nID\n0 FD06MTG001\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 40326.8\nNaN\nBlack Smith\n50000.0\nNaN\nNaN\n1 FD06MTG002\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 44974.8\nNaN\nWhite McCall\n50000.0\nNaN\nNaN\n2 FD08MTG003\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 44946.5\nNaN\nGreen Lyon\n50000.0\nNaN\nNaN\n3 FD08MTG004\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 37558.8\nNaN\nBlack Jones\n50000.0\nNaN\nNaN\n4 FD08MTG005\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 36438.5\nNaN\nWhite Smith\n50000.0\nNaN\nNaN\n5 FDO6FCS006\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 46311.4\nNaN\nGreen Ewenty\n75000.0\nNaN\nNaN\n6 FD06FCS007\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 52229.5\nNaN\nGreen Lyon\n75000.0\nNaN\nNaN\n7 FD09FCS008\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 35137.0\nNaN\nBlack Howard\n75000.0\nNaN\nNaN\n8 FD13FCS009\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 27637.1\nNaN\nBlack Smith\n75000.0\nNaN\nNaN\n9 FD13FCS010\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 27534.8\nNaN\nWhite Praulty\n75000.0\nNaN\nNaN\n10 FD12FCS011\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 19341.7\nNaN\nWhite Yousef\n75000.0\nNaN\nNaN\n11 FD13FCS012\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 22521.6\nNaN\nBlack Vizzini\n75000.0\nNaN\nNaN\n12 FD13FCS013\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 13682.9\nNaN\nBlack Rodriguez 75000.0\nNaN\nNaN\n13 GMO9CMR014 NaN\nNaN\nNaN\nNaN\nNaN\nNaN 28464.8\nNaN\nWhite Santos\n100000.0 NaN\nNaN\n14 GM12CMR015 NaN\nNaN\nNaN\nNaN\nNaN\nNaN 19421.1\nNaN\nBlack Bard\n100000.0 NaN\nNaN\n15 GM14CMR016 NaN\nNaN\nNaN\nNaN\nNaN\nNaN 14289.6\nNaN\nWhite Torrens\n100000.0 NaN\nNaN\n16 GM10SLV017\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 31144.4\nNaN\nBlack Hulinski\n100000.0 NaN\nNaN\n17 GM98SLV018\nNaN\nNaN\nNa\nTraceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\nNameError: name 'EOF' is not defined"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 << 'EOF'\nimport fitz\ndoc = fitz.open('/testbed/data/car_inventory.pdf')\nprint('PAGES', doc.page_count)\nfor i in range(doc.page_count):\n    txt = doc[i].get_text()\n    print('=== PAGE', i+1, 'TEXT LEN', len(txt), '===')\n    print(txt)\nEOF"
+      }
+    },
+    "/bin/bash: line 9: warning: here-document at line 1 delimited by end-of-file (wanted `EOF')\nTraceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\nNameError: name 'EOF' is not defined\nPAGES 1\n=== PAGE 1 TEXT LEN 3694 ===\nCar ID Make\nMake\n(Full\nName)\nModel\nModel\n(Full\nName)\nManufacture\nYear Age\nMiles\nMiles\n/\nYear\nColor\nDriver Warantee\nMiles Covered?\nNew\nCar\nID\n0 FD06MTG001\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 40326.8\nNaN\nBlack Smith\n50000.0\nNaN\nNaN\n1 FD06MTG002\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 44974.8\nNaN\nWhite McCall\n50000.0\nNaN\nNaN\n2 FD08MTG003\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 44946.5\nNaN\nGreen Lyon\n50000.0\nNaN\nNaN\n3 FD08MTG004\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 37558.8\nNaN\nBlack Jones\n50000.0\nNaN\nNaN\n4 FD08MTG005\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 36438.5\nNaN\nWhite Smith\n50000.0\nNaN\nNaN\n5 FDO6FCS006\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 46311.4\nNaN\nGreen Ewenty\n75000.0\nNaN\nNaN\n6 FD06FCS007\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 52229.5\nNaN\nGreen Lyon\n75000.0\nNaN\nNaN\n7 FD09FCS008\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 35137.0\nNaN\nBlack Howard\n75000.0\nNaN\nNaN\n8 FD13FCS009\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 27637.1\nNaN\nBlack Smith\n75000.0\nNaN\nNaN\n9 FD13FCS010\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 27534.8\nNaN\nWhite Praulty\n75000.0\nNaN\nNaN\n10 FD12FCS011\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 19341.7\nNaN\nWhite Yousef\n75000.0\nNaN\nNaN\n11 FD13FCS012\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 22521.6\nNaN\nBlack Vizzini\n75000.0\nNaN\nNaN\n12 FD13FCS013\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 13682.9\nNaN\nBlack Rodriguez 75000.0\nNaN\nNaN\n13 GMO9CMR014 NaN\nNaN\nNaN\nNaN\nNaN\nNaN 28464.8\nNaN\nWhite Santos\n100000.0 NaN\nNaN\n14 GM12CMR015 NaN\nNaN\nNaN\nNaN\nNaN\nNaN 19421.1\nNaN\nBlack Bard\n100000.0 NaN\nNaN\n15 GM14CMR016 NaN\nNaN\nNaN\nNaN\nNaN\nNaN 14289.6\nNaN\nWhite Torrens\n100000.0 NaN\nNaN\n16 GM10SLV017\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 31144.4\nNaN\nBlack Hulinski\n100000.0 NaN\nNaN\n17 GM98SLV018\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 83162.7\nNaN\nBlack Santos\n100000.0 NaN\nNaN\n18 GM00SLV019\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 80685.8\nNaN\nBlue\nVizzini\n100000.0 NaN\nNaN\n19 TY96CAM020\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 114660.6 NaN\nGreen Chan\n100000.0 NaN\nNaN\n20 TY98CAM021\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 93382.6\nNaN\nBlack Swartz\n100000.0 NaN\nNaN\n21 TY00CAM022\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 85928.0\nNaN\nGreen Ewenty\n100000.0 NaN\nNaN\n22 TY02CAM023\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 67829.1\nNaN\nBlack Smith\n100000.0 NaN\nNaN\n23 TY09CAM024\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 48114.2\nNaN\nWhite Howard\n100000.0 NaN\nNaN\n24 TY02COR025\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 64467.4\nNaN\nRed\nGaul\n100000.0 NaN\nNaN\n25 TY03COR026\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 73444.4\nNaN\nBlack Gaul\n100000.0 NaN\nNaN\n26 TY14COR027\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 17556.3\nNaN\nBlue\nPraulty\n100000.0 NaN\nNaN\n27 TY12COR028\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 29601.9\nNaN\nBlack Santos\n100000.0 NaN\nNaN\n28 TY12CAM029\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 22128.2\nNaN\nBlue\nChan\n100000.0 NaN\nNaN\n29 HO99CIV030\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 82374.0\nNaN\nWhite Rodriguez 75000.0\nNaN\nNaN\n30 HO01CIV031\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 69891.9\nNaN\nBlue\nJones\n75000.0\nNaN\nNaN\n31 HO10CIV032\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 22573.0\nNaN\nBlue\nTorrens\n75000.0\nNaN\nNaN\n32 HO10CIV033\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 33477.2\nNaN\nBlack Swartz\n75000.0\nNaN\nNaN\n33 HO11CIV034\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 30555.3\nNaN\nBlack Lyon\n75000.0\nNaN\nNaN\n34 HO12CIV035\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 24513.2\nNaN\nBlack Hulinski\n75000.0\nNaN\nNaN\n35 HO13CIV036\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 13867.6\nNaN\nBlack Chan\n75000.0\nNaN\nNaN\n36 HOO5ODY037 NaN\nNaN\nNaN\nNaN\nNaN\nNaN 60389.5\nNaN\nWhite Howard\n100000.0 NaN\nNaN\n37 HO07ODY038\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 50854.1\nNaN\nBlack Swartz\n100000.0 NaN\nNaN\n38 HO08ODY039\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 42504.6\nNaN\nWhite Rodriguez 100000.0 NaN\nNaN\n39 HO010ODY040 NaN\nNaN\nNaN\nNaN\nNaN\nNaN 68658.9\nNaN\nBlack Smith\n100000.0 NaN\nNaN\n40 HO14ODY041\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 3708.1\nNaN\nBlack McCall\n100000.0 NaN\nNaN\n41 CR04PTC042\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 64542.0\nNaN\nBlue\nSmith\n75000.0\nNaN\nNaN\n42 CR07PTC043\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 42074.2\nNaN\nGreen Gaul\n75000.0\nNaN\nNaN\n43 CR11PTC044\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 27394.2\nNaN\nBlack Vizzini\n75000.0\nNaN\nNaN\n44 CR99CAR045\nNaN\nNaN\nNaN\nNaN\nNaN\nNaN 79420.6\nNaN\nGreen Hulinski\n75000.0\nNaN\nNaN"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 -c \"import fitz,os; doc=fitz.open('/testbed/data/car_inventory.pdf'); os.makedirs('/testbed/data/car_images',exist_ok=True); p=doc[0]; mat=fitz.Matrix(3,3); pix=p.get_pixmap(matrix=mat); pix.save('/testbed/data/car_images/page1.png'); print('SAVED', pix.width, pix.height)\""
+      }
+    },
+    "File \"<string>\", line 1\n    import\n          ^\nSyntaxError: invalid syntax"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 << 'PY'\nimport fitz, os\ndoc = fitz.open('/testbed/data/car_inventory.pdf')\nos.makedirs('/testbed/data/car_images', exist_ok=True)\nfor i in range(doc.page_count):\n    pix = doc[i].get_pixmap(matrix=fitz.Matrix(3, 3))\n    out = f'/testbed/data/car_images/page{i+1}.png'\n    pix.save(out)\n    print('SAVED', out, pix.width, pix.height)\nPY"
+      }
+    },
+    "/bin/bash: line 10: warning: here-document at line 1 delimited by end-of-file (wanted `PY')\nSAVED /testbed/data/car_images/page1.png 1836 2376\nTraceback (most recent call last):\n  File \"<stdin>\", line 9, in <module>\nNameError: name 'PY' is not defined"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "tesseract /testbed/data/car_images/page1.png /testbed/data/car_images/page1_tsv --psm 6 tsv && echo '--- FIRST 60 LINES ---' && head -60 /testbed/data/car_images/page1_tsv.tsv"
+      }
+    },
+    "--- FIRST 60 LINES ---\nlevel\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n1\t1\t0\t0\t0\t0\t0\t0\t1836\t2376\t-1\t\n2\t1\t1\t0\t0\t0\t105\t105\t1641\t563\t-1\t\n3\t1\t1\t1\t0\t0\t459\t110\t1282\t53\t-1\t\n4\t1\t1\t1\t1\t0\t459\t110\t1282\t53\t-1\t\n5\t1\t1\t1\t1\t1\t459\t111\t73\t52\t96.720726\tMake\n5\t1\t1\t1\t1\t2\t642\t111\t81\t52\t96.802170\tModel\n5\t1\t1\t1\t1\t3\t735\t127\t168\t36\t85.062286\tManufacture\n5\t1\t1\t1\t1\t4\t1056\t148\t5\t5\t5.396011\t.\n5\t1\t1\t1\t1\t5\t1104\t110\t73\t53\t93.051048\tMiles\n5\t1\t1\t1\t1\t6\t1352\t148\t5\t5\t32.746956\t.\n5\t1\t1\t1\t1\t7\t1412\t128\t125\t35\t13.655975\tWarantee\n5\t1\t1\t1\t1\t8\t1685\t115\t56\t21\t96.945328\tNew\n3\t1\t1\t2\t0\t0\t105\t105\t1641\t563\t-1\t\n4\t1\t1\t2\t1\t0\t260\t148\t1482\t28\t-1\t\n5\t1\t1\t2\t1\t1\t260\t148\t49\t22\t93.268372\tCar\n5\t1\t1\t2\t1\t2\t317\t149\t118\t20\t15.793625\tID||Make\\|\n5\t1\t1\t2\t1\t3\t472\t149\t154\t26\t0.000000\t(Full|Model||\n5\t1\t1\t2\t1\t4\t662\t149\t61\t26\t96.710289\t(Full\n5\t1\t1\t2\t1\t5\t922\t149\t50\t27\t83.033936\tAge||\n5\t1\t1\t2\t1\t6\t1026\t149\t69\t21\t55.277523\tMiles\u2019\n5\t1\t1\t2\t1\t7\t1170\t148\t93\t22\t79.792114\t/|Color||\n5\t1\t1\t2\t1\t8\t1316\t149\t85\t20\t94.722794\tDriver\n5\t1\t1\t2\t1\t9\t1498\t148\t174\t22\t5.399475\t-__|(Covered?||\n5\t1\t1\t2\t1\t10\t1693\t148\t49\t22\t52.028999\tCar!\n4\t1\t1\t2\t2\t0\t105\t105\t1641\t109\t-1\t\n5\t1\t1\t2\t2\t1\t105\t101\t307\t149\t32.696884\tcei\n5\t1\t1\t2\t2\t2\t485\t101\t113\t149\t38.131699\teto\n5\t1\t1\t2\t2\t3\t721\t105\t150\t109\t29.338760\tme\n5\t1\t1\t2\t2\t4\t932\t105\t138\t109\t16.317986\ttm\n5\t1\t1\t2\t2\t5\t1156\t101\t237\t149\t23.477104\tche\n5\t1\t1\t2\t2\t6\t1491\t105\t138\t109\t47.820518\tco\n4\t1\t1\t2\t3\t0\t105\t218\t1641\t42\t-1\t\n5\t1\t1\t2\t3\t1\t101\t193\t28\t82\t82.031921\t[0\n5\t1\t1\t2\t3\t2\t142\t193\t205\t82\t19.809494\t[FDOGMTGOOT_\n5\t1\t1\t2\t3\t3\t360\t193\t56\t82\t29.117058\tNaN\n5\t1\t1\t2\t3\t4\t442\t193\t69\t82\t18.283875\tNaN\n5\t1\t1\t2\t3\t5\t531\t193\t76\t82\t18.283875\t[NaN\n5\t1\t1\t2\t3\t6\t634\t193\t62\t82\t15.577049\tNaN\n5\t1\t1\t2\t3\t7\t716\t193\t130\t82\t1.685120\tNaN\n5\t1\t1\t2\t3\t8\t914\t193\t55\t82\t16.677246\t[NaN\n5\t1\t1\t2\t3\t9\t982\t193\t103\t82\t16.677246\t403068\n5\t1\t1\t2\t3\t10\t1098\t193\t56\t82\t83.517357\t[NaN\n5\t1\t1\t2\t3\t11\t1173\t193\t83\t82\t67.230118\t[Black\n5\t1\t1\t2\t3\t12\t1269\t193\t247\t82\t17.163994\tSmith[50000.0\n5\t1\t1\t2\t3\t13\t1529\t193\t110\t82\t53.494576\t[NaN\n5\t1\t1\t2\t3\t14\t1686\t193\t62\t82\t53.494576\tNaN\n4\t1\t1\t2\t4\t0\t105\t400\t1641\t41\t-1\t\n5\t1\t1\t2\t4\t1\t101\t376\t27\t80\t72.122665\t[4\n5\t1\t1\t2\t4\t2\t147\t376\t355\t80\t27.080139\t|FDOSMTGOOS_|NaN_|NaN\n5\t1\t1\t2\t4\t3\t527\t376\t81\t80\t11.414803\t[NaN\n5\t1\t1\t2\t4\t4\t627\t376\t81\t80\t11.414803\t[NaN\n5\t1\t1\t2\t4\t5\t727\t376\t121\t80\t19.866852\t[NaN\n5\t1\t1\t2\t4\t6\t907\t376\t175\t80\t27.246544\t[NaN|36438.5\n5\t1\t1\t2\t4\t7\t1101\t376\t60\t80\t50.712242\t[NaN\n5\t1\t1\t2\t4\t8\t1174\t376\t87\t80\t19.978065\t[White\n5\t1\t1\t2\t4\t9\t1274\t376\t94\t80\t19.978065\tSmith\n5\t1\t1\t2\t4\t10\t1407\t376\t108\t80\t49.354042\t[50000.0\n5\t1\t1\t2\t4\t11\t1534\t376\t74\t80\t37.108799\t[NaN\n5\t1\t1\t2\t4\t12\t1647\t376\t101\t80\t27.795990\t[NaN"
+  ],
+  [
+    {
+      "action": ""
+    },
+    "Error: Expecting value: line 1 column 1 (char 0) Malformed action! You must follow the given action JSON format!"
+  ],
+  [
+    {
+      "action": ""
+    },
+    "Error: Expecting value: line 1 column 1 (char 0) Malformed action! You must follow the given action JSON format!"
+  ],
+  [
+    {
+      "action": ""
+    },
+    "Error: Expecting value: line 1 column 1 (char 0) Malformed action! You must follow the given action JSON format!"
+  ],
+  [
+    {
+      "action": ""
+    },
+    "Error: Expecting value: line 1 column 1 (char 0) Malformed action! You must follow the given action JSON format!"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "got_stuck"
+      }
+    },
+    "Task failed"
+  ]
+]

@@ -1,0 +1,150 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_050",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:14:05Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "all clues solved, final answer computed and submitted",
+      "changed_at": "2026-06-12T12:16:00Z",
+      "changes": ["completed all goals across all layers", "computed final answer"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Fetch Cultural Palace of Nationalities Wikipedia page, extract month and year completed.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Page states 'Built in September 1959'"],
+          "tool_calls": ["fetch_webpage(Cultural_Palace_of_Nationalities)"],
+          "output": "September 1959",
+          "confidence": 1.0,
+          "notes": "Confirmed matches canonical hint"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Fetch Chang'an Avenue Wikipedia page, determine number of distinct sections.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Page states 'The Avenue consists of two parts, West Chang'an Avenue and East Chang'an Avenue'"],
+          "tool_calls": ["fetch_webpage(Chang'an_Avenue)"],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "Confirmed matches canonical hint"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 3: Convert 2 metres to feet, give integer (floor).",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["2 metres = 6.56168 feet, floor = 6"],
+          "tool_calls": [],
+          "output": 6,
+          "confidence": 1.0,
+          "notes": "Standard conversion: 1m = 3.28084 ft"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 5: Fetch Beijing Hotel Wikipedia page, extract distance from Beijing railway station.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Page states '1.5 km from Beijing railway station'"],
+          "tool_calls": ["fetch_webpage(Beijing_Hotel)"],
+          "output": 1.5,
+          "confidence": 1.0,
+          "notes": "Confirmed matches canonical hint"
+        },
+        {
+          "id": "goal1-5",
+          "content": "Clue 7: Use maps_geocode for 'Townships of China' then maps_elevation to get elevation.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=37.2787, lng=18.381", "maps_elevation returned 542.0m"],
+          "tool_calls": ["maps_geocode(Townships of China)", "maps_elevation(37.2787, 18.381)"],
+          "output": 542.0,
+          "confidence": 1.0,
+          "notes": "Used AAR map tools per converted local map clue hints"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 4: Sum of distinct prime factors of clue 3 (6).",
+          "depends_on": ["goal1-3"],
+          "status": "done",
+          "evidence": ["6 = 2 x 3", "Distinct prime factors: 2, 3", "Sum = 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 6: Convert 1.5 metres to yards, give integer (floor).",
+          "depends_on": ["goal1-4"],
+          "status": "done",
+          "evidence": ["1.5 metres = 1.64042 yards, floor = 1"],
+          "tool_calls": [],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "Standard conversion: 1m = 1.09361 yd"
+        },
+        {
+          "id": "goal2-3",
+          "content": "Clue 8: Sum of distinct prime factors of clue 7 elevation (542).",
+          "depends_on": ["goal1-5"],
+          "status": "done",
+          "evidence": ["542 = 2 x 271", "Distinct prime factors: 2, 271", "Sum = 273"],
+          "tool_calls": [],
+          "output": 273,
+          "confidence": 1.0,
+          "notes": "271 is prime"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-2", "goal2-3"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 9: Compute abs(int(Clue3) - int(Clue4)) % 10.",
+          "depends_on": ["goal1-3", "goal2-1"],
+          "status": "done",
+          "evidence": ["Clue 3 = 6, Clue 4 = 5", "abs(6 - 5) = 1", "1 % 10 = 1"],
+          "tool_calls": [],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "Canonical final computation: abs(int(Clue3) - int(Clue4)) % 10"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": "1",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/007__linear_medium-sample_050/answer.txt",
+    "rationale": "Clue1=September 1959, Clue2=2, Clue3=6 (2m->ft floor), Clue4=5 (sum primes of 6), Clue5=1.5, Clue6=1 (1.5m->yd floor), Clue7=542 (elevation), Clue8=273 (sum primes of 542). Final: abs(6-5)%10 = 1."
+  }
+}

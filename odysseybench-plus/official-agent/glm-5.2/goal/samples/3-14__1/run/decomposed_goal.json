@@ -1,0 +1,374 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Understand the task: extract text from notification image, split into party.pdf and meeting.pdf for Bob and Alice, create meeting.ics and party.ics",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.95,
+          "content": "Split combined_notifications.jpg (600x600) into two halves then OCR each half",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "step": 17,
+              "summary": "pytesseract OCR of combined image and halves produced full text for party and meeting notifications"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Bob=party, Alice=meeting per task",
+          "output": "OCR done. Top=Party (Bob, June 25 2024 6-10PM Grand Palace Hotel); Bottom=Meeting (Alice, June 22 2024 2-4PM Conference Room)",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Create party.pdf (party text for Bob) and meeting.pdf (meeting text for Alice) in /testbed/data",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "Use Python fpdf/reportlab to write PDFs",
+          "output": null,
+          "started_at": null,
+          "status": "in_progress",
+          "tool_calls": []
+        },
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Create party.ics (Bob) and meeting.ics (Alice) calendar event files in /testbed/data",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-2",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {
+    "next_step": "Verify output files party.pdf, meeting.pdf, party.ics, meeting.ics exist",
+    "progress": "Verifying output files"
+  },
+  "revision": 31,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-15T02:03:24.123844+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-15T02:03:53.703447+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Updated plan for notification image extraction and split task",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-15T02:04:30.370446+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-15T02:05:23.939057+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Found files in /testbed/data: combined_notifications.jpg, meeting_notification.jpg, power_failure_notification.jpg. Need to OCR combined_notifications.jpg next.",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-15T02:05:32.270810+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to ocr app to extract text from combined_notifications.jpg",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-15T02:09:14.891559+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed twice on combined image, switching strategy",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-15T02:09:39.372266+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Need shell to split combined image for OCR",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-15T02:10:32.306228+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "OCR failed on combined image; trying individual images and alternative tools",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-15T02:10:42.048078+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Inspecting available tools to split image",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-15T02:11:06.753818+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Fixing shell quoting error in PIL inspection command",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-15T02:11:51.974308+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Splitting combined_notifications.jpg (600x600) into two halves to OCR each separately, since whole-image OCR failed.",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-15T02:11:55.512903+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Cutting combined_notifications.jpg into two 600x300 halves for OCR.",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-15T02:12:20.540648+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Cutting combined_notifications.jpg into two 600x300 halves; will OCR each separately",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-15T02:12:23.821262+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Writing split script to file to avoid shell quoting issues",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-15T02:12:26.074010+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Running split via tee heredoc to avoid python -c quoting issues",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-15T02:12:49.779738+00:00",
+      "changes": [
+        "metadata patched"
+      ],
+      "reason": "Combined image already split into combined_top.jpg and combined_bottom.jpg (step 10). Proceeding to OCR each half.",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-15T02:13:01.180092+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Combined image split into combined_top.jpg and combined_bottom.jpg. Now OCRing each half to identify party vs meeting content.",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-15T02:13:28.098197+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCRing combined_top.jpg to identify which notification (party or meeting) is in the top half.",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-15T02:14:59.543644+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Fixed goal id; trying OCR on bottom half next",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-15T02:15:09.575783+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Trying OCR on combined_bottom.jpg",
+      "revision": 20
+    },
+    {
+      "changed_at": "2026-06-15T02:19:09.514357+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1"
+      ],
+      "reason": "OCR failing on combined halves; trying individual notification files meeting_notification.jpg and power_failure_notification.jpg directly",
+      "revision": 21
+    },
+    {
+      "changed_at": "2026-06-15T02:21:01.459328+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1"
+      ],
+      "reason": "OCR failing repeatedly on JPG files; switching strategy to convert images to PNG format before retrying OCR",
+      "revision": 22
+    },
+    {
+      "changed_at": "2026-06-15T02:21:06.784058+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1"
+      ],
+      "reason": "Switching to shell to convert JPG images to PNG format for OCR retry",
+      "revision": 23
+    },
+    {
+      "changed_at": "2026-06-15T02:24:12.020751+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1"
+      ],
+      "reason": "Converting JPGs to PNG and trying pytesseract as fallback for OCR",
+      "revision": 24
+    },
+    {
+      "changed_at": "2026-06-15T02:24:17.030903+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Running pytesseract OCR script via shell",
+      "revision": 25
+    },
+    {
+      "changed_at": "2026-06-15T02:24:22.753647+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Running OCR via pytesseract in shell",
+      "revision": 26
+    },
+    {
+      "changed_at": "2026-06-15T02:24:29.252453+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Executing pytesseract OCR script",
+      "revision": 27
+    },
+    {
+      "changed_at": "2026-06-15T02:24:35.674895+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Executing OCR",
+      "revision": 28
+    },
+    {
+      "changed_at": "2026-06-15T02:27:51.373830+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1",
+        "added goal3-2"
+      ],
+      "reason": "OCR succeeded via pytesseract. Now creating PDFs and ICS files.",
+      "revision": 29
+    },
+    {
+      "changed_at": "2026-06-15T02:27:57.780761+00:00",
+      "changes": [
+        "updated goal3-2"
+      ],
+      "reason": "Starting creation of ICS files alongside PDFs",
+      "revision": 30
+    },
+    {
+      "changed_at": "2026-06-15T02:29:22.285118+00:00",
+      "changes": [
+        "metadata patched"
+      ],
+      "reason": "Step 18 script output unclear; verifying output files exist before marking goals complete",
+      "revision": 31
+    }
+  ],
+  "sample_id": "odyssey/3-14/1",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "running"
+}

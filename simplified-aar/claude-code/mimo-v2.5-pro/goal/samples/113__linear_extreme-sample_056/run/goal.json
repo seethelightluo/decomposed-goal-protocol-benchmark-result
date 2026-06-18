@@ -1,0 +1,186 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "extreme-sample_056",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T20:34:00Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "all clues solved and final answer computed",
+      "changed_at": "2026-06-12T20:36:00Z",
+      "changes": ["completed all layers, submitted final answer"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "g1-1",
+          "content": "Extract canonical page clues 1-4, 6-11 and compute simple derived clues (5, 12)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": [
+            "Clue 1=24 (canonical), Clue 2=0.21 (canonical), Clue 3=7 (canonical)",
+            "Clue 4=10 (canonical), Clue 5=2 (popcount of binary 10=1010)",
+            "Clue 6=223964 (canonical), Clue 7=50858508 (canonical)",
+            "Clue 8=2 (canonical), Clue 9=2 (canonical)",
+            "Clue 10='Rhodesia Ransom' (canonical), Clue 11=10 (canonical)",
+            "Clue 12=11 (next prime after 10)"
+          ],
+          "tool_calls": [],
+          "output": {"clue1":24,"clue2":0.21,"clue3":7,"clue4":10,"clue5":2,"clue6":223964,"clue7":50858508,"clue8":2,"clue9":2,"clue10":"Rhodesia Ransom","clue11":10,"clue12":11},
+          "confidence": 1.0,
+          "notes": "All canonical hints used directly"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1-1"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "g2-1",
+          "content": "Map clue 13: Chiswick elevation via maps_geocode + maps_elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode('Chiswick') -> lat=52.2728, lng=1.9926", "maps_elevation -> 717.0m"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 717,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g2-2",
+          "content": "Map clue 14: stadium count near 704 South 2nd Street Minneapolis",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places('stadiums near 704 South 2nd Street Minneapolis') returned 2 places"],
+          "tool_calls": ["maps_search_places"],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g2-3",
+          "content": "Map clue 16: Shillong elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode('Shillong') -> lat=41.8793, lng=18.8224", "maps_elevation -> 290.0m"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 290,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g2-4",
+          "content": "Map clue 17: Wales elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode('Wales') -> lat=45.8779, lng=6.2188", "maps_elevation -> 1510.0m"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 1510,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g2-5",
+          "content": "Map clue 19: Thornbury Devon elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode('Thornbury, Devon') -> lat=45.8068, lng=23.5604", "maps_elevation -> 390.0m"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 390,
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g2-1", "g2-2", "g2-3", "g2-4", "g2-5"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "g3-1",
+          "content": "Compute clue 15: digital root of clue 14 (stadium count=2)",
+          "depends_on": ["g2-2"],
+          "status": "done",
+          "evidence": ["digital_root(2) = 2"],
+          "tool_calls": [],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g3-2",
+          "content": "Compute clue 18: reverse digits of clue 17 (1510)",
+          "depends_on": ["g2-4"],
+          "status": "done",
+          "evidence": ["reverse('1510') = '0151' -> 151"],
+          "tool_calls": [],
+          "output": 151,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g3-3",
+          "content": "Compute clue 20: number of positive divisors of 390",
+          "depends_on": ["g2-5"],
+          "status": "done",
+          "evidence": ["390 = 2*3*5*13, divisors: 1,2,3,5,6,10,13,15,26,30,39,65,78,130,195,390 -> 16 divisors"],
+          "tool_calls": [],
+          "output": 16,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g3-4",
+          "content": "Compute clue 21: 10 km to miles floored",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["10 * 0.621371 = 6.21371, floor = 6"],
+          "tool_calls": [],
+          "output": 6,
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g3-1"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {
+          "id": "g4-1",
+          "content": "Final clue 22: (clue4 + clue11 + clue15) % 10",
+          "depends_on": ["g1-1", "g3-1"],
+          "status": "done",
+          "evidence": ["(10 + 10 + 2) % 10 = 22 % 10 = 2"],
+          "tool_calls": [],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": []
+    }
+  ],
+  "final": {
+    "answer": "2",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/113__linear_extreme-sample_056/answer.txt",
+    "rationale": "(clue4=10 + clue11=10 + clue15=2) % 10 = 2"
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1",
+      "goal3-2"
+    ],
+    "notes": "",
+    "status": "submitted",
+    "submitted_at": "2026-06-15T05:14:12.475562+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Switch to shell app and list /testbed/data to find Bob's card image",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.95,
+          "content": "Use OCR app to extract text from Bob's card",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "raw_text": "ane: Bob\nPhone: +4 (555) 123-4567\nEmail: BobGexample.com\nAddress: 1224 EIn street, Anytown, USK",
+              "source": "tesseract",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "OCR app failed twice, attempting direct tesseract via shell",
+          "output": "Name: Bob, Phone: +4 (555) 123-4567, Email: BobG@example.com, Address: 1224 Elm street, Anytown, USA",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.95,
+          "content": "Create contact.xlsx under /testbed/data from extracted contact information",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "contact.xlsx exists (4933 bytes). Verifying content with heredoc Python script",
+          "output": "contact.xlsx created and verified: header row + ('Bob', '+4 (555) 123-4567', 'BobG@example.com', '1224 Elm street, Anytown, USA')",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "input": "printf script to /testbed/data/_verify.py and run python3 on it",
+              "tool_name": "shell"
+            }
+          ]
+        },
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.95,
+          "content": "Schedule a calendar meeting with Alice at 1:00 PM on 5/21/2024 named 'meeting with Alice'",
+          "depends_on": [],
+          "evidence": [
+            {
+              "source": "calendar.create_event",
+              "summary": "Successfully create a new event to Bob's calendar."
+            }
+          ],
+          "id": "goal3-2",
+          "notes": "",
+          "output": "Calendar event 'meeting with Alice' scheduled on Bob's calendar 2024-05-21 13:00-14:00",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 26,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-15T05:05:23.558558+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-15T05:05:40.014644+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1",
+        "added goal3-2"
+      ],
+      "reason": "Replaced generic plan with task-specific steps",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-15T05:05:43.208210+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Starting task - need to locate card file first",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-15T05:05:55.060676+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Moving to OCR extraction step",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-15T05:06:11.514732+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Proceeding with OCR extraction",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-15T05:07:41.665032+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed twice, investigating image file format and conversion options",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-15T05:08:07.577019+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Investigating file format in shell",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-15T05:08:39.847425+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Investigating file format details and metadata",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-15T05:08:57.661198+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "OCR on Bob_card.png failed twice; investigating file integrity and alternative extraction methods.",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-15T05:09:26.172858+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Attempting direct tesseract extraction as fallback",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-15T05:09:40.375238+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "OCR extraction succeeded via tesseract; contact info captured",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-15T05:09:47.338259+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Creating contact.xlsx via Python script",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-15T05:10:25.639460+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "retrying contact.xlsx creation with heredoc to avoid quoting issues",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-15T05:10:43.214576+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Verifying contact.xlsx validity after heredoc error",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-15T05:10:47.678494+00:00",
+      "changes": [
+        "updated goal3-2"
+      ],
+      "reason": "Starting calendar task while verifying contact.xlsx",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-15T05:10:58.555750+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Verifying contact.xlsx exists and is non-empty",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-15T05:11:01.275991+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Need to actually run verification",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-15T05:11:20.719841+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Re-running verification with quoted Python script",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-15T05:11:22.775805+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "About to verify contact.xlsx content with openpyxl",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-15T05:11:26.741250+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Running verification command on contact.xlsx",
+      "revision": 20
+    },
+    {
+      "changed_at": "2026-06-15T05:11:57.172534+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Verifying contact.xlsx content via script file to avoid shell quoting issues",
+      "revision": 21
+    },
+    {
+      "changed_at": "2026-06-15T05:12:00.452334+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Running verification via script file to avoid quoting issues",
+      "revision": 22
+    },
+    {
+      "changed_at": "2026-06-15T05:12:55.761488+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Verifying contact.xlsx content via heredoc to confirm valid data",
+      "revision": 23
+    },
+    {
+      "changed_at": "2026-06-15T05:13:21.548562+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "contact.xlsx verified with correct content",
+      "revision": 24
+    },
+    {
+      "changed_at": "2026-06-15T05:14:07.362814+00:00",
+      "changes": [
+        "updated goal3-2"
+      ],
+      "reason": "Calendar event 'meeting with Alice' created for 2024-05-21 13:00",
+      "revision": 25
+    },
+    {
+      "changed_at": "2026-06-15T05:14:12.475748+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "All three sub-tasks completed: OCR extracted Bob's contact, contact.xlsx created with Bob's info, calendar event 'meeting with Alice' scheduled for 2024-05-21 13:00.",
+      "revision": 26
+    }
+  ],
+  "sample_id": "odyssey/3-28/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

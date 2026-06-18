@@ -1,0 +1,115 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "easy-sample_042",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 1,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T21:19:04Z",
+      "changes": ["created layered goal plan"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Fetch Wikipedia page for The Outlet Collection at Riverwalk and extract location from infobox",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction: Central Business District of New Orleans, Louisiana, United States"],
+          "tool_calls": [],
+          "output": "Central Business District of New Orleans, Louisiana, United States",
+          "confidence": 1.0,
+          "notes": "Used canonical value"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: maps_geocode -> coords -> maps_elevation -> elevation value",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode: lat=35.0524, lng=3.512", "maps_elevation: elevation=1226.0"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 1226.0,
+          "confidence": 1.0,
+          "notes": "Converted local map clue"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 3: maps_search_places -> place_rating value",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 5 places. First result rating: 4.8"],
+          "tool_calls": ["maps_search_places"],
+          "output": 4.8,
+          "confidence": 0.9,
+          "notes": "Used first result rating 4.8"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 5: First letter of location name -> alphabet position",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["Location: Central Business District... -> First letter 'C' -> position 3"],
+          "tool_calls": [],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal1-5",
+          "content": "Clue 6: maps_directions from New Orleans to Central Business District (driving) -> duration",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_directions: duration=1694 mins"],
+          "tool_calls": ["maps_directions"],
+          "output": 1694,
+          "confidence": 1.0,
+          "notes": "Converted local map clue"
+        },
+        {
+          "id": "goal1-6",
+          "content": "Clue 7: Festival marketplace Wikipedia page main sections count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction: 3"],
+          "tool_calls": [],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "Used canonical value"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-2", "goal1-4", "goal1-5", "goal1-6"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 8: Compute digital_root(clue2 + clue5 + clue6 + clue7) and submit answer",
+          "depends_on": ["goal1-2", "goal1-4", "goal1-5", "goal1-6"],
+          "status": "done",
+          "evidence": ["int_value(clue2)=1226, int_value(clue5)=3, int_value(clue6)=1694, int_value(clue7)=3", "Sum = 2926", "digital_root(2926) = 2+9+2+6 = 19 -> 1+9 = 10 -> 1+0 = 1"],
+          "tool_calls": [],
+          "output": 1,
+          "confidence": 0.95,
+          "notes": "Final computation"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1"]
+    }
+  ],
+  "final": {
+    "answer": 1,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/141__dag_easy-sample_042/answer.txt",
+    "rationale": "digital_root(1226 + 3 + 1694 + 3) = digital_root(2926) = 1"
+  }
+}

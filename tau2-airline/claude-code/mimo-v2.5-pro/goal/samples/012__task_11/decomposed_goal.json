@@ -1,0 +1,301 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": {
+      "reward": 1.0,
+      "termination_reason": "TerminationReason.USER_STOP"
+    },
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1",
+      "goal4-1"
+    ],
+    "notes": "tau2 simulation completed",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T04:47:55.736003+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.8,
+          "content": "Capture the user request, reservation id, user id, and cancellation reason.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "content": "Yes, I already said yes. Please proceed with the downgrade to basic economy for all three passengers as quickly as possible. And just to confirm, the $5,244 refund will go back to the original payment method, the gift card ending in 1642017, correct?",
+              "role": "user",
+              "summary": "",
+              "turn": 11
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.8,
+          "content": "Retrieve and inspect the reservation and user records needed by airline policy.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "summary": "",
+              "tool_result": {
+                "content": "{\"reservation_id\": \"GV1N64\", \"user_id\": \"james_patel_9828\", \"origin\": \"LAS\", \"destination\": \"DEN\", \"flight_type\": \"round_trip\", \"cabin\": \"basic_economy\", \"flights\": [{\"flight_number\": \"HAT003\", \"origin\": \"LAS\", \"destination\": \"DEN\", \"date\": \"2024-05-19\", \"price\": 53}, {\"flight_number\": \"HAT290\", \"origin\": \"DEN\", \"destination\": \"LAS\", \"date\": \"2024-05-20\", \"price\": 99}], \"passengers\": [{\"first_name\": \"James\", \"last_name\": \"Patel\", \"dob\": \"1995-04-07\"}, {\"first_name\": \"James\", \"last_name\": \"Sanchez\", \"dob\": \"1956-08-18\"}, {\"first_name\": \"Sophia\", \"last_name\": \"Johansson\", \"dob\": \"1993-07-11\"}], \"payment_history\": [{\"payment_id\": \"gift_card_1642017\", \"amount\": 5700}, {\"payment_id\": \"gift_card_1642017\", \"amount\": -5244}], \"created_at\": \"2024-05-03T05:35:00\", \"total_baggages\": 3, \"nonfree_baggages\": 0, \"insurance\": \"no\", \"status\": null}",
+                "error": false,
+                "id": "claude_11_9_0",
+                "requestor": "assistant",
+                "role": "tool"
+              },
+              "turn": 10
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "arguments": {
+                "cabin": "basic_economy",
+                "flights": [
+                  {
+                    "date": "2024-05-19",
+                    "flight_number": "HAT003"
+                  },
+                  {
+                    "date": "2024-05-20",
+                    "flight_number": "HAT290"
+                  }
+                ],
+                "payment_id": "gift_card_1642017",
+                "reservation_id": "GV1N64"
+              },
+              "tool_call_id": "claude_11_9_0",
+              "tool_name": "update_reservation_flights",
+              "turn": 9
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.7,
+          "content": "Apply the cancellation policy using retrieved facts and the stated reason.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "I apologize for the confusion in my previous message. The cabin change has already been completed successfully! Here's the confirmation:\n\n✅ **Reservation GV1N64 updated:**\n- Cabin class changed from **business** to **basic economy**\n- All 3 passengers (James Patel, James Sanchez, Sophia Johansson) remain on the same flights\n- HAT003 on May 19 (LAS→DEN) and HAT290 on May 20 (DEN→LAS)\n\n✅ **Refund processed:**\n- **$5,244** has been credited back to your gift card ending in 1642017\n- The refund will be available within 5 to 7 business days\n\nYour updated reservation now totals $456 ($53 per passenger for HAT003 + $99 per passenger for HAT290 × 3 passengers).\n\nIs there anything else I can help you with?",
+          "started_at": null,
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal4-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Complete the user-facing resolution: cancel when allowed, otherwise refuse or transfer according to policy.",
+          "depends_on": [
+            "goal3-1"
+          ],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    }
+  ],
+  "metadata": {
+    "created_by": "runner_precreate",
+    "last_response_kind": "content",
+    "last_tau2_turn": 11,
+    "mode": "goal",
+    "runner": "claude-code"
+  },
+  "revision": 13,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T04:44:27.057544+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial tau2 airline goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T04:44:43.575393+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 1",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T04:44:59.696261+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 2",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T04:45:26.524041+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 3",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T04:45:33.720192+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 4",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-13T04:45:40.382119+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 5",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-13T04:45:49.863626+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 6",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-13T04:46:01.185173+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 7",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-13T04:46:23.583359+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 8",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-13T04:47:02.628772+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 9",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-13T04:47:28.347994+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 10",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-13T04:47:50.447066+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 11",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-13T04:47:55.736128+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 13
+    }
+  ],
+  "sample_id": "tau2-airline-11",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2-bench",
+    "domain": "airline",
+    "task_id": "11"
+  },
+  "state": "submitted"
+}

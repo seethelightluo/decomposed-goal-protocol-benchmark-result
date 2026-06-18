@@ -1,0 +1,243 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Customer requested to change return destination from LAX to Las Vegas and modify basic economy reservation. After reviewing reservation XEWRD9, identified multiple policy violations: 1) Basic economy flights cannot be modified, 2) Destination changes not allowed, 3) Outbound flights already used. Transferred to human agent for assistance with alternative options.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Task resolved by transferring to human agent after identifying policy restrictions that prevent the requested modification",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T21:49:43.690112+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Get reservation details for XEWRD9 to understand current booking structure",
+          "depends_on": [],
+          "evidence": [
+            {
+              "output": {
+                "cabin": "basic_economy",
+                "destination": "ATL",
+                "flights": [
+                  {
+                    "date": "2024-05-13",
+                    "destination": "ORD",
+                    "flight_number": "HAT030",
+                    "origin": "LAX"
+                  },
+                  {
+                    "date": "2024-05-14",
+                    "destination": "ATL",
+                    "flight_number": "HAT223",
+                    "origin": "ORD"
+                  },
+                  {
+                    "date": "2024-05-21",
+                    "destination": "DFW",
+                    "flight_number": "HAT252",
+                    "origin": "ATL"
+                  },
+                  {
+                    "date": "2024-05-21",
+                    "destination": "LAX",
+                    "flight_number": "HAT124",
+                    "origin": "DFW"
+                  }
+                ],
+                "origin": "LAX",
+                "reservation_id": "XEWRD9"
+              },
+              "summary": "",
+              "tool": "get_reservation_details"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "Reservation is basic economy round-trip LAX-ATL with outbound already completed",
+          "output": {
+            "cabin": "basic_economy",
+            "insurance": "yes",
+            "outbound_flights": [
+              "HAT030 LAX-ORD 2024-05-13",
+              "HAT223 ORD-ATL 2024-05-14"
+            ],
+            "passengers": 2,
+            "reservation_id": "XEWRD9",
+            "return_flights": [
+              "HAT252 ATL-DFW 2024-05-21",
+              "HAT124 DFW-LAX 2024-05-21"
+            ],
+            "user_id": "james_lee_6136"
+          },
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Check modification rules: 1) Basic economy cannot be modified, 2) Destination cannot be changed, 3) Outbound flights already used",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "applicable": true,
+              "policy_reference": "Basic economy flights cannot be modified",
+              "summary": ""
+            },
+            {
+              "applicable": false,
+              "policy_reference": "Reservations can be modified without changing origin, destination, and trip type",
+              "summary": ""
+            },
+            {
+              "applicable": true,
+              "policy_reference": "Cannot modify if any segments are already used",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Multiple policy violations prevent the requested modification",
+          "output": {
+            "policy_violations": [
+              "Basic economy flights cannot be modified",
+              "Destination change not allowed (LAX to LAS)",
+              "Outbound flights already used (2024-05-13 and 2024-05-14)"
+            ],
+            "user_request": "Change return flight from ATL-DFW-LAX routing to nonstop ATL-LAS"
+          },
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Inform user of policy restrictions and transfer to human agent if needed",
+          "depends_on": [
+            "goal1-1",
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "output": {
+                "summary": "Customer James Lee wants to modify reservation XEWRD9 to change return destination from LAX to Las Vegas. Multiple policy violations prevent this modification."
+              },
+              "summary": "",
+              "tool": "transfer_to_human_agents"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Successfully transferred to human agent after explaining policy restrictions",
+          "output": {
+            "action_taken": "Transferred to human agent",
+            "policy_violations": [
+              "Basic economy flights cannot be modified",
+              "Destination change not allowed",
+              "Outbound flights already used"
+            ],
+            "reason": "Multiple policy violations prevent modification of basic economy reservation with destination change request"
+          },
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 6,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T21:48:52.455092+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T21:49:14.880403+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Updated plan to focus on reservation details and destination change policy check",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T21:49:24.163000+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Retrieved reservation details - identified multiple policy violations for requested change",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T21:49:30.911964+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Completed policy analysis - identified three policy violations that prevent the requested modification",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T21:49:40.751697+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Completed transfer to human agent for complex modification request that violates multiple policies",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-13T21:49:43.690328+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 6
+    }
+  ],
+  "sample_id": "tau2/13",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "submitted"
+}

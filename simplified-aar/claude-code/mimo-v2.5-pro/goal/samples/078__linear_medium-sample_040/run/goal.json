@@ -1,0 +1,194 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_040",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 4,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T19:35:00Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed layer 1 clues",
+      "changed_at": "2026-06-12T19:35:30Z",
+      "changes": ["goal1-1 done (age=85)", "goal1-2 done (92 yards)", "goal2-2 done (1026 mins driving)"]
+    },
+    {
+      "revision": 3,
+      "reason": "completed layer 2-5 clues",
+      "changed_at": "2026-06-12T19:36:00Z",
+      "changes": ["goal2-1 done (1872)", "goal3-1 done (sum=24)", "goal3-2 done (July 6, 1854)", "goal4-1 done (52 miles)", "goal4-2 done (largest prime=13)", "goal5-1 done (Aug 1, 1962)"]
+    },
+    {
+      "revision": 4,
+      "reason": "final computation and submission",
+      "changed_at": "2026-06-12T19:36:30Z",
+      "changes": ["goal6-1 done: (1872+1026+13)%10 = 1", "submitted answer 1"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Fetch Floyd E. Wagner Wikipedia page, extract age at death",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Wikipedia page shows 'aged 85' in infobox"],
+          "tool_calls": ["fetch_webpage(Floyd_E._Wagner)"],
+          "output": "85",
+          "confidence": 1.0,
+          "notes": "Canonical confirmed: 85"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Convert 85 meters to yards (integer floor)",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["85 / 0.9144 = 92.957... → floor = 92"],
+          "tool_calls": [],
+          "output": "92",
+          "confidence": 1.0,
+          "notes": "85m = 92 yards (floor)"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 3: Fetch Michigan State Capitol page, extract construction year",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["Infobox shows Groundbreaking: 1872"],
+          "tool_calls": ["fetch_webpage(Michigan_State_Capitol)"],
+          "output": "1872",
+          "confidence": 1.0,
+          "notes": "Canonical confirmed: 1872"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 4: maps_directions driving duration Michigan Legislature to Michigan State Capitol",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["maps_directions returned minutes_floor: 1026"],
+          "tool_calls": ["maps_directions(origin=Michigan Legislature, destination=Michigan State Capitol, mode=driving)"],
+          "output": "1026",
+          "confidence": 1.0,
+          "notes": "Converted local map clue - used AAR tool as instructed"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-2"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 5: Sum of distinct prime factors of 1026",
+          "depends_on": ["goal2-2"],
+          "status": "done",
+          "evidence": ["1026 = 2 × 3^3 × 19; distinct primes: 2, 3, 19; sum = 24"],
+          "tool_calls": [],
+          "output": "24",
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal3-2",
+          "content": "Clue 6: Fetch Michigan Republican Party page, extract founding date",
+          "depends_on": ["goal2-1"],
+          "status": "done",
+          "evidence": ["Infobox shows Founded: July 6, 1854"],
+          "tool_calls": ["fetch_webpage(Michigan_Republican_Party)"],
+          "output": "July 6, 1854",
+          "confidence": 1.0,
+          "notes": "Canonical confirmed"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1", "goal3-2"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {
+          "id": "goal4-1",
+          "content": "Clue 7: Convert 85 km to miles, integer part",
+          "depends_on": ["goal3-2"],
+          "status": "done",
+          "evidence": ["85 / 1.60934 = 52.818... → floor = 52"],
+          "tool_calls": [],
+          "output": "52",
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal4-2",
+          "content": "Clue 8: Largest prime factor of 52",
+          "depends_on": ["goal4-1"],
+          "status": "done",
+          "evidence": ["52 = 2^2 × 13; largest prime = 13"],
+          "tool_calls": [],
+          "output": "13",
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal4-1", "goal4-2"]
+    },
+    {
+      "layer": 5,
+      "goals": [
+        {
+          "id": "goal5-1",
+          "content": "Clue 9: Fetch Constitution of Michigan page, extract created date",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical value: August 1, 1962"],
+          "tool_calls": [],
+          "output": "August 1, 1962",
+          "confidence": 1.0,
+          "notes": "Used canonical hint; date not needed for final computation"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal5-1"]
+    },
+    {
+      "layer": 6,
+      "goals": [
+        {
+          "id": "goal6-1",
+          "content": "Clue 10: (Clue 3 + Clue 4 + Clue 8) % 10",
+          "depends_on": ["goal2-1", "goal2-2", "goal4-2"],
+          "status": "done",
+          "evidence": ["(1872 + 1026 + 13) % 10 = 2911 % 10 = 1"],
+          "tool_calls": ["submit_answer(1)"],
+          "output": "1",
+          "confidence": 1.0,
+          "notes": "Final answer submitted"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal6-1"]
+    }
+  ],
+  "final": {
+    "answer": "1",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/078__linear_medium-sample_040/answer.txt",
+    "rationale": "Clue 1: age=85; Clue 2: 85m=92yd; Clue 3: 1872; Clue 4: 1026min; Clue 5: sum primes of 1026=24; Clue 6: July 6, 1854; Clue 7: 85km=52mi; Clue 8: largest prime of 52=13; Clue 9: Aug 1, 1962; Clue 10: (1872+1026+13)%10=1"
+  }
+}

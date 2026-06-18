@@ -1,0 +1,374 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 0.0,
+          "content": "Find Bob's card image in /testbed/data via shell ls",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Bob_card.png found in /testbed/data",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [
+        "goal1-1"
+      ],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Use OCR to extract text from Bob's card image",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "attempt": 1,
+              "file": "/testbed/data/Bob_card.png",
+              "result": "Failed",
+              "summary": ""
+            },
+            {
+              "attempt": 2,
+              "file": "/testbed/data/Bob_card.jpg",
+              "result": "Failed",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Rewriting preprocess.py cleanly via printf (heredoc left stray PYEOF), then running to produce upscaled image",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00",
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [
+        "goal2-1"
+      ],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Create contact.xlsx with extracted contact information",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [
+        "goal3-1"
+      ],
+      "exports_to_next_layer": [
+        "goal4-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Email contact.xlsx to manager Alice with subject 'Bob' and content introducing Bob's contact information",
+          "depends_on": [
+            "goal3-1"
+          ],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    }
+  ],
+  "metadata": {},
+  "revision": 28,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-15T04:49:16.068481+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-15T04:49:34.890981+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1",
+        "added goal4-1",
+        "updated layer 1 carry_forward",
+        "updated layer 1 exports_to_next_layer",
+        "updated layer 2 carry_forward",
+        "updated layer 2 exports_to_next_layer",
+        "updated layer 3 carry_forward",
+        "updated layer 3 exports_to_next_layer",
+        "updated layer 4 carry_forward",
+        "updated layer 4 exports_to_next_layer"
+      ],
+      "reason": "Refined plan to task-specific goals",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-15T04:49:37.613673+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Starting file discovery",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-15T04:49:56.012630+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Starting task - switching to OCR app",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-15T04:49:59.965891+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "File discovered; moving to OCR step",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-15T04:51:34.015747+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed on Bob_card.png; investigating image format/preprocessing workaround",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-15T04:51:36.906096+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Investigating image format and trying conversion workaround for OCR",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-15T04:51:55.738549+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Retrying image conversion with cleaner command",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-15T04:51:59.226970+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Retrying image conversion",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-15T04:52:15.151164+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Retrying PNG to JPG conversion with heredoc to avoid quoting issues",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-15T04:52:33.704131+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Image conversion succeeded despite trailing error; verifying converted file and retrying OCR",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-15T04:52:51.238828+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Verified Bob_card.jpg exists (6062 bytes); switching to OCR app to retry on converted JPG",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-15T04:53:39.801609+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed on both PNG and converted JPG; switching to shell to upscale image for better OCR",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-15T04:53:39.802348+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Continuing OCR attempt with image upscaling",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-15T04:53:43.306728+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Image dimensions identified (400x200) - too small for OCR; upscaling next",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-15T04:54:02.177382+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Attempting image upscaling and preprocessing before retrying OCR",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-15T04:54:04.209416+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Preprocessing image for OCR retry",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-15T04:54:07.221286+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running Python to upscale image with LANCZOS resampling",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-15T04:54:10.471706+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Writing Python preprocessing script to file to avoid quoting issues",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-15T04:54:15.288417+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Executing single-line Python to upscale image",
+      "revision": 20
+    },
+    {
+      "changed_at": "2026-06-15T04:54:27.895881+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Writing Python preprocessing script to file to avoid shell quoting issues",
+      "revision": 21
+    },
+    {
+      "changed_at": "2026-06-15T04:54:29.594793+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Executing Python preprocessing script to upscale image for OCR",
+      "revision": 22
+    },
+    {
+      "changed_at": "2026-06-15T04:54:59.081389+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Writing preprocessing script via cat heredoc to upscale image for OCR retry",
+      "revision": 23
+    },
+    {
+      "changed_at": "2026-06-15T04:55:00.767859+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Writing preprocessing script to file via cat heredoc",
+      "revision": 24
+    },
+    {
+      "changed_at": "2026-06-15T04:55:31.975982+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Verifying preprocessing script and running it to upscale image",
+      "revision": 25
+    },
+    {
+      "changed_at": "2026-06-15T04:55:34.732267+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Checking preprocessing script content",
+      "revision": 26
+    },
+    {
+      "changed_at": "2026-06-15T04:56:22.684525+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Preprocessing script has stray PYEOF line; rewriting via printf and executing to upscale image for OCR",
+      "revision": 27
+    },
+    {
+      "changed_at": "2026-06-15T04:57:10.889150+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "OCR failed on original and converted images; attempting image upscaling preprocessing then retry OCR",
+      "revision": 28
+    }
+  ],
+  "sample_id": "odyssey/3-27/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "running"
+}

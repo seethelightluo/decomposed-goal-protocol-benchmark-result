@@ -1,0 +1,219 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Bob and Tom can go shopping from 15:00 to 16:00 on 5/1/2024.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T05:16:52.779845+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Check Bob's calendar on 5/1/2024 for available one-hour slots",
+          "depends_on": [],
+          "evidence": [
+            {
+              "end": "2024-05-01 11:00:00",
+              "event": "sleeping",
+              "start": "2024-05-01 08:00:00",
+              "summary": ""
+            },
+            {
+              "end": "2024-05-01 13:00:00",
+              "event": "lunch",
+              "start": "2024-05-01 12:00:00",
+              "summary": ""
+            },
+            {
+              "end": "2024-05-01 14:00:00",
+              "event": "nap",
+              "start": "2024-05-01 13:00:00",
+              "summary": ""
+            },
+            {
+              "end": "2024-05-01 18:00:00",
+              "event": "class",
+              "start": "2024-05-01 16:00:00",
+              "summary": ""
+            },
+            {
+              "end": "2024-05-01 19:30:00",
+              "event": "dinner",
+              "start": "2024-05-01 18:30:00",
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Bob busy: 08:00-11:00, 12:00-13:00, 13:00-14:00, 16:00-18:00, 18:30-19:30. Free one-hour slots include 11:00-12:00, 14:00-15:00, 15:00-16:00.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Check Tom's calendar on 5/1/2024 for available one-hour slots",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "end": "2024-05-01 11:50:00",
+              "event": "class",
+              "start": "2024-05-01 08:00:00",
+              "summary": ""
+            },
+            {
+              "end": "2024-05-01 13:30:00",
+              "event": "lunch with David",
+              "start": "2024-05-01 12:30:00",
+              "summary": ""
+            },
+            {
+              "end": "2024-05-01 14:30:00",
+              "event": "report to Charlie",
+              "start": "2024-05-01 14:00:00",
+              "summary": ""
+            },
+            {
+              "end": "2024-05-01 18:00:00",
+              "event": "class",
+              "start": "2024-05-01 16:00:00",
+              "summary": ""
+            },
+            {
+              "end": "2024-05-01 19:30:00",
+              "event": "dinner",
+              "start": "2024-05-01 18:30:00",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Tom busy: 08:00-11:50, 12:30-13:30, 14:00-14:30, 16:00-18:00, 18:30-19:30. Free one-hour slots include 14:30-15:30, 15:00-16:00.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Identify a common one-hour free slot between Bob and Tom on 5/1/2024 and report it",
+          "depends_on": [
+            "goal1-1",
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "common_slot": "2024-05-01 15:00:00 - 2024-05-01 16:00:00",
+              "summary": ""
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "Common one-hour free slot: 15:00-16:00 on 5/1/2024. Bob is free 14:00-16:00 and Tom is free 14:30-16:00, overlapping at 15:00-16:00.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 6,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T05:15:10.945465+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T05:15:22.254262+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Replaced placeholder plan with concrete calendar-check plan",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T05:15:30.861801+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Starting task: find one free hour for Bob and Tom on 5/1/2024 for shopping",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T05:16:03.712400+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Recorded Bob's events on 5/1/2024; moving to check Tom's calendar.",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T05:16:47.208863+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Recorded Tom's events on 5/1/2024 and identified common free slot 15:00-16:00.",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T05:16:52.780021+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Identified common one-hour free slot between Bob and Tom on 5/1/2024.",
+      "revision": 6
+    }
+  ],
+  "sample_id": "odyssey/1-2/2",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

@@ -1,0 +1,261 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Successfully handled customer requests: 1) Explained cancellation policy for reservation M20IZO (economy, no insurance, change of plans - not eligible), 2) Booked new reservation HATHAT for JFK-SFO on May 24 via SEA for $290",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1",
+      "goal1-2",
+      "goal2-2"
+    ],
+    "notes": "Customer initially wanted to cancel JFK-MCO flight but accepted policy restrictions, then successfully booked new JFK-SFO flight",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T22:32:04.796950+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Get user details to identify JFK to MCO reservation for May 22 cancellation",
+          "depends_on": [],
+          "evidence": [
+            {
+              "output": {
+                "reservations": [
+                  "M20IZO",
+                  "N6F783",
+                  "IFOYYZ",
+                  "NQNU5R"
+                ],
+                "user_id": "aarav_ahmed_6699"
+              },
+              "summary": "",
+              "tool": "get_user_details"
+            },
+            {
+              "output": {
+                "cabin": "economy",
+                "created_at": "2024-05-12T09:36:29",
+                "flights": [
+                  {
+                    "date": "2024-05-22",
+                    "destination": "ATL",
+                    "flight_number": "HAT268",
+                    "origin": "JFK"
+                  },
+                  {
+                    "date": "2024-05-22",
+                    "destination": "MCO",
+                    "flight_number": "HAT010",
+                    "origin": "ATL"
+                  }
+                ],
+                "insurance": "no",
+                "reservation_id": "M20IZO"
+              },
+              "summary": "",
+              "tool": "get_reservation_details"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Found reservation M20IZO: JFK-MCO on May 22, economy class, no insurance, booked May 12",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Search for available flights JFK to SFO on May 24 in economy class",
+          "depends_on": [],
+          "evidence": [
+            {
+              "output": {
+                "arrival": "20:00",
+                "departure": "14:00",
+                "flight_number": "HAT023",
+                "price": 163,
+                "seats_available": 2
+              },
+              "summary": "",
+              "tool": "search_direct_flight"
+            },
+            {
+              "output": "Multiple one-stop options via SEA, prices range $290-$331",
+              "summary": "",
+              "tool": "search_onestop_flight"
+            }
+          ],
+          "id": "goal1-2",
+          "notes": "",
+          "output": "Direct flight HAT023 available for $163, several one-stop options available",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Check cancellation eligibility: economy + no insurance + change of plans + 3 days since booking = not eligible for cancellation",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Cancellation cannot be processed - policy is strict regardless of membership status",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Collect booking details and process new flight reservation",
+          "depends_on": [
+            "goal1-2"
+          ],
+          "evidence": [
+            {
+              "output": {
+                "flights": [
+                  "HAT069",
+                  "HAT258"
+                ],
+                "reservation_id": "HATHAT",
+                "status": "booked",
+                "total_cost": 290
+              },
+              "summary": "",
+              "tool": "book_reservation"
+            }
+          ],
+          "id": "goal2-2",
+          "notes": "",
+          "output": "Successfully booked reservation HATHAT for JFK-SFO on May 24",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Confirm cancellation with user and provide final response",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "Explained cancellation policy and user accepted outcome",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 7,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T22:29:53.739554+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T22:30:11.823477+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Customer wants to cancel JFK-MCO flight on May 22 due to change of plans, has user ID but no reservation ID",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T22:30:21.470830+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Found the correct reservation, now checking cancellation rules",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T22:31:18.057675+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1",
+        "added goal1-2",
+        "added goal2-2"
+      ],
+      "reason": "User accepted cancellation denial, now wants to book new flight JFK-SFO May 24",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T22:31:25.978347+00:00",
+      "changes": [
+        "updated goal1-2"
+      ],
+      "reason": "Found available flights for May 24 JFK to SFO booking",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-13T22:32:01.953375+00:00",
+      "changes": [
+        "updated goal2-2"
+      ],
+      "reason": "Successfully completed flight booking for user",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-13T22:32:04.797120+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 7
+    }
+  ],
+  "sample_id": "tau2/35",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "submitted"
+}

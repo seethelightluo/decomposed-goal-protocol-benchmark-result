@@ -1,0 +1,208 @@
+[
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "ls -la /testbed/data/"
+      }
+    },
+    "total 24\ndrwxrwxr-x 2 ubuntu ubuntu 4096 Jun 13 03:05 .\ndrwxrwxr-x 5 ubuntu ubuntu 4096 Jun 13 18:51 ..\n-rw-rw-r-- 1 ubuntu ubuntu 1907 Jun 13 03:05 Bob_card.png\n-rw-rw-r-- 1 ubuntu ubuntu 6206 Jun 13 03:05 John_card.jpg\n-rw-rw-r-- 1 ubuntu ubuntu 1871 Jun 13 03:05 Tom_card.png"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": [
+          "/testbed/data/Bob_card.png",
+          "/testbed/data/John_card.jpg"
+        ]
+      }
+    },
+    "The file [/testbed/data/Bob_card.png, does not exist. Failed to recognize text."
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/Bob_card.png"
+      }
+    },
+    "Failed to recognize text from /testbed/data/Bob_card.png"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/Bob_card.png"
+      }
+    },
+    "Failed to recognize text from /testbed/data/Bob_card.png"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "which tesseract && tesseract --version 2>&1 | head -5"
+      }
+    },
+    "/usr/bin/tesseract\ntesseract 5.5.0\n leptonica-1.86.0\n  libgif 5.2.2 : libjpeg 8d (libjpeg-turbo 2.1.5) : libpng 1.6.57 : libtiff 4.7.0 : zlib 1.3.1 : libwebp 1.5.0 : libopenjp2 2.5.4\n Found AVX2\n Found AVX"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "tesseract /testbed/data/Bob_card.png stdout 2>/dev/null && echo '---JOHN---' && tesseract /testbed/data/John_card.jpg stdout 2>/dev/null && echo '---TOM---' && tesseract /testbed/data/Tom_card.png stdout 2>/dev/null"
+      }
+    },
+    "ane: Bob\n\nPhone: +4 (555) 123-4567\n\nEmail: BobGexample.com\n\nAddress: 1224 EIn street, Anytown, USK\n---JOHN---\nName: ohn Doe\nPhone: (123) 458-7890\n\nEmait johndos @example.com\n\u2018Adress 1234 Elm Street Anytown, USA\n---TOM---\nPhone: +4 (689) 123-4567\n\nEmail: tonGexanple.com\n\nAddress: #09 niver street, anytom, USA"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cd /testbed/data && python3 -c \"\nfrom PIL import Image\nfor f in ['Bob_card.png', 'John_card.jpg', 'Tom_card.png']:\n    img = Image.open(f)\n    print(f, img.size, img.mode)\n\""
+      }
+    },
+    "Argument expected for the -c option\nusage: python3 [option] ... [-c cmd | -m mod | file | -] [arg] ...\nTry `python -h' for more information."
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cat > /tmp/ocr_improve.py << 'EOF'\nfrom PIL import Image, ImageEnhance, ImageFilter\nimport subprocess\nfiles = ['Bob_card.png', 'John_card.jpg', 'Tom_card.png']\nfor f in files:\n    img = Image.open('/testbed/data/' + f)\n    # Upscale and enhance\n    img = img.convert('L')\n    img = img.resize((img.size[0]*3, img.size[1]*3), Image.LANCZOS)\n    img = ImageEnhance.Contrast(img).enhance(2.0)\n    img = ImageEnhance.Sharpness(img).enhance(2.0)\n    out = '/tmp/enhanced_' + f.replace('.jpg', '.png').replace('.png', '_en.png')\n    img.save(out)\n    print('===', f, '===')\n    result = subprocess.run(['tesseract', out, 'stdout'], capture_output=True, text=True)\n    print(result.stdout)\nEOF\npython3 /tmp/ocr_improve.py"
+      }
+    },
+    "/bin/bash: line 1: /tmp/ocr_improve.py: No such file or directory\npython3: can't open file '/tmp/ocr_improve.py': [Errno 2] No such file or directory"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "printf '%s\\n' 'from PIL import Image, ImageEnhance' 'import subprocess' 'files = [\"Bob_card.png\", \"John_card.jpg\", \"Tom_card.png\"]' 'for f in files:' '    img = Image.open(\"/testbed/data/\" + f)' '    img = img.convert(\"L\")' '    img = img.resize((img.size[0]*3, img.size[1]*3), Image.LANCZOS)' '    img = ImageEnhance.Contrast(img).enhance(2.0)' '    out = \"/tmp/enhanced_\" + f.replace(\".jpg\", \".png\").replace(\".png\", \"_en.png\")' '    img.save(out)' '    print(\"===\", f, \"===\")' '    result = subprocess.run([\"tesseract\", out, \"stdout\"], capture_output=True, text=True)' '    print(result.stdout)' > /tmp/ocr_improve.py && python3 /tmp/ocr_improve.py"
+      }
+    },
+    "/bin/bash: line 1: /tmp/ocr_improve.py: No such file or directory"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 << 'PYEOF'\nfrom PIL import Image, ImageEnhance, ImageFilter\nimport subprocess\nfor f in ['Bob_card.png', 'John_card.jpg', 'Tom_card.png']:\n    img = Image.open('/testbed/data/' + f).convert('L')\n    img = img.resize((img.size[0]*3, img.size[1]*3), Image.LANCZOS)\n    img = ImageEnhance.Contrast(img).enhance(2.0)\n    img = ImageEnhance.Sharpness(img).enhance(2.0)\n    out = '/testbed/data/enhanced_' + f.replace('.jpg', '.png').replace('.png', '_en.png')\n    img.save(out)\n    r = subprocess.run(['tesseract', out, 'stdout', '--psm', '6'], capture_output=True, text=True)\n    print('===' + f + '===')\n    print(r.stdout)\nPYEOF"
+      }
+    },
+    "/bin/bash: line 14: warning: here-document at line 1 delimited by end-of-file (wanted `PYEOF')\nTraceback (most recent call last):\n  File \"<stdin>\", line 13, in <module>\nNameError: name 'PYEOF' is not defined\n===Bob_card.png===\nName: Bob\n\nPhone: +1 (555) 123-4567\n\nEmail: Bob@example.com\n\naddress: 1234 Elm Street, Anytown, USA\n\n===John_card.jpg===\nName: John Doe\n\nPhone: (123) 456-7890\n\nEmail john.doe @example.com\n\nAddress 1234 Elm Street Anytown, USA\n\n===Tom_card.png===\nName: Tom\n\nPhone: +1 (689) 123-4567\n\nEmail: tom@example.com\n\naddress: 809 River Street, Anytown, USA"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "excel"
+      }
+    },
+    "Successfully switched to app: excel. Available actions:\n- read_file\n- set_cell\n- delete_cell\n- create_new_file\n- convert_to_pdf"
+  ],
+  [
+    {
+      "action": {
+        "app": "excel",
+        "action": "create_new_file",
+        "file_path": "/testbed/data/contact.xlsx"
+      }
+    },
+    "Successfully create new file /testbed/data/contact.xlsx"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 << 'PYEOF'\nfrom openpyxl import Workbook\nwb = Workbook()\nws = wb.active\nws.append(['name', 'phone', 'email', 'address'])\nws.append(['Bob', '+1 (555) 123-4567', 'Bob@example.com', '1234 Elm Street, Anytown, USA'])\nws.append(['John Doe', '(123) 456-7890', 'john.doe@example.com', '1234 Elm Street, Anytown, USA'])\nwb.save('/testbed/data/contact.xlsx')\nprint('saved')\nfrom openpyxl import load_workbook\nwb2 = load_workbook('/testbed/data/contact.xlsx')\nws2 = wb2.active\nfor row in ws2.iter_rows(values_only=True):\n    print(row)\nPYEOF"
+      }
+    },
+    "/bin/bash: line 15: warning: here-document at line 1 delimited by end-of-file (wanted `PYEOF')\nsaved\n('name', 'phone', 'email', 'address')\n('Bob', '+1 (555) 123-4567', 'Bob@example.com', '1234 Elm Street, Anytown, USA')\n('John Doe', '(123) 456-7890', 'john.doe@example.com', '1234 Elm Street, Anytown, USA')\nTraceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\nNameError: name 'PYEOF' is not defined"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "email"
+      }
+    },
+    "Successfully switched to app: email. Available actions:\n- send_email\n- list_emails\n- read_email"
+  ],
+  [
+    {
+      "action": {
+        "app": "email",
+        "action": "send_email",
+        "sender": "Bob",
+        "recipient": "tom@example.com",
+        "subject": "contact",
+        "content": "Contact Information:\n\nName: Bob\nPhone: +1 (555) 123-4567\nEmail: Bob@example.com\nAddress: 1234 Elm Street, Anytown, USA\n\nName: John Doe\nPhone: (123) 456-7890\nEmail: john.doe@example.com\nAddress: 1234 Elm Street, Anytown, USA"
+      }
+    },
+    "Successfully sent email to tom@example.com."
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "finish_task",
+        "answer": "None"
+      }
+    },
+    "Task finished"
+  ]
+]

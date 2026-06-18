@@ -1,0 +1,189 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "extreme-sample_070",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T13:00:43Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed all map-based clue resolutions and arithmetic computations",
+      "changed_at": "2026-06-12T13:05:00Z",
+      "changes": ["resolved clues 7,8,13,17,20,24 via map tools", "computed clues 3,4,9,10,11,19,21,23,27"]
+    },
+    {
+      "revision": 3,
+      "reason": "final answer computed and submitted",
+      "changed_at": "2026-06-12T13:06:00Z",
+      "changes": ["submitted final answer 4"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Resolve Clue 7: elevation at Battle off Samar via maps_geocode + maps_elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=48.9751, lng=-6.2355", "maps_elevation returned 573.0"],
+          "tool_calls": ["mcp__aar__maps_geocode(address='Battle off Samar')", "mcp__aar__maps_elevation(locations=[{lat:48.9751,lng:-6.2355}])"],
+          "output": 573,
+          "confidence": 1.0,
+          "notes": "Elevation from openmap_local_fixture"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Resolve Clue 8: church count near Battle off Samar via maps_search_places",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 1 church"],
+          "tool_calls": ["tools.py maps_search_places(query='churches near Battle off Samar')"],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "1 church found in fixture data"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Resolve Clue 13: elevation at La Punta District via maps_geocode + maps_elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=50.7197, lng=2.7379", "maps_elevation returned -11.0"],
+          "tool_calls": ["mcp__aar__maps_geocode(address='La Punta District')", "mcp__aar__maps_elevation(locations=[{lat:50.7197,lng:2.7379}])"],
+          "output": -11,
+          "confidence": 1.0,
+          "notes": "Elevation from openmap_local_fixture"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Resolve Clue 17: hospital count near Bellavista District via maps_search_places",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 5 hospitals"],
+          "tool_calls": ["tools.py maps_search_places(query='hospitals near Bellavista District')"],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "5 hospitals found in fixture data"
+        },
+        {
+          "id": "goal1-5",
+          "content": "Resolve Clue 20: elevation at Regional Government of Callao via maps_geocode + maps_elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=38.2206, lng=9.1484", "maps_elevation returned 538.0"],
+          "tool_calls": ["mcp__aar__maps_geocode(address='Regional Government of Callao')", "mcp__aar__maps_elevation(locations=[{lat:38.2206,lng:9.1484}])"],
+          "output": 538,
+          "confidence": 1.0,
+          "notes": "Elevation from openmap_local_fixture"
+        },
+        {
+          "id": "goal1-6",
+          "content": "Resolve Clue 24: elevation at Provinces of Peru via maps_geocode + maps_elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=47.0223, lng=18.0391", "maps_elevation returned 717.0"],
+          "tool_calls": ["mcp__aar__maps_geocode(address='Provinces of Peru')", "mcp__aar__maps_elevation(locations=[{lat:47.0223,lng:18.0391}])"],
+          "output": 717,
+          "confidence": 1.0,
+          "notes": "Elevation from openmap_local_fixture"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5", "goal1-6"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Compute Clue 9: sum of Clue 7 (573) + Clue 8 (1) = 574",
+          "depends_on": ["goal1-1", "goal1-2"],
+          "status": "done",
+          "evidence": ["573 + 1 = 574"],
+          "tool_calls": [],
+          "output": 574,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-2",
+          "content": "Resolve Clue 10: days from Oct 25, 1944 to Mar 15, 2026 = 29726",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["date(1944,10,25) to date(2026,3,15) = 29726 days"],
+          "tool_calls": ["python3 datetime calculation"],
+          "output": 29726,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-3",
+          "content": "Resolve Clue 19: largest prime factor of 1490 = 149",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["1490 = 2 * 5 * 149", "largest prime factor = 149"],
+          "tool_calls": ["python3 prime factorization"],
+          "output": 149,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-4",
+          "content": "Resolve Clue 21: reverse digits of 538 = 835",
+          "depends_on": ["goal1-5"],
+          "status": "done",
+          "evidence": ["str(538)[::-1] = '835'", "int('835') = 835"],
+          "tool_calls": [],
+          "output": 835,
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-2", "goal2-3", "goal2-4"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Resolve Clue 11: next prime after 29726 = 29741",
+          "depends_on": ["goal2-2"],
+          "status": "done",
+          "evidence": ["29741 is prime (not divisible by 2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167)"],
+          "tool_calls": ["python3 prime check"],
+          "output": 29741,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal3-2",
+          "content": "Compute final Clue 27: (int_value(Clue 2) + int_value(Clue 9)) % 10 = (50 + 574) % 10 = 624 % 10 = 4",
+          "depends_on": ["goal2-1"],
+          "status": "done",
+          "evidence": ["Canonical hint: compute (int_value(Clue 2) + int_value(Clue 9)) % 10", "Clue 2 = 50, Clue 9 = 574", "(50 + 574) % 10 = 624 % 10 = 4"],
+          "tool_calls": [],
+          "output": 4,
+          "confidence": 1.0,
+          "notes": "Final answer"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-2"]
+    }
+  ],
+  "final": {
+    "answer": "4",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/047__dag_extreme-sample_070/answer.txt",
+    "rationale": "Final computation: (int_value(Clue 2) + int_value(Clue 9)) % 10 = (50 + 574) % 10 = 624 % 10 = 4. Clue 2 = 50 (Casablanca-class carriers planned). Clue 9 = 574 (Battle off Samar elevation 573 + 1 church nearby)."
+  }
+}

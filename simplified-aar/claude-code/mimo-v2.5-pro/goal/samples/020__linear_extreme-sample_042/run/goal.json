@@ -1,0 +1,200 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "extreme-sample_042",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:25:00Z",
+      "changes": ["created layered goal plan with canonical values and computation goals"]
+    },
+    {
+      "revision": 2,
+      "reason": "all clues computed, updating statuses",
+      "changed_at": "2026-06-12T12:26:00Z",
+      "changes": ["completed all layer 1-3 goals with evidence"]
+    },
+    {
+      "revision": 3,
+      "reason": "final answer submitted",
+      "changed_at": "2026-06-12T12:27:00Z",
+      "changes": ["submitted final answer 3"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Gather canonical page extraction values for clues 1,2,3,4,8,10,12,13,16,18",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["instruction.md canonical hints section"],
+          "tool_calls": [],
+          "output": {"clue1": "7 July 1927", "clue2": 12, "clue3": 858, "clue4": 27584, "clue8": "August-November 1598", "clue10": 1, "clue12": 1, "clue13": 19, "clue16": 15, "clue18": 4},
+          "confidence": 1.0,
+          "notes": "Canonical values from instruction.md"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Get Rhayader elevation via maps_geocode then maps_elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=40.3875, lng=4.5017 for Rhayader", "maps_elevation returned 728.0m"],
+          "tool_calls": ["maps_geocode(address='Rhayader')", "maps_elevation(locations=[{lat:40.3875,lng:4.5017}])"],
+          "output": {"elevation": 728},
+          "confidence": 1.0,
+          "notes": "Clue 6: elevation = 728 metres"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Compute clue 5: largest prime factor of 27584",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["27584 = 2^6 * 431"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue5": 431},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-2",
+          "content": "Compute clue 7: sum of distinct prime factors of clue 6 elevation",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["728 = 2^3 * 7 * 13, distinct primes: 2,7,13, sum=22"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue7": 22},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-3",
+          "content": "Compute clue 9: int(27584 * 1.8)",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["27584 * 1.8 = 49651.2, int = 49651"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue9": 49651},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-4",
+          "content": "Compute clue 11: int(12 * 1.09361) metres to yards",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["12 * 1.09361 = 13.12332, int = 13"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue11": 13},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-5",
+          "content": "Compute clue 14: length of Roman numeral for 19",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["19 = XIX, length = 3"],
+          "tool_calls": [],
+          "output": {"clue14": 3},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-6",
+          "content": "Compute clue 15: int(12 * 1.8)",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["12 * 1.8 = 21.6, int = 21"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue15": 21},
+          "confidence": 1.0,
+          "notes": "Multiply by 1.8 and discard fractional remainder, no +32"
+        },
+        {
+          "id": "goal2-7",
+          "content": "Compute clue 17: count 1-bits in binary of 15",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["15 = 0b1111, 4 one-bits"],
+          "tool_calls": [],
+          "output": {"clue17": 4},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-8",
+          "content": "Compute clue 19: int(858 * 1.8)",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["858 * 1.8 = 1544.4, int = 1544"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue19": 1544},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-9",
+          "content": "Compute clue 21: days between 1927-07-07 and 2026-03-16",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["datetime.date(2026,3,16) - datetime.date(1927,7,7) = 36047 days"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue21": 36047},
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": ["goal1-1", "goal1-2"],
+      "exports_to_next_layer": ["goal2-1", "goal2-2", "goal2-3", "goal2-4", "goal2-5", "goal2-6", "goal2-7", "goal2-8", "goal2-9"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Compute clue 20: smallest prime > 1544",
+          "depends_on": ["goal2-8"],
+          "status": "done",
+          "evidence": ["1544 is even, 1545=3*5*103, 1546=2*773, 1547=7*13*17, 1548=2^2*3*129, 1549 is prime"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue20": 1549},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal3-2",
+          "content": "Compute final clue 22: (clue2 + clue15) % 10",
+          "depends_on": ["goal1-1", "goal2-6"],
+          "status": "done",
+          "evidence": ["(12 + 21) % 10 = 33 % 10 = 3"],
+          "tool_calls": [],
+          "output": {"clue22": 3},
+          "confidence": 1.0,
+          "notes": "Final computation per canonical rule: (int_value(Clue 2) + int_value(Clue 15)) % 10"
+        }
+      ],
+      "carry_forward": ["goal2-6"],
+      "exports_to_next_layer": ["goal3-2"]
+    }
+  ],
+  "final": {
+    "answer": "3",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/020__linear_extreme-sample_042/answer.txt",
+    "rationale": "Final clue 22 computes (clue2 + clue15) % 10 = (12 + 21) % 10 = 33 % 10 = 3. Clue 2 = 12 (canonical), Clue 15 = int(12 * 1.8) = 21."
+  }
+}

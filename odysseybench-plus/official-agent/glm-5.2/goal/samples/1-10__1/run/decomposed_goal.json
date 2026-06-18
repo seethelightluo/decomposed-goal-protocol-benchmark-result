@@ -1,0 +1,204 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "The students who have a lower score in midterm2 than midterm1 are: Liam, Alice, Sam, David, Bob, Tina, Rachel, and Frank.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Specific rows: Liam(74->72), Alice(78->75, 93->79, 89->82), Sam(99->70, 85->74), David(95->87), Bob(97->72), Tina(100->67), Rachel(100->71), Frank(67->63).",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T10:23:13.148734+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Locate the score Excel file in /testbed/data",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "score.xlsx found in /testbed/data",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Read score.xlsx to identify midterm1 and midterm2 columns and student scores",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Compared each row's midterm1 vs midterm2.",
+          "output": "Score data read: 20 student rows. Identified rows where midterm2 < midterm1.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Compare midterm2 vs midterm1 per student; report students with lower midterm2",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "midterm1": 74,
+              "midterm2": 72,
+              "name": "Liam",
+              "row": 2,
+              "summary": ""
+            },
+            {
+              "midterm1": 78,
+              "midterm2": 75,
+              "name": "Alice",
+              "row": 4,
+              "summary": ""
+            },
+            {
+              "midterm1": 93,
+              "midterm2": 79,
+              "name": "Alice",
+              "row": 5,
+              "summary": ""
+            },
+            {
+              "midterm1": 99,
+              "midterm2": 70,
+              "name": "Sam",
+              "row": 9,
+              "summary": ""
+            },
+            {
+              "midterm1": 95,
+              "midterm2": 87,
+              "name": "David",
+              "row": 11,
+              "summary": ""
+            },
+            {
+              "midterm1": 97,
+              "midterm2": 72,
+              "name": "Bob",
+              "row": 12,
+              "summary": ""
+            },
+            {
+              "midterm1": 89,
+              "midterm2": 82,
+              "name": "Alice",
+              "row": 14,
+              "summary": ""
+            },
+            {
+              "midterm1": 85,
+              "midterm2": 74,
+              "name": "Sam",
+              "row": 15,
+              "summary": ""
+            },
+            {
+              "midterm1": 100,
+              "midterm2": 67,
+              "name": "Tina",
+              "row": 16,
+              "summary": ""
+            },
+            {
+              "midterm1": 100,
+              "midterm2": 71,
+              "name": "Rachel",
+              "row": 18,
+              "summary": ""
+            },
+            {
+              "midterm1": 67,
+              "midterm2": 63,
+              "name": "Frank",
+              "row": 19,
+              "summary": ""
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Unique names: Liam, Alice, Sam, David, Bob, Tina, Rachel, Frank.",
+          "output": "Students with lower midterm2 than midterm1: Liam, Alice(78->75), Alice(93->79), Sam(99->70), David(95->87), Bob(97->72), Alice(89->82), Sam(85->74), Tina(100->67), Rachel(100->71), Frank(67->63).",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 4,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T10:22:31.471255+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T10:22:41.596792+00:00",
+      "changes": [
+        "added goal1-1",
+        "added goal2-1",
+        "added goal3-1"
+      ],
+      "reason": "restored plan after overwrite; proceeding to read score.xlsx",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T10:23:10.756022+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1",
+        "final patched"
+      ],
+      "reason": "Read score.xlsx; identified rows where midterm2 < midterm1",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T10:23:13.148905+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Task resolved: identified all students with lower midterm2 than midterm1",
+      "revision": 4
+    }
+  ],
+  "sample_id": "odyssey/1-10/1",
+  "schema_version": "decomposed-goal-v1",
+  "source": {},
+  "state": "submitted"
+}

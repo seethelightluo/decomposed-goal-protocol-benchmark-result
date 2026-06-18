@@ -1,0 +1,156 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "hard-sample_216",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-13T07:53:30Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed layer 1 clues and layer 2 clues",
+      "changed_at": "2026-06-13T07:54:30Z",
+      "changes": ["resolved clue 2 (poi_count=1), clue 7 (14460), clue 10 (4.8), clue 9 (3)"]
+    },
+    {
+      "revision": 3,
+      "reason": "completed all clues and final computation",
+      "changed_at": "2026-06-13T07:55:00Z",
+      "changes": ["resolved clue 14 (2106), clue 15 (6012), clue 17 (7), submitted answer"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Extract Katia Elizarova DOB",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hints: Clue 1 = '17 August 1986'"],
+          "tool_calls": [],
+          "output": "17 August 1986",
+          "confidence": 1.0,
+          "notes": "Using canonical value"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Search hotels near latitude 40.74639 -> poi_count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places('hotels near 40.74639') returned 1 place"],
+          "tool_calls": ["maps_search_places"],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "poi_count = 1"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 7: Compute days between 1986-08-17 and 2026-03-20",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Python datetime: (date(2026,3,20) - date(1986,8,17)).days = 14460"],
+          "tool_calls": ["python_execute_code"],
+          "output": 14460,
+          "confidence": 1.0,
+          "notes": "Exact date arithmetic"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 10: Search theatre at 2124 Broadway at 74th Street -> place_rating",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 4 places; first result rating = 4.8"],
+          "tool_calls": ["maps_search_places"],
+          "output": 4.8,
+          "confidence": 0.85,
+          "notes": "Used first result rating; multiple results returned"
+        },
+        {
+          "id": "goal1-5",
+          "content": "Clue 14: Elevations of Turin, Florence, Rome, Brindisi",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode for each city, then maps_elevation: Turin=1197, Florence=50, Rome=21, Brindisi=838"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 2106,
+          "confidence": 1.0,
+          "notes": "Sum = 1197+50+21+838 = 2106"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 3: Count positive divisors of hotel count (1)",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["Divisors of 1 = [1], count = 1"],
+          "tool_calls": [],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 9: Express clue 8 (12) as Roman numeral, count characters",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Clue 8 canonical = 12, Roman numeral = XII, 3 characters"],
+          "tool_calls": [],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "XII has 3 characters"
+        },
+        {
+          "id": "goal2-3",
+          "content": "Clue 15: Reverse digits of clue 14 (2106)",
+          "depends_on": ["goal1-5"],
+          "status": "done",
+          "evidence": ["Reverse(2106) = 6012"],
+          "tool_calls": [],
+          "output": 6012,
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-2", "goal2-3"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Final: abs(clue7 - clue9) % 10 = abs(14460 - 3) % 10",
+          "depends_on": ["goal1-3", "goal2-2"],
+          "status": "done",
+          "evidence": ["abs(14460 - 3) % 10 = 14457 % 10 = 7"],
+          "tool_calls": ["python_execute_code"],
+          "output": 7,
+          "confidence": 1.0,
+          "notes": "Final computation matches Canonical Final Computation Hint"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": 7,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/101__linear_hard-sample_216/answer.txt",
+    "rationale": "abs(int_value(Clue 7) - int_value(Clue 9)) % 10 = abs(14460 - 3) % 10 = 14457 % 10 = 7. Clue 7 = days between 1986-08-17 and 2026-03-20 = 14460. Clue 9 = length of Roman numeral XII = 3."
+  }
+}

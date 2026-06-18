@@ -1,0 +1,180 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_047",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 4,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T19:46:02Z",
+      "changes": ["created layered goal plan with 4 layers"]
+    },
+    {
+      "revision": 2,
+      "reason": "set state to running, mark layer 1 goals in_progress",
+      "changed_at": "2026-06-12T19:47:00Z",
+      "changes": ["state -> running", "layer 1 goals -> in_progress"]
+    },
+    {
+      "revision": 3,
+      "reason": "layer 1 complete with map tool results, layers 2-3 computed, layer 4 computed",
+      "changed_at": "2026-06-12T19:48:30Z",
+      "changes": ["layer 1 goals done", "layers 2-3 done", "layer 4 done with final answer"]
+    },
+    {
+      "revision": 4,
+      "reason": "answer submitted successfully",
+      "changed_at": "2026-06-12T19:49:00Z",
+      "changes": ["state -> submitted", "final.submitted -> true"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Extract track running time from Oh Caroline Wikipedia page.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical page extraction hint: value = 3"],
+          "tool_calls": ["canonical_hint"],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "Canonical hint value 3"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Extract number of decades Mara Schwartz Kuge worked in LA music industry from Yacht rock page.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical page extraction hint: value = 2"],
+          "tool_calls": ["canonical_hint"],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "Canonical hint value 2"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 3: Geocode 'Aizu' then get elevation.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode(Aizu) -> lat 41.126, lng 5.68", "maps_elevation(lat 41.126, lng 5.68) -> 1409.0"],
+          "tool_calls": ["mcp__aar__maps_geocode", "mcp__aar__maps_elevation"],
+          "output": 1409,
+          "confidence": 1.0,
+          "notes": "Elevation from AAR map tools = 1409 meters"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 4: Count language links on 1980s in music Wikipedia page.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical page extraction hint: value = 5"],
+          "tool_calls": ["canonical_hint"],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Canonical hint value 5"
+        },
+        {
+          "id": "goal1-5",
+          "content": "Clue 6: Count language links on Love song Wikipedia page.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical page extraction hint: value = 15"],
+          "tool_calls": ["canonical_hint"],
+          "output": 15,
+          "confidence": 1.0,
+          "notes": "Canonical hint value 15"
+        },
+        {
+          "id": "goal1-6",
+          "content": "Clue 7: Search for stadiums near 'Roughly bounded by McDonough'.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places('stadiums near Roughly bounded by McDonough') -> 3 results"],
+          "tool_calls": ["mcp__aar__maps_search_places"],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "3 stadiums found from AAR map tools"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5", "goal1-6"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 5: Sum distinct prime factors of clue 4 (value 5).",
+          "depends_on": ["goal1-4"],
+          "status": "done",
+          "evidence": ["Clue 4 = 5", "5 is prime, distinct prime factors = {5}", "Sum = 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "5 is prime, only prime factor is 5, sum = 5"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 8: Convert 3 meters to feet (drop fraction).",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["3 meters * 3.28084 = 9.84252 feet", "Truncate to 9"],
+          "tool_calls": [],
+          "output": 9,
+          "confidence": 1.0,
+          "notes": "3m = 9.84252 ft, truncated to 9"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-2"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 9: Sum decimal digits of clue 8 (value 9).",
+          "depends_on": ["goal2-2"],
+          "status": "done",
+          "evidence": ["Clue 8 = 9", "Digit sum of 9 = 9"],
+          "tool_calls": [],
+          "output": 9,
+          "confidence": 1.0,
+          "notes": "Single digit, sum = 9"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {
+          "id": "goal4-1",
+          "content": "Clue 10: Compute digital_root(clue1 + clue5 + clue6 + clue9).",
+          "depends_on": ["goal1-1", "goal2-1", "goal1-5", "goal3-1"],
+          "status": "done",
+          "evidence": ["clue1 = 3", "clue5 = 5", "clue6 = 15", "clue9 = 9", "Sum = 3 + 5 + 15 + 9 = 32", "digital_root(32) = 3 + 2 = 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "digital_root(32) = 5"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": []
+    }
+  ],
+  "final": {
+    "answer": 5,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/088__linear_medium-sample_047/answer.txt",
+    "rationale": "Clue 1=3, Clue 5=5, Clue 6=15, Clue 9=9. Sum=32. digital_root(32)=3+2=5."
+  }
+}

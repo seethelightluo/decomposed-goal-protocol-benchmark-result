@@ -1,0 +1,105 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "easy-sample_212",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:33:17Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "executed all layer 1 goals",
+      "changed_at": "2026-06-12T12:34:00Z",
+      "changes": ["goal1-1 done: height=1.82m", "goal1-2 done: elevation=1674.0m", "goal1-3 done: 18 countries"]
+    },
+    {
+      "revision": 3,
+      "reason": "computed final answer and submitted",
+      "changed_at": "2026-06-12T12:34:30Z",
+      "changes": ["goal2-1 done: F offset=32", "goal2-2 done: digital_root(1+18)=1", "submitted answer=1"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Fetch Wu Chengying Wikipedia page and extract height in meters",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Wikipedia page confirms Height: 1.82 m (5 ft 11+1⁄2 in)", "Canonical value 1.82 confirmed"],
+          "tool_calls": ["fetch_webpage: https://en.wikipedia.org/wiki/Wu_Chengying"],
+          "output": "1.82",
+          "confidence": 1.0,
+          "notes": "int_value(1.82) = 1"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Use maps_geocode for Beijing 39°55′N 116°23′E, then maps_elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=39.917, lng=116.383", "maps_elevation returned 1674.0 meters"],
+          "tool_calls": ["maps_geocode: Beijing 39°55′N 116°23′E", "maps_elevation: [39.917, 116.383]"],
+          "output": "1674.0",
+          "confidence": 1.0,
+          "notes": "Elevation from AAR local fixture"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 3: Fetch Marshall Plan Wikipedia page and count participating countries",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Wikipedia states: 'Some eighteen European countries received Plan benefits'", "Canonical value 18 confirmed"],
+          "tool_calls": ["fetch_webpage: https://en.wikipedia.org/wiki/Marshall_Plan"],
+          "output": "18",
+          "confidence": 1.0,
+          "notes": "int_value = 18"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 4: Determine Fahrenheit offset from Celsius",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["F = 1.8*C + 32, offset is 32"],
+          "tool_calls": [],
+          "output": "32",
+          "confidence": 1.0,
+          "notes": "Knowledge clue"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Final: Compute digital_root(int_value(Clue 1) + int_value(Clue 3))",
+          "depends_on": ["goal1-1", "goal1-3"],
+          "status": "done",
+          "evidence": ["int_value(Clue 1) = int_value(1.82) = 1", "int_value(Clue 3) = int_value(18) = 18", "1 + 18 = 19", "digital_root(19) = 1+9 = 10 = 1+0 = 1"],
+          "tool_calls": [],
+          "output": "1",
+          "confidence": 1.0,
+          "notes": "Final answer is 1"
+        }
+      ],
+      "carry_forward": ["goal1-1", "goal1-2", "goal1-3"],
+      "exports_to_next_layer": ["goal2-2"]
+    }
+  ],
+  "final": {
+    "answer": "1",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/030__dag_easy-sample_212/answer.txt",
+    "rationale": "digital_root(int_value(1.82) + int_value(18)) = digital_root(1 + 18) = digital_root(19) = 1+9 = 10 = 1+0 = 1"
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "98.38",
+    "confidence": 0.99,
+    "evidence_goal_ids": [
+      "goal3-1"
+    ],
+    "notes": "OCR via tesseract extracted 49 annual HPI values; median computed as 98.38",
+    "status": "submitted",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Locate the house price index image in /testbed/data",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "house_price_index.jpg found in /testbed/data",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 0.98,
+          "content": "Use OCR to extract house price index values from the image",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "OCR via tesseract produced full FRED data table",
+          "output": "Extracted 49 annual HPI values via tesseract OCR",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "app": "shell",
+              "input": {
+                "command": "which tesseract && tesseract /testbed/data/house_price_index.jpg stdout"
+              },
+              "tool_name": "command"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 0.99,
+          "content": "Compute the median house price index and provide final answer",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "summary": "",
+              "type": "shell",
+              "value": "python3 statistics.median returned 98.38 for 49 values"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "Median house price index = 98.38 (from 49 annual HPI values)",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": [
+            {
+              "app": "shell",
+              "input": {
+                "command": "python3 -c \"import statistics; vals=[16.91,20.46,25.17,30.20,35.67,41.86,45.26,40.03,47.50,49.00,51.76,55.43,61.53,74.92,93.82,98.38,96.45,94.36,87.50,82.36,78.62,77.89,78.95,86.69,91.84,100.00,109.68,123.50,138.67,172.78,219.47,255.34,253.85,208.17,175.88,174.33,166.07,165.26,180.41,204.42,215.92,232.25,248.16,264.82,274.07,281.48,313.89,362.60,375.20]; print(len(vals), statistics.median(vals))\""
+              },
+              "tool_name": "command"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 13,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T17:43:23.348176+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T17:43:33.703614+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Updated plan to locate image, OCR it, compute median",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T17:44:00.603329+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Located house_price_index.jpg in /testbed/data, marking goal1-1 done and starting OCR step",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T17:44:52.040923+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T17:45:32.961032+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed twice, switching to LLM-based image analysis",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T17:45:37.275510+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to LLM app to attempt vision-based image analysis",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T17:46:06.121307+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Attempting LLM-based image analysis with explicit image path reference",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T17:46:28.339435+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "LLM app broken (utils module missing); switching to shell-based OCR alternatives.",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T17:46:32.762058+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to shell to invoke tesseract for OCR.",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T17:46:46.208099+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Attempting tesseract OCR via shell command",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T17:47:09.780321+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "OCR succeeded; now computing median of the 49 HPI values",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T17:47:15.648793+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Computing median of the 49 HPI values with python3",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T17:48:04.800201+00:00",
+      "changes": [
+        "state set to submitted",
+        "updated goal3-1",
+        "final patched"
+      ],
+      "reason": "Median computed successfully: 98.38 from 49 HPI values. Marking goal3-1 done.",
+      "revision": 13
+    }
+  ],
+  "sample_id": "odyssey/2-31/4",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

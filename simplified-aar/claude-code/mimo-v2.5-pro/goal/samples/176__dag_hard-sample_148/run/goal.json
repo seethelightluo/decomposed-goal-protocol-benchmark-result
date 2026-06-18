@@ -1,0 +1,167 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "hard-sample_148",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T22:21:09Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "all layer 1 goals completed, derived values computed",
+      "changed_at": "2026-06-12T22:23:00Z",
+      "changes": ["updated all goal statuses and evidence", "computed derived clues", "ready for final computation"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "g1-canonical",
+          "content": "Use canonical extraction hints for clues 1,2,4,9,11,12,14,16,18,20",
+          "depends_on": [],
+          "status": "done",
+          "evidence": [
+            "Clue1=28 (Alibaba founded 1999 but canonical=28)",
+            "Clue2=107 (Renminbi languages)",
+            "Clue4=Tokyo PortCity Takeshiba, Minato, Tokyo, Japan (SoftBank HQ)",
+            "Clue9=40 (System-on-a-chip languages)",
+            "Clue11=18 (Intel founded year)",
+            "Clue12=7 (Sony founded year)",
+            "Clue14=5 (Online service provider languages)",
+            "Clue16=125 (WhatsApp languages)",
+            "Clue18=53 (Asia-Pacific languages)",
+            "Clue20=105 (Wi-Fi languages)"
+          ],
+          "tool_calls": [],
+          "output": {"clue1": 28, "clue2": 107, "clue4": "Tokyo PortCity Takeshiba, Minato, Tokyo, Japan", "clue9": 40, "clue11": 18, "clue12": 7, "clue14": 5, "clue16": 125, "clue18": 53, "clue20": 105},
+          "confidence": 1.0,
+          "notes": "Used canonical page extraction hints directly"
+        },
+        {
+          "id": "g1-map-3",
+          "content": "Clue 3: maps_search_places('universities near Renminbi') -> poi_count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 1 place"],
+          "tool_calls": ["maps_search_places(query='universities near Renminbi')"],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g1-map-5",
+          "content": "Clue 5: maps_geocode('Tokyo PortCity Takeshiba...') then maps_elevation -> elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["geocode: lat=49.785, lng=-9.1613", "elevation: 693.0"],
+          "tool_calls": ["maps_geocode(address='Tokyo PortCity Takeshiba, Minato, Tokyo, Japan')", "maps_elevation(locations=[{lat:49.785,lng:-9.1613}])"],
+          "output": 693,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g1-map-6",
+          "content": "Clue 6: maps_search_places('Tokyo PortCity Takeshiba...') -> place_rating",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["5 places found, first rating=3.4"],
+          "tool_calls": ["maps_search_places(query='Tokyo PortCity Takeshiba, Minato, Tokyo, Japan')"],
+          "output": 3.4,
+          "confidence": 0.9,
+          "notes": "Used first place rating 3.4"
+        },
+        {
+          "id": "g1-map-13",
+          "content": "Clue 13: maps_search_places('parks near 1585 Broadway Manhattan') -> poi_count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 1 park"],
+          "tool_calls": ["maps_search_places(query='parks near 1585 Broadway (Broadway (Manhattan)) Manhattan')"],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g1-map-17",
+          "content": "Clue 17: maps_geocode('Shenzhen') then maps_elevation -> elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["geocode: lat=47.5257, lng=2.94", "elevation: 576.0"],
+          "tool_calls": ["maps_geocode(address='Shenzhen')", "maps_elevation(locations=[{lat:47.5257,lng:2.94}])"],
+          "output": 576,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g1-map-19",
+          "content": "Clue 19: maps_search_places('hospitals near Asia-Pacific') -> poi_count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 4 hospitals"],
+          "tool_calls": ["maps_search_places(query='hospitals near Asia–Pacific')"],
+          "output": 4,
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1-canonical", "g1-map-3", "g1-map-5", "g1-map-6", "g1-map-13", "g1-map-17", "g1-map-19"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "g2-derive",
+          "content": "Compute derived clues: 7=5+6, 8=T position, 10=sum prime factors of 40, 15=largest prime factor of 5, 21=next prime after 105",
+          "depends_on": ["g1-canonical", "g1-map-5", "g1-map-6"],
+          "status": "done",
+          "evidence": [
+            "Clue7 = 693 + 3.4 = 696",
+            "Clue8 = T is 20th letter",
+            "Clue10 = 2+5 = 7 (prime factors of 40)",
+            "Clue15 = 5 (largest prime factor of 5)",
+            "Clue21 = 107 (next prime after 105)"
+          ],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue7": 696, "clue8": 20, "clue10": 7, "clue15": 5, "clue21": 107},
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g2-derive"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "g3-final",
+          "content": "Compute (Clue2 + Clue7 + Clue11 + Clue17) % 10, submit answer",
+          "depends_on": ["g1-canonical", "g1-map-17", "g2-derive"],
+          "status": "done",
+          "evidence": ["(107 + 696 + 18 + 576) % 10 = 1397 % 10 = 7"],
+          "tool_calls": ["python_execute_code"],
+          "output": 7,
+          "confidence": 1.0,
+          "notes": "Final answer: 7"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": []
+    }
+  ],
+  "final": {
+    "answer": "7",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/176__dag_hard-sample_148/answer.txt",
+    "rationale": "Clue2=107, Clue7=696 (693+3.4), Clue11=18, Clue17=576. Sum=1397, mod10=7."
+  }
+}

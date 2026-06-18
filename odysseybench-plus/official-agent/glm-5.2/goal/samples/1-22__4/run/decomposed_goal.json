@@ -1,0 +1,190 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 1.0,
+    "evidence_goal_ids": [],
+    "notes": "No emails found for Bob; data directory empty.",
+    "status": "failed",
+    "submitted_at": "2026-06-14T12:26:21.316417+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Switch to email app and list/search Bob's emails for project2",
+          "depends_on": [],
+          "evidence": [
+            {
+              "finding": "list_emails(username=Bob) returned: No emails found for Bob",
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "list_emails(username=Bob) returned 'No emails found for Bob.' Exploring /testbed/data to find correct mailbox name or score source.",
+          "output": null,
+          "started_at": "2022-11-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Explore /testbed/data to locate email mailbox for Bob and any project2 score data",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-2",
+          "notes": "Running find to locate email/mailbox data and any project2 score files",
+          "output": null,
+          "started_at": "2022-11-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Read relevant email(s) and extract Bob's project2 score",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Report project2 score and finalize",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 9,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T12:24:33.363177+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T12:24:43.978407+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refined plan: check emails for project2 score",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T12:25:09.261670+00:00",
+      "changes": [
+        "updated goal1-1",
+        "added goal1-2"
+      ],
+      "reason": "list_emails(Bob) returned no results; investigating filesystem for the correct mailbox name and project2 score data",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T12:25:11.935223+00:00",
+      "changes": [
+        "updated goal1-2"
+      ],
+      "reason": "Starting filesystem exploration",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T12:25:24.232441+00:00",
+      "changes": [
+        "updated goal1-2"
+      ],
+      "reason": "Exploring /testbed/data filesystem to locate the correct mailbox name or project2 score source",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T12:25:50.141839+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal1-2"
+      ],
+      "reason": "Recorded findings: list_emails(Bob) empty, /testbed/data empty. Continuing filesystem search.",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T12:25:53.836335+00:00",
+      "changes": [
+        "updated goal1-2"
+      ],
+      "reason": "Searching filesystem for email data storage",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T12:25:56.222467+00:00",
+      "changes": [
+        "updated goal1-2"
+      ],
+      "reason": "Locating email data on filesystem",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T12:26:21.316661+00:00",
+      "changes": [
+        "state set to failed",
+        "final patched"
+      ],
+      "reason": "list_emails for Bob returned no emails and /testbed/data is empty; cannot determine project2 score.",
+      "revision": 9
+    }
+  ],
+  "sample_id": "odyssey/1-22/4",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "failed"
+}

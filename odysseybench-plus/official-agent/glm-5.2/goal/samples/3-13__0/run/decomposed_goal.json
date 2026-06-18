@@ -1,0 +1,297 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "OCR'd meeting_notification.jpg, summarized content, created /testbed/data/schedule folder, and saved meeting.pdf with meeting details",
+    "status": "submitted",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Switch to shell app and list /testbed/data to find the meeting notification image.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Found /testbed/data/meeting_notification.jpg",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "OCR the meeting notification image, summarize content, create 'schedule' folder, and save meeting.pdf inside it.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "PDF created with raw PDF bytes - all special chars via chr() to avoid backslash issues",
+          "output": "Created /testbed/data/schedule/meeting.pdf (853 bytes) with meeting notification summary",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Verify /testbed/data/schedule/meeting.pdf exists with correct content and finalize.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "Verified: meeting.pdf (853 bytes) at /testbed/data/schedule/meeting.pdf contains OCR-derived meeting summary",
+          "output": "Verified meeting.pdf exists with correct content",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 24,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-15T01:05:51.321356+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-15T01:06:08.112903+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refined plan to actual task steps: locate image, OCR+summarize, create folder, save PDF, verify.",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-15T01:06:22.344322+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Starting goal1-1: list directory to find image",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-15T01:06:45.895817+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "goal1-1 complete: image located at /testbed/data/meeting_notification.jpg. Starting OCR.",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-15T01:07:51.396193+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed on meeting_notification.jpg. Will retry OCR on combined_notifications.jpg as fallback source.",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-15T01:08:33.686267+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Both OCR attempts failed. Testing OCR on power_failure_notification.jpg to determine if OCR app works at all.",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-15T01:09:17.103800+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR app failed on all images. Switching to llm app to attempt image content extraction as fallback.",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-15T01:09:54.849812+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "LLM app is text-only and cannot read images. Switching back to shell to attempt command-line OCR tools (tesseract) as fallback.",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-15T01:11:02.576247+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Checking availability of command-line OCR tools (tesseract) in shell.",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-15T01:11:38.825306+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Retrying OCR tool availability check with simpler command.",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-15T01:11:53.228536+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Proceeding to OCR via tesseract after ocr app failed",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-15T01:12:09.954000+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "tesseract write to /tmp failed; retrying with output path under /testbed/data.",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-15T01:13:29.110368+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR succeeded via tesseract. Cleaned content extracted. Now creating schedule folder and meeting.pdf.",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-15T01:13:38.531643+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Proceeding to create folder and PDF",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-15T01:13:42.013627+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Executing shell command to create folder and PDF",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-15T01:14:27.534445+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Step 11 inline Python failed due to quoting (SyntaxError). Retrying with heredoc script approach to create schedule folder and meeting.pdf.",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-15T01:14:30.598121+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Executing PDF creation command with heredoc approach.",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-15T01:18:05.880807+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "reportlab not available. Retrying PDF creation using built-in Python (raw PDF generation) without external modules.",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-15T01:20:14.326393+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Retrying PDF creation with backslash-free Python source",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-15T01:20:23.324112+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running PDF creation command",
+      "revision": 20
+    },
+    {
+      "changed_at": "2026-06-15T01:21:27.616941+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "PDF created successfully",
+      "revision": 21
+    },
+    {
+      "changed_at": "2026-06-15T01:26:58.918250+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "PDF created at /testbed/data/schedule/meeting.pdf (853 bytes) with meeting summary content",
+      "revision": 22
+    },
+    {
+      "changed_at": "2026-06-15T01:27:09.978147+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "PDF created. Marking goal2-1 done and starting verification goal3-1",
+      "revision": 23
+    },
+    {
+      "changed_at": "2026-06-15T01:27:15.001804+00:00",
+      "changes": [
+        "state set to submitted",
+        "updated goal3-1",
+        "final patched"
+      ],
+      "reason": "Verified PDF file exists at correct path with meeting summary content",
+      "revision": 24
+    }
+  ],
+  "sample_id": "odyssey/3-13/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_129",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 1,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T19:41:13Z",
+      "changes": ["created layered goal plan"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Extract canonical clue values: Clue1=1997, Clue2=2024, Clue3=41, Clue5=17, Clue8=56 from canonical hints",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hints from instruction.md"],
+          "tool_calls": [],
+          "output": {"clue1": 1997, "clue2": "2024", "clue3": 41, "clue5": 17, "clue8": 56},
+          "confidence": 1.0,
+          "notes": "All canonical values extracted directly from instruction.md"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Get elevation of Los Gatos, California using maps_geocode then maps_elevation (Clue 9)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=49.4958, lng=18.382", "maps_elevation returned 1489.0"],
+          "tool_calls": ["maps_geocode: Los Gatos, California", "maps_elevation: [{lat:49.4958, lng:18.382}]"],
+          "output": {"clue9": 1489.0},
+          "confidence": 1.0,
+          "notes": "Elevation from AAR local map fixture data"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Compute intermediate clues: Clue4=digital_root(41), Clue6=days(1985-10-19 to 2026-03-17), Clue7=reverse(Clue6 digits)",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["Clue4: digital_root(41) = 4+1 = 5", "Clue6: days from 1985-10-19 to 2026-03-17 = 14760 (computed)", "Clue7: reverse(14760) = 06741 = 6741"],
+          "tool_calls": [],
+          "output": {"clue4": 5, "clue6": 14760, "clue7": 6741},
+          "confidence": 0.95,
+          "notes": "Clue6/7 not needed for final answer per canonical computation hint"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Compute final answer: abs(Clue1 - Clue8) % 10 = abs(1997 - 56) % 10",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["abs(1997 - 56) = 1941", "1941 % 10 = 1"],
+          "tool_calls": [],
+          "output": {"answer": 1},
+          "confidence": 1.0,
+          "notes": "Canonical Final Computation Hint: abs(int_value(Clue1) - int_value(Clue8)) % 10"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": "1",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/083__linear_medium-sample_129/answer.txt",
+    "rationale": "Used canonical clue values (Clue1=1997, Clue8=56) and AAR map tools for Clue9 (elevation=1489.0). Final: abs(1997-56)%10 = 1941%10 = 1."
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "11",
+    "confidence": 0.9,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Term GPAs from transcript: Yr1 Fall=4.00, Winter=4.00, Spring=3.50, Summer=4.00; Yr2 Fall=4.00, Winter=4.00, Spring=3.50, Summer=4.00; Yr3 Fall=2.50, Winter=4.00, Spring=3.00, Summer=4.00; Yr4 Fall=4.00, Winter=4.00, Spring=5.00(AP). Terms with GPA>3.9: 11 (ten 4.00 terms plus one 5.00 AP term).",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T18:37:55.984464+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.9,
+          "content": "OCR transcripts.png to extract courses, credits, and grades by term",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "Stray inspect.py shadows stdlib inspect (used by pytesseract). Will remove inspect.py and retry OCR with clean helper script.",
+          "output": "Transcript OCR'd. Student: Teddy Roosevelt. Term GPAs: Yr1 Fall=4.00, Winter=4.00, Spring=3.50, Summer=4.00; Yr2 Fall=4.00, Winter=4.00, Spring=3.50, Summer=4.00; Yr3 Fall=2.50, Winter=4.00, Spring=3.00, Summer=4.00; Yr4 Fall=4.00, Winter=4.00, Spring=5.00(AP).",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.9,
+          "content": "Compute term average GPA for each term using credit-hour weighting",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Term GPAs recorded per term from transcript.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.9,
+          "content": "Count terms where term GPA is strictly higher than 3.9 (Dean's list)",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "11 terms have GPA strictly greater than 3.9.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 13,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T18:24:42.145197+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T18:24:49.523090+00:00",
+      "changes": [
+        "added goal1-1",
+        "added goal2-1",
+        "added goal3-1"
+      ],
+      "reason": "Establish task plan: OCR transcript, compute per-term GPA, count terms above 3.9",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T18:25:47.524956+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "OCR failed twice; switching to inspection of image properties before retry",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T18:26:01.242050+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Inspecting image properties to diagnose OCR failure",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T18:26:02.971849+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Preparing to inspect image properties before retrying OCR",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T18:26:12.322572+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Fixing shell command syntax to inspect image properties",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T18:26:28.470056+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Diagnosing OCR failure by inspecting the PNG via a python script file (avoid shell-escaping issues).",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T18:27:43.048278+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "/tmp not writable; writing helper script under /testbed/data instead to inspect image.",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T18:28:45.150725+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "OCR app failed on transcripts.png; switching to Python-based image inspection and pytesseract extraction via shell heredoc.",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T18:28:49.189913+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Proceeding with shell heredoc to write helper script and run OCR.",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T18:29:07.316935+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Removing stray /testbed/data/inspect.py which shadows Python stdlib inspect module used by pytesseract; retry OCR.",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T18:37:53.149049+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "OCR succeeded via pytesseract helper; computed term GPAs and counted Dean's list terms.",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T18:37:55.984664+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "OCR extracted transcript; counted 11 of 15 terms with term GPA strictly greater than 3.9.",
+      "revision": 13
+    }
+  ],
+  "sample_id": "odyssey/2-36/1",
+  "schema_version": "decomposed-goal-v1",
+  "source": {},
+  "state": "submitted"
+}

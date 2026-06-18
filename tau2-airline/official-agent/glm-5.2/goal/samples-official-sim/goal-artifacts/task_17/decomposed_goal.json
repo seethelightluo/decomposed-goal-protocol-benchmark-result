@@ -1,0 +1,172 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Successfully completed all three reservation modifications for FQ8APE: changed passenger from Ivan Garcia to Omar Rossi, upgraded cabin from basic economy to economy for $209, and added 3 checked bags (0 cost due to gold membership). Payment processed using gift_card_8190333 with $71 remaining balance.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1"
+    ],
+    "notes": "All customer service tasks completed successfully within policy guidelines. User confirmed all changes and provided payment method.",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T21:58:38.146610+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Understand the customer request and policy constraints.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "current_bags": 0,
+              "current_cabin": "basic_economy",
+              "current_passenger": "Ivan Garcia",
+              "date": "2024-05-25",
+              "insurance": "yes",
+              "reservation_id": "FQ8APE",
+              "route": "EWR->IAH->ORD",
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "User has gold membership, needs to modify passenger to Omar Rossi, add 3 bags, upgrade to economy",
+          "output": "Identified reservation FQ8APE: EWR->IAH->ORD on 2024-05-25, basic economy, passenger Ivan Garcia, 0 bags",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Execute cabin upgrade to economy, change passenger to Omar Rossi, add 3 checked bags",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "action": "passenger_update",
+              "result": "changed from Ivan Garcia to Omar Rossi",
+              "summary": "",
+              "tool_calls": [
+                "update_reservation_passengers"
+              ]
+            },
+            {
+              "action": "cabin_upgrade",
+              "result": "upgraded from basic_economy to economy for $209",
+              "summary": "",
+              "tool_calls": [
+                "update_reservation_flights"
+              ]
+            },
+            {
+              "action": "baggage_add",
+              "result": "added 3 bags (0 nonfree due to gold membership + economy)",
+              "summary": "",
+              "tool_calls": [
+                "update_reservation_baggages"
+              ]
+            },
+            {
+              "payment": "gift_card_8190333 charged $209, remaining balance $71",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "All modifications completed successfully",
+          "output": "Successfully completed all three modifications: passenger changed to Omar Rossi, cabin upgraded to economy, added 3 checked bags",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Provide the final customer-facing response or official tool action.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 4,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T21:57:28.498825+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T21:58:01.440099+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Updating with specific reservation details and modification plan",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T21:58:32.455261+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "All reservation modifications completed successfully",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T21:58:38.146829+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Task completed successfully - all three reservation modifications executed",
+      "revision": 4
+    }
+  ],
+  "sample_id": "tau2/17",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "submitted"
+}

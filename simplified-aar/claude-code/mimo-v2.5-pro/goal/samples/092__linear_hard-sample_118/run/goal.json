@@ -1,0 +1,251 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "hard-sample_118",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T19:52:25Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed map tool chains for clues 7 and 8",
+      "changed_at": "2026-06-12T19:53:30Z",
+      "changes": ["updated goal2-2 and goal2-3 with map tool results"]
+    },
+    {
+      "revision": 3,
+      "reason": "computed final answer and submitted",
+      "changed_at": "2026-06-12T19:54:00Z",
+      "changes": ["completed all goals, computed final answer = 3, submitted"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: James Tindall England caps = 126 (canonical)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hint: 126"],
+          "tool_calls": [],
+          "output": 126,
+          "confidence": 1.0,
+          "notes": "Canonical page extraction hint"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Digital root of 126 = 9",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["1+2+6 = 9"],
+          "tool_calls": [],
+          "output": 9,
+          "confidence": 1.0,
+          "notes": "Straightforward arithmetic"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 3: EuroHockey Nations Championship founding year = 1970 (canonical)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hint: 1970"],
+          "tool_calls": [],
+          "output": "1970",
+          "confidence": 1.0,
+          "notes": "Canonical page extraction hint"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 4: Indoor hockey players per team = 6 (canonical)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hint: 6"],
+          "tool_calls": [],
+          "output": 6,
+          "confidence": 1.0,
+          "notes": "Canonical page extraction hint"
+        },
+        {
+          "id": "goal1-5",
+          "content": "Clue 5: England competitors at 2006 Commonwealth Games = 348 (canonical)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hint: 348"],
+          "tool_calls": [],
+          "output": 348,
+          "confidence": 1.0,
+          "notes": "Canonical page extraction hint"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-4"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 6: Convert 6°C to Fahrenheit offset (6 × 1.8 = 10.8, int part = 10)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["6 * 1.8 = 10.8, int = 10"],
+          "tool_calls": [],
+          "output": 10,
+          "confidence": 1.0,
+          "notes": "Simple arithmetic"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 7: Redhill elevation via maps_geocode then maps_elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode('Redhill') -> lat:35.2407, lng:-5.6291", "maps_elevation -> 1664.0m"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 1664,
+          "confidence": 1.0,
+          "notes": "AAR map tool chain per Converted Local Map Clue Hints"
+        },
+        {
+          "id": "goal2-3",
+          "content": "Clue 8: Driving distance Redhill-Tonbridge line to England 2006 CWG = 795.6 km",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode('Redhill–Tonbridge line') -> lat:49.4704, lng:1.2024", "maps_geocode('England at the 2006 Commonwealth Games') -> lat:47.5037, lng:9.3925", "maps_distance_matrix -> 795.6 km (795572m)"],
+          "tool_calls": ["maps_geocode", "maps_geocode", "maps_distance_matrix"],
+          "output": "795.6 km",
+          "confidence": 1.0,
+          "notes": "AAR map tool chain per Converted Local Map Clue Hints"
+        },
+        {
+          "id": "goal2-4",
+          "content": "Clue 9: Repeat clue 6 conversion = 10",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["same as clue 6: 10"],
+          "tool_calls": [],
+          "output": 10,
+          "confidence": 1.0,
+          "notes": "Identical to clue 6"
+        }
+      ],
+      "carry_forward": ["goal1-4"],
+      "exports_to_next_layer": ["goal2-2", "goal2-3"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 10: Sum of distinct prime factors of 10 = 2+5 = 7",
+          "depends_on": ["goal2-4"],
+          "status": "done",
+          "evidence": ["10 = 2*5, sum = 7"],
+          "tool_calls": [],
+          "output": 7,
+          "confidence": 1.0,
+          "notes": "Prime factors of 10 are 2 and 5"
+        },
+        {
+          "id": "goal3-2",
+          "content": "Clue 11: Munster Senior Hurling Championship teams = 5 (canonical)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hint: 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Canonical page extraction hint"
+        },
+        {
+          "id": "goal3-3",
+          "content": "Clue 12: Digit sum of 5 = 5",
+          "depends_on": ["goal3-2"],
+          "status": "done",
+          "evidence": ["5 is single digit"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Single digit stays as is"
+        },
+        {
+          "id": "goal3-4",
+          "content": "Clue 13: Kilkenny home ground = Nowlan Park, Kilkenny (canonical)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hint: Nowlan Park, Kilkenny"],
+          "tool_calls": [],
+          "output": "Nowlan Park, Kilkenny",
+          "confidence": 1.0,
+          "notes": "Canonical page extraction hint"
+        },
+        {
+          "id": "goal3-5",
+          "content": "Clue 14: Tipperary competitions = 3 (canonical)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hint: 3"],
+          "tool_calls": [],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "Canonical page extraction hint"
+        },
+        {
+          "id": "goal3-6",
+          "content": "Clue 15: Munster Irish surviving area = 'the north and west of Dingle Peninsula (Corca Dhuibhne)' (canonical)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hint: the north and west of Dingle Peninsula (Corca Dhuibhne)"],
+          "tool_calls": [],
+          "output": "the north and west of Dingle Peninsula (Corca Dhuibhne)",
+          "confidence": 1.0,
+          "notes": "Canonical page extraction hint"
+        }
+      ],
+      "carry_forward": ["goal2-2", "goal2-3"],
+      "exports_to_next_layer": ["goal3-5", "goal2-2", "goal2-3"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {
+          "id": "goal4-1",
+          "content": "Clue 16: Count vowels in 'the north and west of Dingle Peninsula (Corca Dhuibhne)' = 16",
+          "depends_on": ["goal3-6"],
+          "status": "done",
+          "evidence": ["vowel count verified by python: 16"],
+          "tool_calls": [],
+          "output": 16,
+          "confidence": 1.0,
+          "notes": "Counted A, E, I, O, U occurrences"
+        },
+        {
+          "id": "goal4-2",
+          "content": "Clue 17: Final computation (clue4 + clue7 + clue14) % 10 = (6 + 1664 + 3) % 10 = 3",
+          "depends_on": ["goal1-4", "goal2-2", "goal3-5"],
+          "status": "done",
+          "evidence": ["canonical formula: (int_value(Clue 4) + int_value(Clue 7) + int_value(Clue 14)) % 10", "(6 + 1664 + 3) % 10 = 1673 % 10 = 3"],
+          "tool_calls": [],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "Canonical Final Computation Hint used"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal4-2"]
+    }
+  ],
+  "final": {
+    "answer": 3,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/092__linear_hard-sample_118/answer.txt",
+    "rationale": "Clue 4 = 6 (indoor hockey players), Clue 7 = 1664 (Redhill elevation from maps_elevation), Clue 14 = 3 (Tipperary competitions). Final = (6 + 1664 + 3) % 10 = 1673 % 10 = 3."
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_077",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 1,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T21:29:17Z",
+      "changes": ["created layered goal plan"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Extract seats from Tamil Nadu Legislature page (canonical: 234)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction hint: 234"],
+          "tool_calls": [],
+          "output": 234,
+          "confidence": 1.0,
+          "notes": "Canonical value used"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Geocode Tamil Nadu Legislature, then get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode: lat=45.6104, lng=20.1113", "maps_elevation: 770.0"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 770,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 3: Search churches near Tamil Nadu Legislature, get count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 4 churches"],
+          "tool_calls": ["maps_search_places"],
+          "output": 4,
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 4: Sum of elevation (clue 2) + churches (clue 3)",
+          "depends_on": ["goal1-2", "goal1-3"],
+          "status": "done",
+          "evidence": ["770 + 4 = 774"],
+          "tool_calls": [],
+          "output": 774,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 6: Driving duration from Government of Tamil Nadu to Tamil Nadu Legislature",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_directions: 298 mins"],
+          "tool_calls": ["maps_directions"],
+          "output": 298,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-3",
+          "content": "Clue 7: Geocode 'France at the 2024 Summer Paralympics', then get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode: lat=40.7955, lng=10.0691", "maps_elevation: 136.0"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 136,
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": ["goal1-1"],
+      "exports_to_next_layer": ["goal2-1", "goal2-2", "goal2-3"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 12: Compute (Clue1 + Clue2 + Clue4 + Clue6) % 10",
+          "depends_on": ["goal1-1", "goal1-2", "goal2-1", "goal2-2"],
+          "status": "done",
+          "evidence": ["(234 + 770 + 774 + 298) % 10 = 2076 % 10 = 6"],
+          "tool_calls": [],
+          "output": 6,
+          "confidence": 1.0,
+          "notes": "Final answer"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": 6,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/150__dag_medium-sample_077/answer.txt",
+    "rationale": "(234 + 770 + 774 + 298) % 10 = 2076 % 10 = 6"
+  }
+}

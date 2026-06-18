@@ -1,0 +1,248 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal3-0"
+    ],
+    "notes": "Swap of highest (salary, 2000000) and second highest (computer, 50000) budget items is complete and verified by re-reading the file.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T11:30:34.288720+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Understand the task: swap the highest and second highest items in the budget Excel file located under /testbed/data.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Locate the budget Excel file in /testbed/data, read its contents, identify the highest and second highest budget items by amount, and swap their values.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "file": "/testbed/data/company_budget.xlsx",
+              "highest": "salary",
+              "rows": [
+                {
+                  "amount": 2000000,
+                  "name": "salary"
+                },
+                {
+                  "amount": 50000,
+                  "name": "computer"
+                },
+                {
+                  "amount": 1000,
+                  "name": "entertain"
+                }
+              ],
+              "second_highest": "computer",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Both rows swapped. Row 2: computer/50000. Row 3: salary/2000000.",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "output": "success",
+              "tool_input": {
+                "action": "set_cell",
+                "app": "excel",
+                "column_idx": 1,
+                "row_idx": 3,
+                "text": "salary"
+              },
+              "tool_name": "set_cell"
+            },
+            {
+              "output": "success",
+              "tool_input": {
+                "action": "set_cell",
+                "app": "excel",
+                "column_idx": 2,
+                "row_idx": 3,
+                "text": "2000000"
+              },
+              "tool_name": "set_cell"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "Returning finish_task action.",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Verify the swap was applied correctly by re-reading the Excel file.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "file": "/testbed/data/company_budget.xlsx",
+              "row_2": "computer, 50000",
+              "row_3": "salary, 2000000",
+              "summary": "",
+              "verified": true
+            }
+          ],
+          "id": "goal3-0",
+          "notes": "Re-read at Step 8 confirms: row 2 = computer/50000, row 3 = salary/2000000. Swap of highest and second highest is correct.",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 10,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T11:25:18.077524+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T11:25:38.488323+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "added goal3-0"
+      ],
+      "reason": "Refining plan for budget excel swap task",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T11:25:53.348844+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Proceeding to read the budget Excel file",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T11:25:55.076094+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Proceeding to read budget excel file",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T11:26:24.692454+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Identified highest and second highest items, beginning swap",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T11:27:53.106859+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Revised swap to exchange full items (name+amount). (2,1) set to 'computer'; remaining: (2,2)=50000, (3,1)='salary', (3,2)=2000000",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T11:28:22.141103+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Row 2 swap complete (computer/50000). Continuing with row 3.",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T11:30:07.700961+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Row 3 swap complete (salary/2000000). Verifying the file contents.",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T11:30:32.388550+00:00",
+      "changes": [
+        "updated goal3-0",
+        "updated goal3-1"
+      ],
+      "reason": "Verified swap via re-read of file at Step 8; updating verification goals and finalizing.",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T11:30:34.288894+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Task complete and verified.",
+      "revision": 10
+    }
+  ],
+  "sample_id": "odyssey/1-14/4",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

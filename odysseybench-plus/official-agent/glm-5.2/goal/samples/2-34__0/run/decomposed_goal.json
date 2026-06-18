@@ -1,0 +1,220 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Lowest housing price index value is 16.91 (year 1975). Wrote to /testbed/data/lowest.txt.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T18:06:36.107218+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2026-06-14T18:05:00Z",
+          "confidence": 1.0,
+          "content": "Explore /testbed/data to find housing price data files",
+          "depends_on": [],
+          "evidence": [
+            {
+              "file": "house_price_index.xlsx",
+              "summary": "",
+              "type": "ls_listing",
+              "value": "/testbed/data/house_price_index.xlsx"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Found /testbed/data/house_price_index.xlsx",
+          "started_at": "2026-06-14T18:04:51Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2026-06-14T18:06:00Z",
+          "confidence": 1.0,
+          "content": "Read housing price data and identify the lowest price",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "summary": "",
+              "type": "excel_analysis",
+              "value": "Lowest value 16.91 from 1975 in column ATNHPIUS06037A"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "16.91",
+          "started_at": "2026-06-14T18:05:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2026-06-14T18:06:30Z",
+          "confidence": 1.0,
+          "content": "Write the lowest price to lowest.txt in /testbed/data/",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "summary": "16.91 written to file",
+              "type": "file_written",
+              "value": "/testbed/data/lowest.txt"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "16.91 written to /testbed/data/lowest.txt",
+          "started_at": "2026-06-14T18:06:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "command": "echo 16.91 > /testbed/data/lowest.txt",
+              "tool_name": "shell"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 11,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T18:04:41.222756+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T18:04:51.658216+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refined plan: explore data directory, analyze housing prices, write lowest to lowest.txt",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T18:04:53.640600+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Starting directory exploration via shell app",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T18:05:21.323111+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Directory explored, found house_price_index.xlsx; starting data analysis",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T18:05:50.618406+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Data analyzed, lowest price identified as 16.91, now writing to file",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T18:05:54.019826+00:00",
+      "changes": [
+        "state set to submitted",
+        "updated goal3-1",
+        "final patched"
+      ],
+      "reason": "Task complete: wrote 16.91 to /testbed/data/lowest.txt",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T18:06:03.401284+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal3-1",
+        "final patched"
+      ],
+      "reason": "Reverting premature finalization; need to actually write the file first",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T18:06:21.172540+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Writing lowest price 16.91 to /testbed/data/lowest.txt",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T18:06:33.629508+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Verified lowest price 16.91 written to /testbed/data/lowest.txt; marking goal3-1 complete",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T18:06:36.107432+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Task complete: analyzed housing price data, lowest value 16.91 written to /testbed/data/lowest.txt",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T18:06:37.765552+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Task complete",
+      "revision": 11
+    }
+  ],
+  "sample_id": "odyssey/2-34/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

@@ -1,0 +1,220 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": {
+      "reward": 1.0,
+      "termination_reason": "TerminationReason.USER_STOP"
+    },
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1",
+      "goal4-1"
+    ],
+    "notes": "tau2 simulation completed",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T05:14:12.413088+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.8,
+          "content": "Capture the user request, reservation id, user id, and cancellation reason.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "content": "Hello, I'm Ethan Martin, and I'm quite upset about my flight. I need to file a complaint about flight HAT039 from Atlanta to Seattle. My user ID is ethan_martin_2396. The flight is delayed, and I want to know the reason why. I also expect compensation for this inconvenience, but I want to be clear that I do not want to cancel or modify my reservation. I would be willing to accept a travel voucher or a refund. Could you please start by telling me why the flight was delayed?",
+              "role": "user",
+              "summary": "",
+              "turn": 1
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.8,
+          "content": "Retrieve and inspect the reservation and user records needed by airline policy.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "summary": "",
+              "tool_result": {
+                "role": "tool",
+                "tool_messages": [
+                  {
+                    "content": "{\"user_id\": \"ethan_martin_2396\", \"name\": {\"first_name\": \"Ethan\", \"last_name\": \"Martin\"}, \"address\": {\"address1\": \"157 Willow Lane\", \"address2\": \"Suite 744\", \"city\": \"Dallas\", \"country\": \"USA\", \"state\": \"TX\", \"zip\": \"75202\"}, \"email\": \"ethan.martin2913@example.com\", \"dob\": \"1963-05-18\", \"payment_methods\": {\"certificate_5449394\": {\"source\": \"certificate\", \"id\": \"certificate_5449394\", \"amount\": 250.0}, \"gift_card_5853954\": {\"source\": \"gift_card\", \"id\": \"gift_card_5853954\", \"amount\": 71.0}, \"certificate_7365778\": {\"source\": \"certificate\", \"id\": \"certificate_7365778\", \"amount\": 100.0}, \"certificate_2942955\": {\"source\": \"certificate\", \"id\": \"certificate_2942955\", \"amount\": 100.0}, \"credit_card_5447957\": {\"source\": \"credit_card\", \"id\": \"credit_card_5447957\", \"brand\": \"mastercard\", \"last_four\": \"8023\"}}, \"saved_passengers\": [{\"first_name\": \"Liam\", \"last_name\": \"Johnson\", \"dob\": \"1976-08-23\"}], \"membership\": \"silver\", \"reservations\": [\"GXWCPN\", \"DQST39\", \"BSSSM3\", \"RVQC22\", \"P824NH\", \"3HE6QG\", \"NTIRXF\", \"HG8X9P\", \"M61CQM\"]}",
+                    "error": false,
+                    "id": "claude_27_1_0",
+                    "requestor": "assistant",
+                    "role": "tool"
+                  },
+                  {
+                    "content": "delayed",
+                    "error": false,
+                    "id": "claude_27_1_1",
+                    "requestor": "assistant",
+                    "role": "tool"
+                  }
+                ]
+              },
+              "turn": 2
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "arguments": {
+                "user_id": "ethan_martin_2396"
+              },
+              "tool_call_id": "claude_27_1_0",
+              "tool_name": "get_user_details",
+              "turn": 1
+            },
+            {
+              "arguments": {
+                "date": "2024-05-15",
+                "flight_number": "HAT039"
+              },
+              "tool_call_id": "claude_27_1_1",
+              "tool_name": "get_flight_status",
+              "turn": 1
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.7,
+          "content": "Apply the cancellation policy using retrieved facts and the stated reason.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "I understand your frustration about the delayed flight HAT039. I've confirmed that the flight is indeed showing as delayed.\n\nHowever, I need to let you know about two things:\n\n1. **Reason for delay**: Unfortunately, I don't have access to information about the specific reason for flight delays. Our system only shows the current status (delayed), but not the cause. For detailed information about why the flight was delayed, you would need to speak with a human agent.\n\n2. **Compensation policy**: According to our policy, compensation for delayed flights is offered as a gesture when a customer needs to change or cancel their reservation due to the delay. Since you've indicated you don't want to change or cancel your reservation, I'm unable to offer compensation in this situation.\n\nIf you'd like to know the specific reason for the delay or discuss compensation options further, I can transfer you to a human agent who may have access to more detailed information and can review your case. Would you like me to do that?",
+          "started_at": null,
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal4-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Complete the user-facing resolution: cancel when allowed, otherwise refuse or transfer according to policy.",
+          "depends_on": [
+            "goal3-1"
+          ],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    }
+  ],
+  "metadata": {
+    "created_by": "runner_precreate",
+    "last_response_kind": "content",
+    "last_tau2_turn": 2,
+    "mode": "goal",
+    "runner": "claude-code"
+  },
+  "revision": 4,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T05:13:33.020115+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial tau2 airline goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T05:13:49.008351+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "auto-updated after tau2 turn 1",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T05:14:04.940068+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "auto-updated after tau2 turn 2",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T05:14:12.413203+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 4
+    }
+  ],
+  "sample_id": "tau2-airline-27",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2-bench",
+    "domain": "airline",
+    "task_id": "27"
+  },
+  "state": "submitted"
+}

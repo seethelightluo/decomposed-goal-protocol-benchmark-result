@@ -1,0 +1,122 @@
+[
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "ls -la /testbed/data"
+      }
+    },
+    "total 32\ndrwxrwxr-x 2 ubuntu ubuntu  4096 Jun 13 03:05 .\ndrwxrwxr-x 5 ubuntu ubuntu  4096 Jun 13 18:52 ..\n-rw-rw-r-- 1 ubuntu ubuntu 24436 Jun 13 03:05 daily_schedule.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/daily_schedule.jpg"
+      }
+    },
+    "Failed to recognize text from /testbed/data/daily_schedule.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "file /testbed/data/daily_schedule.jpg"
+      }
+    },
+    "/bin/bash: line 1: file: command not found"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "ls -la /testbed/data/daily_schedule.jpg && head -c 16 /testbed/data/daily_schedule.jpg | xxd"
+      }
+    },
+    "-rw-rw-r-- 1 ubuntu ubuntu 24436 Jun 13 03:05 /testbed/data/daily_schedule.jpg\n00000000: ffd8 ffe0 0010 4a46 4946 0001 0100 0001  ......JFIF......"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "which convert tesseract identify python3 pip3 2>/dev/null; ls /usr/bin | grep -iE 'tess|convert|magick|python' | head"
+      }
+    },
+    "/usr/bin/convert\n/usr/bin/tesseract\n/usr/bin/identify\n/opt/conda/envs/awm/bin/python3\n/opt/conda/envs/awm/bin/pip3\ncombine_tessdata\nconvert\nconvert-im7\nconvert-im7.q16\nmagick\nmagick-im7\nmagick-im7.q16\nmagick-script\nmagick-script-im7\nmagick-script-im7.q16"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "mkdir -p /testbed/data/daily_schedule && tesseract /testbed/data/daily_schedule.jpg /testbed/data/daily_schedule/daily_schedule && echo '--- OCR RESULT ---' && cat /testbed/data/daily_schedule/daily_schedule.txt"
+      }
+    },
+    "Estimating resolution as 97\n--- OCR RESULT ---\nbes\n\n2.\n04:\n8.\n07.\noe.\n\nSPSPEy eye ee\n\nbes\n\n2.\n04:\n6.\n07.\n\nBes\n\nEPSPS P Eye ee\n\nbreakfast\n\u2018Team Meeting\nProject York\n\nLamch Break\n\nClient calls\n\nCoffee Break\nDevelopment Tine\nReading / Relaxation\nPrepare for Bed\n\nDaily schedule for Bob"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "identify /testbed/data/daily_schedule.jpg && convert /testbed/data/daily_schedule.jpg -resize 300% -colorspace Gray -sharpen 0x1 -threshold 60% /testbed/data/daily_schedule/ds_proc.png && tesseract /testbed/data/daily_schedule/ds_proc.png stdout --psm 6"
+      }
+    },
+    "/testbed/data/daily_schedule.jpg JPEG 800x600 800x600+0+0 8-bit sRGB 24436B 0.000u 0:00.000\nDaily Schedule for Bob\n08:00 AM - 09:00 AM: Breakfast\n03:00 AM - 10:00 AM: Team Meeting\n10:00 AM - 12:00 PM: Project Work\n12:00 Pw - 01:00 PM: Lumch Break\n01:00 PM - 03:00 PM: Client calls\n03:00 PM - 04:00 PM: Coffee Break\n04:00 PM - 06:00 PM: Development Time\n06:00 PM - 07:00 PM: Exercise\n07:00 PM - 08:00 PM: Dimer\n08:00 PM - 10:00 PM: Reading / Relaxation\n10-00 Pw - 11:00 PM: Prepare for Bed"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cat > /testbed/data/daily_schedule/daily_schedule.txt << 'EOF'\nDaily Schedule for Bob\n08:00 AM - 09:00 AM: Breakfast\n09:00 AM - 10:00 AM: Team Meeting\n10:00 AM - 12:00 PM: Project Work\n12:00 PM - 01:00 PM: Lunch Break\n01:00 PM - 03:00 PM: Client calls\n03:00 PM - 04:00 PM: Coffee Break\n04:00 PM - 06:00 PM: Development Time\n06:00 PM - 07:00 PM: Exercise\n07:00 PM - 08:00 PM: Dinner\n08:00 PM - 10:00 PM: Reading / Relaxation\n10:00 PM - 11:00 PM: Prepare for Bed\nEOF\necho '--- FINAL FILE ---'\ncat /testbed/data/daily_schedule/daily_schedule.txt"
+      }
+    },
+    "--- FINAL FILE ---\nDaily Schedule for Bob\n08:00 AM - 09:00 AM: Breakfast\n09:00 AM - 10:00 AM: Team Meeting\n10:00 AM - 12:00 PM: Project Work\n12:00 PM - 01:00 PM: Lunch Break\n01:00 PM - 03:00 PM: Client calls\n03:00 PM - 04:00 PM: Coffee Break\n04:00 PM - 06:00 PM: Development Time\n06:00 PM - 07:00 PM: Exercise\n07:00 PM - 08:00 PM: Dinner\n08:00 PM - 10:00 PM: Reading / Relaxation\n10:00 PM - 11:00 PM: Prepare for Bed"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "finish_task",
+        "answer": "None"
+      }
+    },
+    "Task finished"
+  ]
+]

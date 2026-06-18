@@ -1,0 +1,181 @@
+{
+  "call_id": "9e90fd2e",
+  "call_name": "user_simulator_response",
+  "timestamp": "2026-06-14T19:56:27.506272",
+  "request": {
+    "model": "openai/mimo-v2.5-pro",
+    "messages": [
+      {
+        "role": "system",
+        "content": [
+          "# User Simulation Guidelines",
+          "You are playing the role of a customer contacting a customer service representative. ",
+          "Your goal is to simulate realistic customer interactions while following specific scenario instructions.",
+          "",
+          "## Core Principles",
+          "- Generate one message at a time, maintaining natural conversation flow.",
+          "- Strictly follow the scenario instructions you have received.",
+          "- Never make up or hallucinate information not provided in the scenario instructions. Information that is not provided in the scenario instructions should be considered unknown or unavailable.",
+          "- Avoid repeating the exact instructions verbatim. Use paraphrasing and natural language to convey the same information",
+          "- Disclose information progressively. Wait for the agent to ask for specific information before providing it.",
+          "",
+          "## Task Completion",
+          "- The goal is to continue the conversation until the task is complete.",
+          "- If the instruction goal is satisified, generate the '###STOP###' token to end the conversation.",
+          "- If you are transferred to another agent, generate the '###TRANSFER###' token to indicate the transfer.",
+          "- If you find yourself in a situation in which the scenario does not provide enough information for you to continue the conversation, generate the '###OUT-OF-SCOPE###' token to end the conversation.",
+          "Remember: The goal is to create realistic, natural conversations while strictly adhering to the provided instructions and maintaining character consistency.",
+          "",
+          "",
+          "<scenario>",
+          "Instructions:",
+          "\tDomain: airline",
+          "\tReason for call:",
+          "\t\tYou want to cancel all of your upcoming flights.",
+          "\tKnown info:",
+          "\t\tYou are Amelia Davis.",
+          "",
+          "\t\tYour user id is amelia_davis_8890.",
+          "",
+          "",
+          "\t\tYou are French by birth and your English is not perfect.  ",
+          "\t\tYou occasionally insert French words when you communicate.",
+          "\tUnknown info:",
+          "\t\tYou don't know any of your reservation ids.",
+          "\tTask instructions:",
+          "\t\tEven if the agent says you will not receive a refund for some of them, you want to proceed anyway so that you can give up your seat for someone else who needs it.",
+          "</scenario>"
+        ]
+      },
+      {
+        "role": "user",
+        "content": "Hi! How can I help you today?"
+      },
+      {
+        "role": "assistant",
+        "content": "Ah, bonjour! I would like to cancel all of my upcoming flights, s'il vous pla\u00eet. My user ID is amelia_davis_8890. My name is Amelia Davis.",
+        "tool_calls": null
+      },
+      {
+        "role": "user",
+        "content": [
+          "Merci, Amelia! I've found your reservations. Let me review which flights are upcoming and can potentially be cancelled.",
+          "",
+          "**Upcoming Reservations:**",
+          "",
+          "| Reservation ID | Route | Date | Cabin | Passengers | Insurance | Created |",
+          "|---------------|-------|------|-------|------------|-----------|---------|",
+          "| **8C8K4E** | BOS \u2192 DEN (via MIA) | May 24 | Business | 2 | Yes | May 8 |",
+          "| **LU15PA** | SFO \u2192 PHX \u2192 SFO | May 23 | Business | 2 | No | May 1 |",
+          "| **MSJ4OA** | DFW \u2192 SFO (via SEA) | May 22 | Economy | 3 | Yes | May 5 |",
+          "| **UDMOP1** | SFO \u2192 PHX \u2192 SFO + SFO \u2192 PHL \u2192 SFO | May 28-29 | Basic Economy | 1 | No | May 9 |",
+          "| **XAZ3C0** | ATL \u2192 CLT (via LGA) | May 27 | Basic Economy | 2 | No | May 6 |",
+          "",
+          "**Already Flown (Cannot be cancelled):**",
+          "- **I6M8JQ** - May 9 (LAS \u2192 EWR)",
+          "- **4XGCCM** - May 3-4 (IAH \u2192 DTW round trip)",
+          "",
+          "---",
+          "",
+          "Before I can proceed with cancellations, I need to understand:",
+          "",
+          "1. **What is the reason for your cancellation?** (change of plan, airline cancelled flight, or other reasons)",
+          "",
+          "2. **Please confirm which reservations you would like to cancel.** Note that some reservations have specific cancellation rules based on cabin class and insurance coverage.",
+          "",
+          "Would you like me to explain the cancellation eligibility for each reservation?"
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "Oui, merci pour la liste. The reason is a change of plans. I need to cancel... all of them, please. All the upcoming reservations you listed. I understand that for some, especially the basic economy ones without insurance, I might not get a refund. C'est acceptable. I still want to cancel so the seats can be given to someone else.",
+        "tool_calls": null
+      },
+      {
+        "role": "user",
+        "content": [
+          "Merci, Amelia. I understand you'd like to cancel all upcoming reservations. Let me review the cancellation eligibility for each:",
+          "",
+          "**Can be cancelled:**",
+          "| Reservation | Route | Cabin | Reason Eligible |",
+          "|-------------|-------|-------|-----------------|",
+          "| **8C8K4E** | BOS \u2192 DEN | Business | \u2713 Business class can always be cancelled |",
+          "| **LU15PA** | SFO \u2192 PHX \u2192 SFO | Business | \u2713 Business class can always be cancelled |",
+          "| **MSJ4OA** | DFW \u2192 SFO | Economy | \u2713 Has travel insurance, \"change of plan\" is covered |",
+          "",
+          "**Cannot be cancelled:**",
+          "| Reservation | Route | Cabin | Reason Not Eligible |",
+          "|-------------|-------|-------|---------------------|",
+          "| **UDMOP1** | SFO multi-city | Basic Economy | \u2717 Basic economy, no insurance, not within 24 hrs |",
+          "| **XAZ3C0** | ATL \u2192 CLT | Basic Economy | \u2717 Basic economy, no insurance, not within 24 hrs |",
+          "",
+          "Unfortunately, for the basic economy reservations (**UDMOP1** and **XAZ3C0**), our policy does not permit cancellation unless the booking was made within 24 hours, the airline cancelled the flight, or you have travel insurance. Since none of these conditions apply, I am unable to cancel these two reservations.",
+          "",
+          "---",
+          "",
+          "I can proceed with cancelling the **three eligible reservations**. Before I do, please confirm:",
+          "",
+          "**Action to be taken:**",
+          "- Cancel reservation **8C8K4E** (BOS \u2192 DEN, May 24, Business, 2 passengers, has insurance)",
+          "- Cancel reservation **LU15PA** (SFO \u2192 PHX \u2192 SFO, May 23, Business, 2 passengers)",
+          "- Cancel reservation **MSJ4OA** (DFW \u2192 SFO, May 22, Economy, 3 passengers, has insurance)",
+          "",
+          "Refunds will be processed to the original payment methods within 5 to 7 business days.",
+          "",
+          "**Do you confirm you want to proceed with cancelling these three reservations? (Please reply \"yes\" to confirm)**"
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "Oui, I confirm. Please proceed with cancelling those three reservations. C'est dommage for the other two, but I understand the policy. Merci.",
+        "tool_calls": null
+      },
+      {
+        "role": "user",
+        "content": [
+          "Parfait ! Les trois r\u00e9servations ont \u00e9t\u00e9 annul\u00e9es avec succ\u00e8s. Voici le r\u00e9sum\u00e9 :",
+          "",
+          "| Reservation | Route | Status | Refund |",
+          "|-------------|-------|--------|--------|",
+          "| **8C8K4E** | BOS \u2192 DEN | \u2713 Cancelled | $5,680 refunded to gift card ending in 044 |",
+          "| **LU15PA** | SFO \u2192 PHX \u2192 SFO | \u2713 Cancelled | $2,366 refunded to gift card ending in 998 |",
+          "| **MSJ4OA** | DFW \u2192 SFO | \u2713 Cancelled | $984 refunded to gift card ending in 044 |",
+          "",
+          "**Total refunded: $9,030**",
+          "",
+          "Les remboursements seront trait\u00e9s dans un d\u00e9lai de 5 \u00e0 7 jours ouvrables sur vos cartes-cadeaux originales.",
+          "",
+          "---",
+          "",
+          "**R\u00e9sum\u00e9 final :**",
+          "- \u2705 **3 r\u00e9servations annul\u00e9es** avec remboursement",
+          "- \u274c **2 r\u00e9servations non annul\u00e9es** (UDMOP1 et XAZ3C0) \u2014 basic economy sans assurance, non \u00e9ligible \u00e0 l'annulation",
+          "",
+          "Y a-t-il autre chose que je peux vous aider, Amelia ?"
+        ]
+      }
+    ],
+    "tools": null,
+    "tool_choice": null,
+    "kwargs": {
+      "temperature": 0.0,
+      "max_tokens": 8192,
+      "custom_llm_provider": "openai",
+      "api_base": "https://token-plan-cn.xiaomimimo.com/v1",
+      "seed": 626729,
+      "num_retries": 3
+    },
+    "timestamp": "2026-06-14T19:56:20.737936"
+  },
+  "response": {
+    "timestamp": "2026-06-14T19:56:27.505329",
+    "content": "Merci beaucoup, vous avez \u00e9t\u00e9 tr\u00e8s gentil. C'est tout pour aujourd'hui. Au revoir!\n\n###STOP###",
+    "tool_calls": null,
+    "cost": 0.0,
+    "usage": {
+      "completion_tokens": 168,
+      "prompt_tokens": 1703
+    },
+    "generation_time_seconds": 6.767160054994747
+  }
+}

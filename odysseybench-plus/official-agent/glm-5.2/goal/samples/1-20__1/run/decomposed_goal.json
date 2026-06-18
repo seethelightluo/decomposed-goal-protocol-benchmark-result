@@ -1,0 +1,178 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Just a friendly reminder that rent is due October 1, 2022. Please remember to make your payment for rent and utilities on time to avoid a rent delinquency.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Earliest email to Bob is rental.eml sent at 2022-09-23 03:00:00 (earlier than gradescope 2024-01-02, meeting 2024-03-23, scholarship 2024-04-02).",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T12:02:48.444045+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2026-06-14T12:00:00+00:00",
+          "confidence": 1.0,
+          "content": "Switch to email app and list emails sent to Bob",
+          "depends_on": [],
+          "evidence": [
+            {
+              "action": "list_emails",
+              "app": "email",
+              "summary": "",
+              "username": "Bob"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Listed 4 emails for Bob: gradescope.eml, meeting.eml, scholarship approved.eml, rental.eml",
+          "started_at": "2026-06-14T12:00:00+00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Identify the earliest email to Bob by reading full timestamps",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "email_id": "rental.eml",
+              "sent_at": "2022-09-23 03:00:00",
+              "summary": "Rent due reminder"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "rental.eml=2022-09-23 03:00:00 is earlier than gradescope.eml=2024-01-02, meeting.eml=2024-03-23, scholarship approved.eml=2024-04-02",
+          "output": "Earliest email is rental.eml sent at 2022-09-23 03:00:00",
+          "started_at": "2026-06-14T12:00:00+00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Read the contents of the earliest email to Bob as the answer",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "content": "Just a friendly reminder that rent is due October 1, 2022. Please remember to make your payment for rent and utilities on time to avoid a rent delinquency.",
+              "email_id": "rental.eml",
+              "summary": ""
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Read rental.eml contents as the answer",
+          "output": "Just a friendly reminder that rent is due October 1, 2022. Please remember to make your payment for rent and utilities on time to avoid a rent delinquency.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 7,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T12:00:28.196441+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T12:00:37.705066+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refined plan to find earliest email to Bob",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T12:00:59.909626+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Starting to list Bob's emails",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T12:01:19.598497+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Emails listed for Bob, moving to identify earliest",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T12:02:24.556699+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Reading rental.eml to confirm it's not earlier than the 2024-01-02 gradescope email",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T12:02:46.476144+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "All emails read; rental.eml (2022-09-23) is the earliest",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T12:02:48.444257+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 7
+    }
+  ],
+  "sample_id": "odyssey/1-20/1",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

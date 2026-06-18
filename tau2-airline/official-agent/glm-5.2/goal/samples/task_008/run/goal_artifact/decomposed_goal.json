@@ -1,0 +1,193 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Successfully booked flight HAT271 from ORD to PHL on May 26th for 2 passengers (Sophia Silva and Kevin Smith) in economy class. Reservation ID: HATHAT. Total cost: $348 paid with certificate_8045380.\"",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "User wanted to book same flight as May 10th trip but for May 26th with modifications: 2 passengers instead of 1, no checked bags, no insurance, one-way. Successfully completed booking with certificate payment.",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T21:37:47.797151+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:00Z",
+          "confidence": 1.0,
+          "content": "Get user details to retrieve recent reservations and identify the ORD to PHL flight from May 10th",
+          "depends_on": [],
+          "evidence": [
+            {
+              "cabin": "economy",
+              "date": "2024-05-10",
+              "destination": "PHL",
+              "flight_number": "HAT271",
+              "origin": "ORD",
+              "reservation_id": "WUNA5K",
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Found reservation WUNA5K with flight HAT271 from ORD to PHL on May 10th, 2024. Economy cabin, 1 passenger (Sophia Silva), 1 baggage",
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:00Z",
+          "confidence": 1.0,
+          "content": "Collect booking details and payment method - user wants to use certificate for $348 total",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "User wants to use certificate for full payment. Total cost: $348. Available certificates: certificate_8045380 ($500), certificate_3887113 ($150)",
+          "output": "User confirmed booking with certificate_8045380 for $348. Ready to book HAT271 on May 26th with 2 passengers (Sophia Silva, Kevin Smith), economy, no bags, no insurance, one-way",
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:00Z",
+          "confidence": 1.0,
+          "content": "Process the booking using book_reservation API",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "date": "2024-05-26",
+              "flight_number": "HAT271",
+              "passengers": 2,
+              "payment_method": "certificate_8045380",
+              "reservation_id": "HATHAT",
+              "summary": "",
+              "total_cost": 348
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "Booking successful! Reservation ID: HATHAT",
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 9,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T21:36:13.875190+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T21:36:29.318208+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "Updated goals for current booking task - user wants to book same flight from May 10th for May 26th",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T21:36:41.515694+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Successfully identified the flight from May 10th reservation",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T21:36:47.824423+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Found flight HAT271 available on May 26th, now collecting booking details",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T21:37:01.920725+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "User specified booking changes: 2 passengers, no bags, economy, no insurance, one-way with seat preference",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-13T21:37:12.934999+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "User wants to pay with certificate for full $348 amount",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-13T21:37:37.445765+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "User confirmed booking, now processing reservation",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-13T21:37:44.325533+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Booking completed successfully",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-13T21:37:47.797360+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Customer service task completed successfully - flight booked as requested",
+      "revision": 9
+    }
+  ],
+  "sample_id": "tau2/8",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "submitted"
+}

@@ -1,0 +1,100 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "extreme-sample_119",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 1,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T20:52:00Z",
+      "changes": ["created layered goal plan"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Resolve Clue 3: geocode 'Military ranks of Uruguay' then get elevation. Use AAR maps_geocode then maps_elevation.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode: lat=48.6647, lng=0.9927", "maps_elevation: 376.0"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 376.0,
+          "confidence": 1.0,
+          "notes": "Map tool chain completed. Elevation = 376.0 meters"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Resolve Clue 9: search places 'restaurants near Naming taboo' and count POIs. Use AAR maps_search_places.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 2 restaurants"],
+          "tool_calls": ["maps_search_places"],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "2 restaurants found near Naming taboo"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Resolve Clue 17: search places 'museums near 56.543' and count POIs. Use AAR maps_search_places.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 3 museums"],
+          "tool_calls": ["maps_search_places"],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "3 museums found near 56.543"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Compute derived clues using canonical page values and map results. Clue 5: 7km→miles. Clue 7: reverse digits of 35000→53. Clue 10: 23 in Roman=XXIII (5 chars). Clue 12: 7km→miles again. Clue 16: 7 in Roman=VII (3 chars). Clue 18: popcount of Clue 17 value. Clue 20: vowels in 'André Borné'=4. Clue 23: digital_root(23 + Clue 17).",
+          "depends_on": ["goal1-1", "goal1-2", "goal1-3"],
+          "status": "done",
+          "evidence": ["All map tool results collected. Clue 3=376, Clue 9=2, Clue 17=3", "Clue 23: digital_root(23+3)=digital_root(26)=8"],
+          "tool_calls": [],
+          "output": 8,
+          "confidence": 1.0,
+          "notes": "All derived clues computed. Final: digital_root(23+3)=8"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Final answer: digital_root(int_value(Clue 8) + int_value(Clue 17)). Submit single digit via submit_answer.",
+          "depends_on": ["goal2-1"],
+          "status": "done",
+          "evidence": ["digital_root(23+3)=digital_root(26)=8"],
+          "tool_calls": ["submit_answer"],
+          "output": 8,
+          "confidence": 1.0,
+          "notes": "Answer 8 submitted successfully"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": []
+    }
+  ],
+  "final": {
+    "answer": "8",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/123__linear_extreme-sample_119/answer.txt",
+    "rationale": "digital_root(int_value(Clue 8) + int_value(Clue 17)) = digital_root(23 + 3) = digital_root(26) = 2+6 = 8"
+  }
+}

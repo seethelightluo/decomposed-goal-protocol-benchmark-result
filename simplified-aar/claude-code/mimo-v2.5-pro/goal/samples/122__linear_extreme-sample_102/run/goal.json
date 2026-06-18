@@ -1,0 +1,329 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "extreme-sample_102",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-13T08:04:02Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "executed AAR tools for clues 9, 20, 22; computed arithmetic for clues 3, 5, 7, 21",
+      "changed_at": "2026-06-13T08:06:00Z",
+      "changes": ["updated AAR-dependent goals with evidence", "computed derived arithmetic goals"]
+    },
+    {
+      "revision": 3,
+      "reason": "all clues resolved, computing final answer",
+      "changed_at": "2026-06-13T08:07:00Z",
+      "changes": ["completed all goals, final computation abs(3055 - 17476) % 10 = 1"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Extract John Bobo's head coaching record (canonical: 13-30-1)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: clue 1 value is '13-30-1'"],
+          "tool_calls": [],
+          "output": "13-30-1",
+          "confidence": 1.0,
+          "notes": "Using canonical value directly"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Extract Dan Pastorini's passing attempts (canonical: 3055)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: clue 2 value is 3055"],
+          "tool_calls": [],
+          "output": 3055,
+          "confidence": 1.0,
+          "notes": "Using canonical value directly"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 4: Count languages on Passing completions page (canonical: 7)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: clue 4 value is 7"],
+          "tool_calls": [],
+          "output": 7,
+          "confidence": 1.0,
+          "notes": "Using canonical value directly"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 6: Extract completion percentage formula numerator (canonical: 'the number of completed passes')",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: clue 6 value is 'the number of completed passes'"],
+          "tool_calls": [],
+          "output": "the number of completed passes",
+          "confidence": 1.0,
+          "notes": "Using canonical value directly"
+        },
+        {
+          "id": "goal1-5",
+          "content": "Clue 8: Extract 1979 NFL season start date (canonical: 'December 23, 1979')",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: clue 8 value is 'December 23, 1979'"],
+          "tool_calls": [],
+          "output": "December 23, 1979",
+          "confidence": 1.0,
+          "notes": "Using canonical value directly"
+        },
+        {
+          "id": "goal1-6",
+          "content": "Clue 9: Get sunshine duration at Louisiana Superdome on 1979-12-23 via AAR tools",
+          "depends_on": [],
+          "status": "done",
+          "evidence": [
+            "maps_geocode('Louisiana Superdome  New Orleans') -> lat=48.2133, lng=8.5104",
+            "weather_historical(lat=48.2133, lng=8.5104, start=1979-12-23, end=1979-12-23) -> sunshine_duration[0] = 17476"
+          ],
+          "tool_calls": ["mcp__aar__maps_geocode", "mcp__aar__weather_historical"],
+          "output": 17476,
+          "confidence": 1.0,
+          "notes": "Sunshine duration in seconds at Louisiana Superdome on 1979-12-23"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5", "goal1-6"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 3: Sum of digits of passing attempts (3055): 3+0+5+5 = 13",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["Arithmetic: 3+0+5+5 = 13"],
+          "tool_calls": [],
+          "output": 13,
+          "confidence": 1.0,
+          "notes": "Pure arithmetic from clue 2"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 5: Convert clue 4 (7) to Roman numeral VII, count characters = 3",
+          "depends_on": ["goal1-3"],
+          "status": "done",
+          "evidence": ["7 in Roman numerals is VII, which has 3 characters"],
+          "tool_calls": [],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "VII has 3 characters"
+        },
+        {
+          "id": "goal2-3",
+          "content": "Clue 7: Convert 3055 km to miles (integer part)",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["3055 / 1.609344 = 1898.30... -> 1898"],
+          "tool_calls": [],
+          "output": 1898,
+          "confidence": 1.0,
+          "notes": "3055 km = 1898 miles (truncated)"
+        },
+        {
+          "id": "goal2-4",
+          "content": "Clue 10: 1993 NCAA Div I-A season start (canonical: August 1993)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: clue 10 value is 'August 1993'"],
+          "tool_calls": [],
+          "output": "August 1993",
+          "confidence": 1.0,
+          "notes": "Using canonical value directly"
+        },
+        {
+          "id": "goal2-5",
+          "content": "Clue 11: 1994 NCAA Div I-A season start (canonical: August 1994)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: clue 11 value is 'August 1994'"],
+          "tool_calls": [],
+          "output": "August 1994",
+          "confidence": 1.0,
+          "notes": "Using canonical value directly"
+        },
+        {
+          "id": "goal2-6",
+          "content": "Clue 12: Teams in 1995 Div I-A (canonical: 108)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: clue 12 value is 108"],
+          "tool_calls": [],
+          "output": 108,
+          "confidence": 1.0,
+          "notes": "Using canonical value directly"
+        },
+        {
+          "id": "goal2-7",
+          "content": "Clue 14: Score of earlier FL vs FSU meeting (canonical: '24-21')",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: clue 14 value is '24-21'"],
+          "tool_calls": [],
+          "output": "24-21",
+          "confidence": 1.0,
+          "notes": "Using canonical value directly"
+        },
+        {
+          "id": "goal2-8",
+          "content": "Clue 15: Conference renamed year (canonical: 1988)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: clue 15 value is 1988"],
+          "tool_calls": [],
+          "output": 1988,
+          "confidence": 1.0,
+          "notes": "Using canonical value directly"
+        },
+        {
+          "id": "goal2-9",
+          "content": "Clue 17: Arkansas State location (canonical: 'Jonesboro, Arkansas')",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: clue 17 value is 'Jonesboro, Arkansas'"],
+          "tool_calls": [],
+          "output": "Jonesboro, Arkansas",
+          "confidence": 1.0,
+          "notes": "Using canonical value directly"
+        },
+        {
+          "id": "goal2-10",
+          "content": "Clue 18: Middle Tennessee location (canonical: 'Murfreesboro, Tennessee')",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: clue 18 value is 'Murfreesboro, Tennessee'"],
+          "tool_calls": [],
+          "output": "Murfreesboro, Tennessee",
+          "confidence": 1.0,
+          "notes": "Using canonical value directly"
+        },
+        {
+          "id": "goal2-11",
+          "content": "Clue 20: Count libraries near Smyrna via AAR maps_search_places",
+          "depends_on": [],
+          "status": "done",
+          "evidence": [
+            "maps_search_places('libraries near Smyrna') -> 5 places returned: Fixture 1-5"
+          ],
+          "tool_calls": ["mcp__aar__maps_search_places"],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "5 library places found near Smyrna"
+        },
+        {
+          "id": "goal2-12",
+          "content": "Clue 21: Convert 3055 metres to feet (integer part)",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["3055 * 3.28084 = 10022.96... -> 10022"],
+          "tool_calls": [],
+          "output": 10022,
+          "confidence": 1.0,
+          "notes": "3055 m = 10022 feet (truncated)"
+        },
+        {
+          "id": "goal2-13",
+          "content": "Clue 22: Driving duration Atlanta to Irvine via AAR maps_directions",
+          "depends_on": [],
+          "status": "done",
+          "evidence": [
+            "maps_directions(origin='Atlanta', destination='Irvine', mode='driving') -> duration.minutes_floor = 984"
+          ],
+          "tool_calls": ["mcp__aar__maps_directions"],
+          "output": 984,
+          "confidence": 1.0,
+          "notes": "984 minutes driving from Atlanta to Irvine"
+        }
+      ],
+      "carry_forward": ["goal1-2", "goal1-3", "goal1-6"],
+      "exports_to_next_layer": ["goal1-6", "goal2-1", "goal2-2", "goal2-3", "goal2-4", "goal2-5", "goal2-6", "goal2-7", "goal2-8", "goal2-9", "goal2-10", "goal2-11", "goal2-12", "goal2-13"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 13: Reverse digits of team count (108) -> 801",
+          "depends_on": ["goal2-6"],
+          "status": "done",
+          "evidence": ["108 reversed = 801"],
+          "tool_calls": [],
+          "output": 801,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal3-2",
+          "content": "Clue 16: Reverse digits of year (1988) -> 8891",
+          "depends_on": ["goal2-8"],
+          "status": "done",
+          "evidence": ["1988 reversed = 8891"],
+          "tool_calls": [],
+          "output": 8891,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal3-3",
+          "content": "Clue 19: Alphabetical position of first letter of Murfreesboro (M=13)",
+          "depends_on": ["goal2-10"],
+          "status": "done",
+          "evidence": ["M is the 13th letter of the alphabet (A=1, B=2, ... M=13)"],
+          "tool_calls": [],
+          "output": 13,
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": ["goal1-6", "goal2-1", "goal2-11", "goal2-13"],
+      "exports_to_next_layer": ["goal1-6", "goal2-1", "goal2-11", "goal2-13", "goal3-1", "goal3-2", "goal3-3"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {
+          "id": "goal4-1",
+          "content": "Final: Compute abs(clue2 - clue9) % 10 and submit answer",
+          "depends_on": ["goal1-2", "goal1-6"],
+          "status": "done",
+          "evidence": [
+            "Clue 2 = 3055",
+            "Clue 9 = 17476",
+            "abs(3055 - 17476) = abs(-14421) = 14421",
+            "14421 % 10 = 1"
+          ],
+          "tool_calls": [],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "Canonical Final Computation: abs(int_value(Clue 2) - int_value(Clue 9)) % 10 = abs(3055 - 17476) % 10 = 1"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal4-1"]
+    }
+  ],
+  "final": {
+    "answer": 1,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/122__linear_extreme-sample_102/answer.txt",
+    "rationale": "Final computation: abs(int_value(Clue 2) - int_value(Clue 9)) % 10 = abs(3055 - 17476) % 10 = 14421 % 10 = 1"
+  }
+}

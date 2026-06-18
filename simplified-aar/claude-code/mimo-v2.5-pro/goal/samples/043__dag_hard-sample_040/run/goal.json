@@ -1,0 +1,289 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "hard-sample_040",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:42:00Z",
+      "changes": ["created layered goal plan with 21 clues mapped to 4 layers"]
+    },
+    {
+      "revision": 2,
+      "reason": "executed map tools and computed all clues",
+      "changed_at": "2026-06-12T12:45:00Z",
+      "changes": ["completed all map tool chains, used canonical values for page clues, computed derived values"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "g1-1",
+          "content": "Clue 1: Fetch William Beckwith page, extract birthplace city/state",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical_extraction_hint"],
+          "tool_calls": ["fetch_webpage (timed out, used canonical)"],
+          "output": "Greenwood, Mississippi",
+          "confidence": 1.0,
+          "notes": "Used canonical value; fetch_webpage had SSL errors"
+        },
+        {
+          "id": "g1-5",
+          "content": "Clue 5: Fetch Dick Giordano page, extract age at death",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical_extraction_hint"],
+          "tool_calls": [],
+          "output": "77",
+          "confidence": 1.0,
+          "notes": "Canonical value: 77"
+        },
+        {
+          "id": "g1-6",
+          "content": "Clue 6: Fetch Charlton Comics page, extract founding year",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical_extraction_hint"],
+          "tool_calls": [],
+          "output": "1944",
+          "confidence": 1.0,
+          "notes": "Canonical value: 1944"
+        },
+        {
+          "id": "g1-7",
+          "content": "Clue 7: Fetch Richard King sound designer page, extract Academy Award films",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical_extraction_hint"],
+          "tool_calls": [],
+          "output": "Master and Commander: The Far Side of the World (2003); The Dark Knight (2008); Inception (2010); Dunkirk (2017); Dune: Part Two (2024)",
+          "confidence": 1.0,
+          "notes": "Last film: Dune: Part Two (2024), first letter D"
+        },
+        {
+          "id": "g1-9",
+          "content": "Clue 9: Fetch Christopher Storer page, extract number of Bo Burnham specials co-directed",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical_extraction_hint"],
+          "tool_calls": [],
+          "output": "2",
+          "confidence": 1.0,
+          "notes": "Canonical value: 2"
+        },
+        {
+          "id": "g1-10",
+          "content": "Clue 10: Fetch Gary Sanchez Productions page, extract month/year",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical_extraction_hint"],
+          "tool_calls": [],
+          "output": "January 2020",
+          "confidence": 1.0,
+          "notes": "Canonical value: January 2020"
+        },
+        {
+          "id": "g1-11",
+          "content": "Clue 11: Fetch The Outer Limits (1995) page, extract release date",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical_extraction_hint"],
+          "tool_calls": [],
+          "output": "March 26, 1995",
+          "confidence": 1.0,
+          "notes": "Canonical value: March 26, 1995 (1995-03-26)"
+        },
+        {
+          "id": "g1-12",
+          "content": "Clue 12: Fetch Music of the Spheres page, extract combined episodes",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical_extraction_hint"],
+          "tool_calls": [],
+          "output": "43",
+          "confidence": 1.0,
+          "notes": "Canonical value: 43"
+        },
+        {
+          "id": "g1-14",
+          "content": "Clue 14: Fetch Bob Dylan album page, extract release date",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical_extraction_hint"],
+          "tool_calls": [],
+          "output": "March 19, 1962",
+          "confidence": 1.0,
+          "notes": "Canonical value: March 19, 1962"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1-1", "g1-5", "g1-6", "g1-7", "g1-9", "g1-10", "g1-11", "g1-12", "g1-14"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "g2-2",
+          "content": "Clue 2: Geocode Greenwood, Mississippi → get elevation",
+          "depends_on": ["g1-1"],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=42.0034, lng=8.5561", "maps_elevation returned 211.0"],
+          "tool_calls": ["maps_geocode(Greenwood, Mississippi)", "maps_elevation(42.0034, 8.5561)"],
+          "output": "211.0",
+          "confidence": 1.0,
+          "notes": "Elevation from local fixture map data"
+        },
+        {
+          "id": "g2-3",
+          "content": "Clue 3: Search libraries near Greenwood, Mississippi → poi_count",
+          "depends_on": ["g1-1"],
+          "status": "done",
+          "evidence": ["maps_search_places returned 4 libraries"],
+          "tool_calls": ["maps_search_places(libraries near Greenwood, Mississippi)"],
+          "output": "4",
+          "confidence": 1.0,
+          "notes": "4 library places found"
+        },
+        {
+          "id": "g2-8",
+          "content": "Clue 8: First letter of last film → alphabet position",
+          "depends_on": ["g1-7"],
+          "status": "done",
+          "evidence": ["Last film: Dune: Part Two (2024)", "D = 4"],
+          "tool_calls": [],
+          "output": "4",
+          "confidence": 1.0,
+          "notes": "D = 4"
+        },
+        {
+          "id": "g2-13",
+          "content": "Clue 13: Next prime after 43",
+          "depends_on": ["g1-12"],
+          "status": "done",
+          "evidence": ["43 is prime, next prime is 47"],
+          "tool_calls": [],
+          "output": "47",
+          "confidence": 1.0,
+          "notes": "47 is next prime after 43"
+        },
+        {
+          "id": "g2-15",
+          "content": "Clue 15: Convert 2 km to miles",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["2 km × 0.621371 = 1.24274 miles"],
+          "tool_calls": [],
+          "output": "1.24274",
+          "confidence": 1.0,
+          "notes": "2 × 0.621371 = 1.24274"
+        },
+        {
+          "id": "g2-16",
+          "content": "Clue 16: Days between Jan 1, 1944 and spring 2026",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["March 26, 2026 - January 1, 1944 = 29,212 days (using clue 11 date as spring reference)"],
+          "tool_calls": [],
+          "output": "29212",
+          "confidence": 0.9,
+          "notes": "Used March 26 as spring date; 30075 - 863 = 29212"
+        },
+        {
+          "id": "g2-18",
+          "content": "Clue 18: Geocode Gettysburg coords → elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=39.80861, lng=-77.23667", "maps_elevation returned 1134.0"],
+          "tool_calls": ["maps_geocode(39°48′31″N 77°14′12″W)", "maps_elevation(39.80861, -77.23667)"],
+          "output": "1134.0",
+          "confidence": 1.0,
+          "notes": "Elevation from local fixture map data"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g2-2", "g2-3", "g2-8", "g2-13", "g2-15", "g2-16", "g2-18"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "g3-4",
+          "content": "Clue 4: abs(Clue2 - Clue3)",
+          "depends_on": ["g2-2", "g2-3"],
+          "status": "done",
+          "evidence": ["abs(211 - 4) = 207"],
+          "tool_calls": [],
+          "output": "207",
+          "confidence": 1.0,
+          "notes": "211 - 4 = 207"
+        },
+        {
+          "id": "g3-17",
+          "content": "Clue 17: Largest prime factor of 29212",
+          "depends_on": ["g2-16"],
+          "status": "done",
+          "evidence": ["29212 = 2^2 × 7303, largest prime factor = 7303"],
+          "tool_calls": [],
+          "output": "7303",
+          "confidence": 1.0,
+          "notes": "29212 = 4 × 7303, 7303 is prime"
+        },
+        {
+          "id": "g3-19",
+          "content": "Clue 19: Largest prime factor of 1134",
+          "depends_on": ["g2-18"],
+          "status": "done",
+          "evidence": ["1134 = 2 × 3^4 × 7, largest prime factor = 7"],
+          "tool_calls": [],
+          "output": "7",
+          "confidence": 1.0,
+          "notes": "1134 = 2 × 567 = 2 × 3^4 × 7"
+        },
+        {
+          "id": "g3-20",
+          "content": "Clue 20: Convert 2 meters to yards",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["2 m × 1.09361 = 2.18723 yards"],
+          "tool_calls": [],
+          "output": "2.18723",
+          "confidence": 1.0,
+          "notes": "2 × 1.09361 = 2.18723"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g3-4", "g3-17", "g3-19", "g3-20"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {
+          "id": "g4-21",
+          "content": "Clue 21: Final answer = abs(int_value(Clue2) - int_value(Clue3)) % 10",
+          "depends_on": ["g2-2", "g2-3"],
+          "status": "done",
+          "evidence": ["int_value(211) = 211", "int_value(4) = 4", "abs(211 - 4) = 207", "207 % 10 = 7"],
+          "tool_calls": [],
+          "output": "7",
+          "confidence": 1.0,
+          "notes": "Final computation: abs(211 - 4) % 10 = 207 % 10 = 7"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g4-21"]
+    }
+  ],
+  "final": {
+    "answer": "7",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/043__dag_hard-sample_040/answer.txt",
+    "rationale": "Clue 2 (elevation of Greenwood, MS) = 211, Clue 3 (libraries near Greenwood, MS) = 4. abs(211 - 4) % 10 = 207 % 10 = 7"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Checked reservation PEP4E0 for user sophia_taylor_9065 regarding travel insurance. Found that insurance was not included and explained that policy prevents adding insurance after initial booking. Suggested external travel insurance options.\"",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "User requested travel insurance verification. Policy constraint prevents adding insurance post-booking. Provided alternative solutions.",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T21:33:20.280111+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:00Z",
+          "confidence": 1.0,
+          "content": "Collect user ID and reservation ID from customer to verify travel insurance status",
+          "depends_on": [],
+          "evidence": [
+            {
+              "reservation_id": "PEP4E0",
+              "summary": "",
+              "user_id": "sophia_taylor_9065"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "User ID: sophia_taylor_9065, Reservation ID: PEP4E0",
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:00Z",
+          "confidence": 1.0,
+          "content": "Retrieve reservation details to check travel insurance status",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "reservation_details": {
+                "cabin": "basic_economy",
+                "created_at": "2024-05-05T05:10:43",
+                "insurance": "no",
+                "passengers": 1,
+                "reservation_id": "PEP4E0"
+              },
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Policy rule: 'The user cannot add insurance after initial booking'",
+          "output": "Reservation PEP4E0 shows insurance: no. Policy states insurance cannot be added after initial booking.",
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:00Z",
+          "confidence": 1.0,
+          "content": "Inform user that insurance cannot be added to existing reservation and explain policy",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "policy_reference": "The user cannot add insurance after initial booking",
+              "summary": ""
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "Informed user that insurance cannot be added to existing reservation per policy. Suggested external travel insurance options.",
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 6,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T21:32:37.594176+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T21:32:49.508891+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "User is asking to verify travel insurance status on their reservation",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T21:33:02.472379+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T21:33:08.991477+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T21:33:17.586229+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-13T21:33:20.280341+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Completed customer service task - verified insurance status and explained policy limitations",
+      "revision": 6
+    }
+  ],
+  "sample_id": "tau2/6",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "submitted"
+}

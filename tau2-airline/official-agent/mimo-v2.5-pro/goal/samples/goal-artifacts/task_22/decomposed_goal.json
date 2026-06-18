@@ -1,0 +1,187 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "All changes have been successfully applied to your reservation FQ8APE:\\n1. Passenger updated from Ivan Garcia to Omar Rossi\\n2. Cabin upgraded from basic economy to economy\\n3. Added 3 checked bags (all free due to gold membership)\\nTotal additional charge of $209 was applied to gift_card_8190333.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Task completed successfully. All customer-requested modifications applied to reservation FQ8APE.",
+    "status": "submitted",
+    "submitted_at": "2026-06-16T01:47:46.719809+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Understand the customer request and policy constraints.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "content": "Customer wants to: 1) update passenger name to Omar Rossi, 2) upgrade seat to economy class, 3) add three checked bags for reservation FQ8APE",
+              "summary": "",
+              "type": "user_request"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "Customer confirmed reservation FQ8APE is correct and wants all three changes.",
+          "output": "Customer request understood: modify passenger, upgrade cabin to economy, add 3 checked bags for reservation FQ8APE (EWR to ORD on 2024-05-25).",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Use official tau2 tools or user interaction to resolve the request.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "parameters": {
+                "passengers": [
+                  {
+                    "dob": "1970-06-06",
+                    "first_name": "Omar",
+                    "last_name": "Rossi"
+                  }
+                ],
+                "reservation_id": "FQ8APE"
+              },
+              "result": "Passenger updated successfully",
+              "summary": "",
+              "tool": "update_reservation_passengers",
+              "type": "tool_call"
+            },
+            {
+              "parameters": {
+                "cabin": "economy",
+                "flights": [
+                  {
+                    "date": "2024-05-25",
+                    "flight_number": "HAT056"
+                  },
+                  {
+                    "date": "2024-05-25",
+                    "flight_number": "HAT138"
+                  }
+                ],
+                "payment_id": "gift_card_8190333",
+                "reservation_id": "FQ8APE"
+              },
+              "result": "Cabin upgraded to economy with $209 additional charge",
+              "summary": "",
+              "tool": "update_reservation_flights",
+              "type": "tool_call"
+            },
+            {
+              "parameters": {
+                "nonfree_baggages": 0,
+                "payment_id": "gift_card_8190333",
+                "reservation_id": "FQ8APE",
+                "total_baggages": 3
+              },
+              "result": "Baggage updated to 3 total bags (all free)",
+              "summary": "",
+              "tool": "update_reservation_baggages",
+              "type": "tool_call"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Customer confirmed with 'yes' before proceeding. Used gift_card_8190333 for cabin upgrade payment.",
+          "output": "All three modifications completed successfully via tau2 tools.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Provide the final customer-facing response or official tool action.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "content": "Confirm all changes to customer",
+              "summary": "",
+              "type": "final_response"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Task completed. Customer's reservation is now updated as requested.",
+          "output": "All changes have been successfully applied to your reservation FQ8APE:\n1. Passenger updated from Ivan Garcia to Omar Rossi\n2. Cabin upgraded from basic economy to economy\n3. Added 3 checked bags (all free due to gold membership)\nTotal additional charge of $209 was applied to gift_card_8190333.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 3,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-16T01:45:01.864711+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-16T01:47:41.608164+00:00",
+      "changes": [
+        "state set to submitted",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Customer requested modifications completed successfully",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-16T01:47:46.720017+00:00",
+      "changes": [
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 3
+    }
+  ],
+  "sample_id": "tau2/22",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "submitted"
+}

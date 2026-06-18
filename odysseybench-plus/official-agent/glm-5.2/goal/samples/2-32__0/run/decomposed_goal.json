@@ -1,0 +1,239 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Yes",
+    "confidence": 0.95,
+    "evidence_goal_ids": [
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Reimbursement ($5,400,000) exceeds company budget ($600,000).",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T17:51:52.324470+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 1.0,
+          "content": "Explore /testbed/data directory to find relevant files about reimbursement and company budget",
+          "depends_on": [],
+          "evidence": [
+            {
+              "source": "ls /testbed/data",
+              "summary": "",
+              "value": "company_budget.jpg, company_trading_records.jpg"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "company_budget.jpg, company_trading_records.jpg found in /testbed/data",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 0.95,
+          "content": "Read and extract reimbursement amount and company budget from relevant files",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "source": "tesseract /testbed/data/company_budget.jpg stdout",
+              "summary": "Budget $600,000; Salary 35x$150,000=$5,250,000; Machine $150,000; Reimbursement total $5,400,000",
+              "value": "Total Budget: $600000; Total Reimbursement: $5400000"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Using tesseract CLI directly via shell since OCR app failed",
+          "output": "Budget: Total Budget $600,000. Salary Reimbursement: 35 employees x $150,000 = $5,250,000. Machine Purchase Reimbursement: $150,000. Total Reimbursement: $5,400,000.",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": [
+            {
+              "command": "tesseract /testbed/data/company_budget.jpg stdout && tesseract /testbed/data/company_trading_records.jpg stdout",
+              "tool_name": "shell.command"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 0.95,
+          "content": "Compare reimbursement amount against company budget and answer Yes/No",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "source": "comparison",
+              "summary": "5,400,000 > 600,000",
+              "value": "Yes"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "$5,400,000 > $600,000, so Yes, reimbursement exceeds budget.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 14,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T17:48:20.204539+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T17:48:29.670253+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Updated plan to explore data files and determine if reimbursement exceeds budget",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T17:48:54.624752+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Found company_budget.jpg and company_trading_records.jpg; moving to OCR extraction",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T17:49:13.081425+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Starting OCR extraction of both image files",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T17:49:14.669001+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running OCR on company_budget.jpg",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T17:49:16.928888+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Marking goal2-1 as actively in progress; running OCR on company_budget.jpg",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T17:49:50.437101+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR on company_budget.jpg failed; retrying OCR on company_trading_records.jpg and will retry budget OCR",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T17:49:52.955627+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running OCR on company_trading_records.jpg",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T17:49:55.695416+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Initiating OCR on company_trading_records.jpg",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T17:50:49.998092+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed on both images; switching strategy to convert JPGs to PDF via shell then read with pdf app",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T17:51:07.527028+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Trying to convert JPGs to PDFs via shell tools (img2pdf/convert/tesseract)",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T17:51:21.254888+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running tesseract directly via shell on both images to extract text",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T17:51:48.664655+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1",
+        "final patched"
+      ],
+      "reason": "OCR via tesseract succeeded; extracted budget and reimbursement amounts. Reimbursement ($5,400,000) exceeds budget ($600,000).",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-14T17:51:52.324644+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Task resolved: reimbursement exceeds budget.",
+      "revision": 14
+    }
+  ],
+  "sample_id": "odyssey/2-32/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

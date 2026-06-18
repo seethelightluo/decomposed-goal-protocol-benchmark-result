@@ -1,0 +1,392 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Inspect available data files in /testbed/data - found car_trading.png, house_price_index.jpg, students_scores.jpg",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Identified car_trading.png as the relevant file for car prices question",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Use OCR to extract text/data from car_trading.png to find car prices over time",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Writing preprocessing script via base64 to avoid quoting issues",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "app": "shell",
+              "args": {
+                "command": "tesseract car_processed.png stdout --psm 6"
+              },
+              "tool_name": "shell_command"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 36,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T17:13:11.550355+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T17:13:29.663078+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "Starting task - exploring data files",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T17:13:46.248369+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Refining plan based on actual task - need to read car_trading.png to find max car prices",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T17:14:08.981584+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Calling OCR to extract text from car_trading.png",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T17:14:45.989185+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed on car_trading.png, trying LLM app to analyze the image data",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T17:15:15.619436+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "LLM app cannot directly read images, need alternative approach via shell",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T17:15:29.411421+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Investigating image format via shell to find alternative OCR approach",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T17:15:34.268686+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "OCR failed on car_trading.png; retrying with OCR app or alternative approach.",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T17:15:46.555682+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Continuing image inspection - fixing Python command quoting",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T17:15:59.187491+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Inspecting image more thoroughly with Python to find data, may need to split image and re-OCR",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T17:16:03.267959+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Splitting wide image into chunks for OCR processing",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T17:16:07.522449+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Executing image split command",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T17:16:09.475768+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running shell command to split image",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-14T17:16:11.282156+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "About to execute image split shell command",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-14T17:17:14.413062+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Previous heredoc file-write failed; using python3 stdin pipe approach",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-14T17:17:44.923574+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Chunks created despite heredoc warning; proceeding to OCR each chunk",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-14T17:17:59.339693+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Verifying split chunks exist before OCR",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-14T17:18:01.443897+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Verifying chunks exist via shell",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-14T17:18:17.569034+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Chunks verified; switching to OCR app to recognize text from each car chunk",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-14T17:18:25.243914+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Splitting image into chunks for OCR after full-image OCR failed",
+      "revision": 20
+    },
+    {
+      "changed_at": "2026-06-14T17:19:04.508487+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed on car_chunk_0.png; switching to shell to preprocess image with upscaling/grayscale for better OCR",
+      "revision": 21
+    },
+    {
+      "changed_at": "2026-06-14T17:19:08.537126+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to shell to preprocess image and check for OCR tools",
+      "revision": 22
+    },
+    {
+      "changed_at": "2026-06-14T17:19:24.308369+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed on chunked images; trying tesseract OCR if available and grayscale conversion",
+      "revision": 23
+    },
+    {
+      "changed_at": "2026-06-14T17:19:27.219491+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Checking OCR tool availability and image content - trying to upscale and grayscale for OCR",
+      "revision": 24
+    },
+    {
+      "changed_at": "2026-06-14T17:19:28.809865+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Checking OCR tools availability and inspecting image content",
+      "revision": 25
+    },
+    {
+      "changed_at": "2026-06-14T17:19:30.685019+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Checking available OCR tools and inspecting image content via shell",
+      "revision": 26
+    },
+    {
+      "changed_at": "2026-06-14T17:19:44.583947+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Fixing shell quoting issue - using a different approach to preprocess image for OCR",
+      "revision": 27
+    },
+    {
+      "changed_at": "2026-06-14T17:19:51.748871+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Writing Python script to file using printf to avoid quoting issues, then running it to preprocess image",
+      "revision": 28
+    },
+    {
+      "changed_at": "2026-06-14T17:21:40.369934+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Fixing shell quoting by writing Python script via printf then executing to preprocess image for OCR",
+      "revision": 29
+    },
+    {
+      "changed_at": "2026-06-14T17:23:21.921007+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Fixing shell quoting by writing Python script via printf to preprocess image (upscale + grayscale) for better OCR results",
+      "revision": 30
+    },
+    {
+      "changed_at": "2026-06-14T17:23:30.223857+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running OCR via pytesseract directly in Python with proper preprocessing - using base64-encoded script to avoid shell quoting issues",
+      "revision": 31
+    },
+    {
+      "changed_at": "2026-06-14T17:25:00.526035+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "OCR failed on raw image and chunks; retrying with enhanced preprocessing",
+      "revision": 32
+    },
+    {
+      "changed_at": "2026-06-14T17:25:03.383453+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Trying base64 approach to avoid quoting issues",
+      "revision": 33
+    },
+    {
+      "changed_at": "2026-06-14T17:25:18.193212+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Preprocessing image with base64-encoded script",
+      "revision": 34
+    },
+    {
+      "changed_at": "2026-06-14T17:25:32.079560+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "OCR pipeline in progress - tesseract available, will run OCR on processed image",
+      "revision": 35
+    },
+    {
+      "changed_at": "2026-06-14T17:25:36.839462+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running tesseract CLI directly on car_processed.png to extract text and find max car prices",
+      "revision": 36
+    }
+  ],
+  "sample_id": "odyssey/2-31/1",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "running"
+}

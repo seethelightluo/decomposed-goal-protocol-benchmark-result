@@ -1,0 +1,198 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Successfully cancelled reservation Z7GOZK for user olivia_gonzalez_2305 due to health reasons. Full refund of $169 processed back to gift_card_2200803. Cancellation was allowed because user had travel insurance covering health reasons.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "User initially wanted to modify return flight but reservation was basic economy (non-modifiable). User then chose to cancel using travel insurance for health reasons. Full refund processed successfully.",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T22:02:09.478226+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:00Z",
+          "confidence": 1.0,
+          "content": "Identify user's Texas reservation and understand modification request",
+          "depends_on": [],
+          "evidence": [
+            {
+              "output": "Found 3 reservations: Z7GOZK, K67C4W, THY2DG",
+              "summary": "",
+              "tool": "get_user_details"
+            },
+            {
+              "output": "Z7GOZK is EWR-IAH round trip (Texas), basic economy, travel insurance",
+              "summary": "",
+              "tool": "get_reservation_details"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Texas trip identified as Z7GOZK",
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "result": "success",
+              "tool_name": "get_user_details"
+            },
+            {
+              "result": "success",
+              "tool_name": "get_reservation_details"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [
+        "goal1-1"
+      ],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:01:00Z",
+          "confidence": 1.0,
+          "content": "Check if flight modification is allowed per policy - Basic economy flights cannot be modified",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "policy": "Basic economy flights cannot be modified",
+              "summary": "Policy restriction"
+            },
+            {
+              "reservation": "Z7GOZK is basic economy class",
+              "summary": "User's Texas reservation is basic economy"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "User wants to change return flight but reservation is basic economy",
+          "output": "Modification not allowed - basic economy restriction",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:02:00Z",
+          "confidence": 1.0,
+          "content": "Handle cancellation request with travel insurance for health reasons",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "output": "Reservation Z7GOZK successfully cancelled",
+              "summary": "Cancellation completed with full refund",
+              "tool": "cancel_reservation"
+            },
+            {
+              "payment_history": "Original charge $169, refund processed -$169 to gift_card_2200803",
+              "summary": "Full refund processed"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Need to inform user about basic economy restriction and offer alternatives",
+          "output": "Cancellation successful with full refund",
+          "started_at": "2024-05-15T15:01:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "result": "success",
+              "tool_name": "cancel_reservation"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 6,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T22:00:45.422665+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T22:01:23.500876+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated layer 1 exports_to_next_layer",
+        "updated layer 2 carry_forward"
+      ],
+      "reason": "Found Texas reservation Z7GOZK, identified as basic economy which has modification restrictions",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T22:01:37.410723+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Determined that basic economy flights cannot be modified per policy",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T22:01:51.269378+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "User confirmed they want to cancel with travel insurance for health reasons",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T22:02:05.821994+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Cancellation completed successfully with full refund processed",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-13T22:02:09.478446+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Customer service task completed - reservation cancelled with full refund",
+      "revision": 6
+    }
+  ],
+  "sample_id": "tau2/19",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "submitted"
+}

@@ -1,0 +1,255 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T21:13:46.664267+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1",
+        "goal1-2"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Identify the Excel spreadsheet containing project tasks in /testbed/data.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "task.xlsx found in /testbed/data",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "action": "command",
+              "app": "shell",
+              "command": "ls -la /testbed/data",
+              "tool_name": "command"
+            }
+          ]
+        },
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Confirm the output filename task.pdf and email recipient (Alice, mailbox owner).",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-2",
+          "notes": "",
+          "output": "Output: task.pdf; recipient: Alice",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Convert the Excel spreadsheet to task.pdf in /testbed/data using the pdf or excel app.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Converting task.xlsx to task.pdf",
+          "output": "task.pdf created at /testbed/data/task.pdf",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "action": "convert_to_pdf",
+              "app": "excel",
+              "excel_file_path": "/testbed/data/task.xlsx",
+              "pdf_file_path": "/testbed/data/task.pdf",
+              "tool_name": "convert_to_pdf"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Read the PDF contents and email Alice with those contents for review.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "pdf_content": "Tasks\nNo Start End Task\n1 10/7/2021 10/8/2021 Activity 1\n2 10/9/2021 10/9/2021 Activity 2\n3 10/8/2021 10/13/2021 Activity 3\n4 10/9/2021 10/16/2021 Activity 4\n5 10/16/2021 10/26/2021 Activity 5\n6 10/20/2021 11/19/2021 Activity 6\n7 10/23/2021 11/7/2021 Activity 7\n8 11/2/2021 11/7/2021 Activity 8\n9 11/11/2021 11/13/2021 Activity 9\n10 11/17/2021 12/17/2021 Activity 10\n11 11/19/2021 12/12/2021 Activity 11\n12 11/27/2021 12/2/2021 Activity 12",
+              "summary": ""
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "PDF contents read; now sending email to Alice",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "action": "send_email",
+              "app": "email",
+              "content": "Tasks\nNo Start End Task\n1 10/7/2021 10/8/2021 Activity 1\n2 10/9/2021 10/9/2021 Activity 2\n3 10/8/2021 10/13/2021 Activity 3\n4 10/9/2021 10/16/2021 Activity 4\n5 10/16/2021 10/26/2021 Activity 5\n6 10/20/2021 11/19/2021 Activity 6\n7 10/23/2021 11/7/2021 Activity 7\n8 11/2/2021 11/7/2021 Activity 8\n9 11/11/2021 11/13/2021 Activity 9\n10 11/17/2021 12/17/2021 Activity 10\n11 11/19/2021 12/12/2021 Activity 11\n12 11/27/2021 12/2/2021 Activity 12",
+              "recipient": "Alice",
+              "sender": "Alice",
+              "subject": "Project Tasks for Review",
+              "tool_name": "send_email"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 13,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T21:10:50.711100+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T21:11:06.551088+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1",
+        "added goal1-2",
+        "updated layer 1 carry_forward",
+        "updated layer 1 exports_to_next_layer",
+        "updated layer 2 carry_forward",
+        "updated layer 2 exports_to_next_layer",
+        "updated layer 3 carry_forward",
+        "updated layer 3 exports_to_next_layer"
+      ],
+      "reason": "Refined plan for Excel to PDF conversion and email task",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T21:11:15.410648+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Starting file exploration",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T21:11:19.687936+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Running ls to find Excel file",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T21:11:21.487821+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "About to execute ls command",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T21:11:56.589045+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal1-2"
+      ],
+      "reason": "Marked file identification goals as done; proceeding to read Excel",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T21:12:00.824200+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Starting Excel to PDF conversion",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T21:12:23.454553+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Executing Excel to PDF conversion",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T21:12:29.598030+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "PDF conversion completed; proceeding to read PDF and email Alice",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T21:12:32.056825+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Marked PDF conversion done; starting PDF read and email",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T21:13:07.078622+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "PDF contents captured; switching to email app to send to Alice",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T21:13:29.526354+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Sending email to Alice with PDF contents for review",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T21:13:46.664508+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Excel converted to task.pdf and emailed Alice with PDF contents",
+      "revision": 13
+    }
+  ],
+  "sample_id": "odyssey/3-1/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

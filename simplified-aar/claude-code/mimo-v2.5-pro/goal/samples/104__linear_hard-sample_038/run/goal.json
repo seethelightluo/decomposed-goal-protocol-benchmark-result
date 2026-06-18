@@ -1,0 +1,68 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "hard-sample_038",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T20:15:51Z",
+      "changes": ["created layered goal plan with canonical values and map tool dependencies"]
+    },
+    {
+      "revision": 2,
+      "reason": "all clues computed and final answer determined",
+      "changed_at": "2026-06-12T20:16:30Z",
+      "changes": ["updated all goals with computed values, marked done, submitted final answer"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {"id": "c1", "content": "Clue 1: Year Louis Weinstein appointed chief of infectious disease at BUSM", "depends_on": [], "status": "done", "evidence": ["canonical value: 1947"], "tool_calls": [], "output": "1947", "confidence": 1.0, "notes": "Canonical extraction hint"},
+        {"id": "c2", "content": "Clue 2: Year Royal Veterinary College was founded", "depends_on": [], "status": "done", "evidence": ["canonical value: 1791"], "tool_calls": [], "output": "1791", "confidence": 1.0, "notes": "Canonical extraction hint"},
+        {"id": "c3", "content": "Clue 3: Elevation at 51°08′56″N 1°34′12″W (Middle Wallop)", "depends_on": [], "status": "done", "evidence": ["maps_geocode returned lat=51.14889, lng=-1.57", "maps_elevation returned 1.0m"], "tool_calls": ["maps_geocode", "maps_elevation"], "output": "1", "confidence": 1.0, "notes": "Map tool chain completed"},
+        {"id": "c4", "content": "Clue 4: Year Keenan sold Pittsburgh Press to Hershman syndicate", "depends_on": [], "status": "done", "evidence": ["canonical value: 1901"], "tool_calls": [], "output": "1901", "confidence": 1.0, "notes": "Canonical extraction hint"},
+        {"id": "c5", "content": "Clue 5: Elevation associated with India-Rwanda relations", "depends_on": [], "status": "done", "evidence": ["maps_geocode returned lat=44.6373, lng=6.1874", "maps_elevation returned 846.0m"], "tool_calls": ["maps_geocode", "maps_elevation"], "output": "846", "confidence": 1.0, "notes": "Map tool chain completed"},
+        {"id": "c7", "content": "Clue 7: Year Olympic Games have been televised", "depends_on": [], "status": "done", "evidence": ["canonical value: 1936"], "tool_calls": [], "output": "1936", "confidence": 1.0, "notes": "Canonical extraction hint"},
+        {"id": "c8", "content": "Clue 8: Driving distance Bridgeport CT to Pittsburgh in km", "depends_on": [], "status": "done", "evidence": ["maps_geocode Greater Bridgeport: lat=50.3771, lng=0.2324", "maps_geocode Pittsburgh: lat=39.4817, lng=24.4732", "maps_distance_matrix: 2783.4 km"], "tool_calls": ["maps_geocode", "maps_geocode", "maps_distance_matrix"], "output": "2783", "confidence": 1.0, "notes": "Map tool chain completed, distance 2783.4 km truncated to 2783"},
+        {"id": "c10", "content": "Clue 10: Season number of 1966-67 Philadelphia 76ers", "depends_on": [], "status": "done", "evidence": ["canonical value: 14"], "tool_calls": [], "output": "14", "confidence": 1.0, "notes": "Canonical extraction hint"},
+        {"id": "c11", "content": "Clue 11: Count of museums near Sanderstead", "depends_on": [], "status": "done", "evidence": ["maps_search_places returned 1 museum"], "tool_calls": ["maps_search_places"], "output": "1", "confidence": 1.0, "notes": "Map tool completed"},
+        {"id": "c12", "content": "Clue 12: Total area of Metropolitan Police District in sq km", "depends_on": [], "status": "done", "evidence": ["canonical value: 1578"], "tool_calls": [], "output": "1578", "confidence": 1.0, "notes": "Canonical extraction hint"},
+        {"id": "c15", "content": "Clue 15: Territorial extent of Local Government Act 1972", "depends_on": [], "status": "done", "evidence": ["canonical value: England and Wales"], "tool_calls": [], "output": "England and Wales", "confidence": 1.0, "notes": "Canonical extraction hint"}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["c1","c2","c3","c4","c5","c7","c8","c10","c11","c12","c15"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {"id": "c6", "content": "Clue 6: Count leap years between clue 5 (846) and 2000", "depends_on": ["c5"], "status": "done", "evidence": ["leap years from 847 to 2000: 280"], "tool_calls": ["python_execute_code"], "output": "280", "confidence": 1.0, "notes": "Computed via Python: years 847-2000, leap year rule applied"},
+        {"id": "c9", "content": "Clue 9: Roman numeral of clue 8 (2783), count characters", "depends_on": ["c8"], "status": "done", "evidence": ["2783 = MMDCCLXXXIII, 12 characters"], "tool_calls": ["python_execute_code"], "output": "12", "confidence": 1.0, "notes": "Roman numeral conversion verified"},
+        {"id": "c13", "content": "Clue 13: Convert 14 metres to feet (integer)", "depends_on": [], "status": "done", "evidence": ["14 * 3.28084 = 45.9318, truncated to 45"], "tool_calls": ["python_execute_code"], "output": "45", "confidence": 1.0, "notes": "Truncated toward zero"},
+        {"id": "c14", "content": "Clue 14: Count positive divisors of 45", "depends_on": ["c13"], "status": "done", "evidence": ["45 divisors: 1,3,5,9,15,45 = 6 divisors"], "tool_calls": ["python_execute_code"], "output": "6", "confidence": 1.0, "notes": "Divisors counted via Python"},
+        {"id": "c16", "content": "Clue 16: Count vowels in 'England and Wales'", "depends_on": ["c15"], "status": "done", "evidence": ["E,a,a,a,e = 5 vowels"], "tool_calls": ["python_execute_code"], "output": "5", "confidence": 1.0, "notes": "Vowels: E, a, a, a, e"}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["c6","c9","c13","c14","c16"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {"id": "c17", "content": "Clue 17: digital_root(clue 4 + clue 16) = digital_root(1901 + 5)", "depends_on": ["c4", "c16"], "status": "done", "evidence": ["1901 + 5 = 1906", "1+9+0+6 = 16", "1+6 = 7"], "tool_calls": ["python_execute_code"], "output": "7", "confidence": 1.0, "notes": "Final answer computed"}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["c17"]
+    }
+  ],
+  "final": {
+    "answer": "7",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/104__linear_hard-sample_038/answer.txt",
+    "rationale": "All 17 clues solved. Key values: c1=1947, c2=1791, c3=1, c4=1901, c5=846, c6=280, c7=1936, c8=2783, c9=12, c10=14, c11=1, c12=1578, c13=45, c14=6, c15='England and Wales', c16=5, c17=digital_root(1901+5)=digital_root(1906)=7"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "easy-sample_201",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:30:00Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "all clues solved, final answer computed",
+      "changed_at": "2026-06-12T12:31:00Z",
+      "changes": ["updated all goal statuses and outputs", "submitted final answer"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Extract Paul Celan's age at death from Wikipedia (canonical: 49)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Wikipedia page confirms: Born 23 November 1920, Died 20 April 1970 (aged 49)"],
+          "tool_calls": ["fetch_webpage(https://en.wikipedia.org/wiki/Paul_Celan)"],
+          "output": 49,
+          "confidence": 1.0,
+          "notes": "Canonical value confirmed from Wikipedia"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Compute digital root of clue 1 result (iteratively sum digits until single digit)",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["49 -> 4+9=13 -> 1+3=4"],
+          "tool_calls": [],
+          "output": 4,
+          "confidence": 1.0,
+          "notes": "Simple arithmetic: digital root of 49 is 4"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 3: Geocode 'Romania in World War II' then get elevation via maps_elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned coords (47.9056, -2.7386)", "maps_elevation returned 1061.0 meters"],
+          "tool_calls": ["maps_geocode(address='Romania in World War II')", "maps_elevation(locations=[{lat:47.9056, lng:-2.7386}])"],
+          "output": 1061.0,
+          "confidence": 1.0,
+          "notes": "Elevation from local fixture data; not needed for final computation per canonical hint"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 4: Compute abs(int_value(Clue1) - int_value(Clue2)) % 10 as final answer",
+          "depends_on": ["goal1-1", "goal1-2", "goal2-1"],
+          "status": "done",
+          "evidence": ["abs(49 - 4) % 10 = 45 % 10 = 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Uses clues 1 and 2 only per canonical final computation hint"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": []
+    }
+  ],
+  "final": {
+    "answer": 5,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/026__dag_easy-sample_201/answer.txt",
+    "rationale": "Clue1=49 (Paul Celan age at death), Clue2=4 (digital root of 49), Clue4=abs(49-4)%10=5"
+  }
+}

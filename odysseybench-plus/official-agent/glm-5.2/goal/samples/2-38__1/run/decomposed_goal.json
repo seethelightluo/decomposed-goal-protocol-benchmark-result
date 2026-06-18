@@ -1,0 +1,185 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal2-1"
+    ],
+    "notes": "Email sent to Bob with party details (Host: Jane Doe, Date: August 20, 2024, Time: 8:00 PM onwards, Venue: Doe Mansion, Address: 456 Oak Avenue, Townsville).",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T19:21:40.314618+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 0.0,
+          "content": "Understand task: Send party.eml content to Bob to notify him about Jane Doe's party",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Task understood: send party.eml content to Bob",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 1.0,
+          "content": "Use official OdysseyBench app actions to complete the task.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "content": "Successfully sent email to Bob.",
+              "source": "email.send_email",
+              "summary": "Subject: You're Invited to Jane Doe's Party!"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Read party.pdf. Party details: Host Jane Doe, Date Aug 20 2024, Time 8PM onwards, Venue Doe Mansion, 456 Oak Avenue, Townsville. Now switching to email app to send notification to Bob.",
+          "output": "Email sent to Bob successfully.",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 1.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "Task complete.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 10,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T19:19:42.787254+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T19:19:52.424338+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "Updated task understanding",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T19:20:02.386705+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Marked task understanding goal as done",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T19:20:04.902968+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Starting task execution",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T19:20:15.222773+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Listing /testbed/data to locate party.eml",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T19:20:37.084103+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Located data files: notification.docx and party.pdf. Will read party.pdf for party details to compose party.eml email to Bob.",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T19:21:12.617401+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Captured party details from party.pdf, proceeding to send email",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T19:21:22.266085+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Party details gathered from party.pdf; proceeding to send notification email to Bob",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T19:21:38.434989+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Email notification successfully sent to Bob with party details from party.pdf (hosted by Jane Doe).",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T19:21:40.314826+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Email notification successfully sent to Bob with party details from party.pdf (hosted by Jane Doe).",
+      "revision": 10
+    }
+  ],
+  "sample_id": "odyssey/2-38/1",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

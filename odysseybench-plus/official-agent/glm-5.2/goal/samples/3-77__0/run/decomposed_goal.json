@@ -1,0 +1,607 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Find the house price index image under /testbed/data",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "/testbed/data/house_price_index.jpg",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Crop image into regions (title, x-axis labels, y-axis labels, plot area) and OCR each to extract year labels and index values",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Created targeted crops (title.png, yaxis_labels.png, xaxis_labels.png, plot_data.png). Data line traced at x=515-554, y=1493-2599. Will OCR the targeted crops next.",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "result": "Running",
+              "tool_name": "shell.command"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Analyze the trend and predict the 2030 house price index value",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal4-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Write the prediction to prediction.docx with required format",
+          "depends_on": [
+            "goal3-1"
+          ],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    }
+  ],
+  "metadata": {
+    "task": "Predict house price index in 2030 based on image, write to prediction.docx"
+  },
+  "revision": 59,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-15T18:20:53.152931+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-15T18:21:08.183403+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1",
+        "added goal4-1",
+        "updated layer 1 exports_to_next_layer",
+        "updated layer 2 exports_to_next_layer",
+        "updated layer 3 exports_to_next_layer",
+        "updated layer 4 exports_to_next_layer"
+      ],
+      "reason": "Refined plan to specific task steps",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-15T18:21:14.400068+00:00",
+      "changes": [
+        "state set to planning",
+        "metadata patched"
+      ],
+      "reason": "Initial plan: find house price index image, analyze it, predict 2030 value, write to prediction.docx",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-15T18:21:15.818822+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "Starting: locate house price index image",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-15T18:21:31.753184+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Found the house price index image",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-15T18:21:33.320180+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Starting OCR of house price index image",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-15T18:21:53.069595+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running OCR to extract data from the image",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-15T18:22:31.828833+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed to recognize the image; switching to LLM app to analyze the house price index image",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-15T18:23:11.895014+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "LLM complete_text only accepts text prompts, cannot process image. Switching to shell to preprocess image (upscale/grayscale) before retrying OCR.",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-15T18:23:14.219499+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to shell to preprocess image for better OCR results.",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-15T18:23:28.932655+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Checking available tools for image preprocessing",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-15T18:23:30.873992+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Checking Python and image library availability",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-15T18:23:32.374434+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Checking Python availability",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-15T18:23:44.531299+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Recording previous shell error; retrying image inspection with corrected command",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-15T18:24:51.380647+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Image is 3311x3689. Will crop into regions (axes, title, plot) and OCR each region to extract data points",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-15T18:24:54.404186+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Writing Python script to file to avoid quoting issues; will preprocess image (grayscale, crop into regions) for OCR",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-15T18:24:57.956198+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Creating preprocessing script to crop image into quadrants for OCR analysis",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-15T18:25:02.256270+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Executing image preprocessing - cropping into quadrants and converting to grayscale",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-15T18:25:08.521913+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Created crop script; running to split image into 4 quadrants in grayscale",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-15T18:25:15.364405+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Image cropped into 4 quadrants for OCR; proceeding to recognize text in each region",
+      "revision": 20
+    },
+    {
+      "changed_at": "2026-06-15T18:25:20.932183+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Quadrant crops too large for OCR; creating targeted region crops (title, y-axis, x-axis) at higher resolution",
+      "revision": 21
+    },
+    {
+      "changed_at": "2026-06-15T18:25:24.826610+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Creating targeted region crops (title strip, x-axis bottom strip, y-axis left strip) for OCR",
+      "revision": 22
+    },
+    {
+      "changed_at": "2026-06-15T18:25:28.350060+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Writing script to crop targeted regions and analyze image colors/structure programmatically",
+      "revision": 23
+    },
+    {
+      "changed_at": "2026-06-15T18:25:30.761647+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Creating targeted crop script for title/x-axis/y-axis strips",
+      "revision": 24
+    },
+    {
+      "changed_at": "2026-06-15T18:25:32.308391+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "About to execute targeted crop script",
+      "revision": 25
+    },
+    {
+      "changed_at": "2026-06-15T18:26:12.853083+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed on full image; switching strategy to OCR on small crops + pixel analysis of plot area",
+      "revision": 26
+    },
+    {
+      "changed_at": "2026-06-15T18:26:15.372972+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Trying OCR on small crops before pixel analysis",
+      "revision": 27
+    },
+    {
+      "changed_at": "2026-06-15T18:26:17.598918+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to OCR to test small crops",
+      "revision": 28
+    },
+    {
+      "changed_at": "2026-06-15T18:26:25.818285+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Doing deeper pixel analysis to find data line and map to axes",
+      "revision": 29
+    },
+    {
+      "changed_at": "2026-06-15T18:26:29.402712+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Writing deep pixel analysis script",
+      "revision": 30
+    },
+    {
+      "changed_at": "2026-06-15T18:28:08.700820+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Identified two content bands; cropping each tightly for OCR",
+      "revision": 31
+    },
+    {
+      "changed_at": "2026-06-15T18:29:05.632801+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Cropped 3 content bands; switching to OCR each band to extract text labels",
+      "revision": 32
+    },
+    {
+      "changed_at": "2026-06-15T18:29:07.616304+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Switching to OCR to recognize text in tightly cropped bands",
+      "revision": 33
+    },
+    {
+      "changed_at": "2026-06-15T18:30:31.894799+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed on band_2 too. Switching to shell to do thorough pixel analysis: trace the data curve, locate axis labels, and extract data points directly. Will also try preprocessed/thresholded OCR on band crops.",
+      "revision": 34
+    },
+    {
+      "changed_at": "2026-06-15T18:30:45.173391+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to shell for detailed pixel analysis to understand chart orientation and extract data.",
+      "revision": 35
+    },
+    {
+      "changed_at": "2026-06-15T18:31:34.461820+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Pivoting to pixel-analysis + preprocessed-OCR strategy after OCR failures",
+      "revision": 36
+    },
+    {
+      "changed_at": "2026-06-15T18:31:50.492820+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Executing comprehensive analysis script",
+      "revision": 37
+    },
+    {
+      "changed_at": "2026-06-15T18:32:04.020521+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Logging script creation",
+      "revision": 38
+    },
+    {
+      "changed_at": "2026-06-15T18:32:14.808616+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running analysis",
+      "revision": 39
+    },
+    {
+      "changed_at": "2026-06-15T18:34:23.005448+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Continuing analysis: tracing data line and cropping axes for OCR",
+      "revision": 40
+    },
+    {
+      "changed_at": "2026-06-15T18:34:35.919500+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Tracing data line and axis labels",
+      "revision": 41
+    },
+    {
+      "changed_at": "2026-06-15T18:34:57.646972+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Writing comprehensive line tracing + axis OCR script",
+      "revision": 42
+    },
+    {
+      "changed_at": "2026-06-15T18:35:00.905294+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Executing line tracing script",
+      "revision": 43
+    },
+    {
+      "changed_at": "2026-06-15T18:35:30.067545+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Resuming after malformed action; running comprehensive line tracing and axis extraction script",
+      "revision": 44
+    },
+    {
+      "changed_at": "2026-06-15T18:35:39.690089+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Executing comprehensive trace + OCR script",
+      "revision": 45
+    },
+    {
+      "changed_at": "2026-06-15T18:36:07.056620+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running comprehensive structure analysis script",
+      "revision": 46
+    },
+    {
+      "changed_at": "2026-06-15T18:36:09.104429+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running comprehensive analysis script",
+      "revision": 47
+    },
+    {
+      "changed_at": "2026-06-15T18:36:12.288722+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running trace script",
+      "revision": 48
+    },
+    {
+      "changed_at": "2026-06-15T18:37:38.720926+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Comprehensive pixel analysis: trace data line, detect axis frame, locate tick marks for calibration",
+      "revision": 49
+    },
+    {
+      "changed_at": "2026-06-15T18:37:43.408438+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running trace + OCR script",
+      "revision": 50
+    },
+    {
+      "changed_at": "2026-06-15T18:37:58.256288+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running trace script to extract data points and trend",
+      "revision": 51
+    },
+    {
+      "changed_at": "2026-06-15T18:38:04.335408+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Executing comprehensive trace script to map data line to data values",
+      "revision": 52
+    },
+    {
+      "changed_at": "2026-06-15T18:39:22.730767+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Continuing detailed chart structure analysis",
+      "revision": 53
+    },
+    {
+      "changed_at": "2026-06-15T18:39:46.966109+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running comprehensive analysis to extract chart data",
+      "revision": 54
+    },
+    {
+      "changed_at": "2026-06-15T18:39:57.972421+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Executing trace v2 script",
+      "revision": 55
+    },
+    {
+      "changed_at": "2026-06-15T18:40:01.863806+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running trace v2",
+      "revision": 56
+    },
+    {
+      "changed_at": "2026-06-15T18:41:04.085855+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Trace v2 complete; axis crops saved. Trying OCR on targeted crops next.",
+      "revision": 57
+    },
+    {
+      "changed_at": "2026-06-15T18:41:32.508045+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Switching to OCR to try title.png crop",
+      "revision": 58
+    },
+    {
+      "changed_at": "2026-06-15T18:41:44.859200+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Switching to OCR app to recognize title.png",
+      "revision": 59
+    }
+  ],
+  "sample_id": "odyssey/3-77/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "running"
+}

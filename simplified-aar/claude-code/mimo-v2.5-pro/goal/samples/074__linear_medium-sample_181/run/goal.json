@@ -1,0 +1,150 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_181",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T19:29:35Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "all clues resolved, final answer computed",
+      "changed_at": "2026-06-12T19:30:00Z",
+      "changes": ["completed all goals, computed final answer as 5"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Extract Nasdaq founding year",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction value: 8"],
+          "tool_calls": [],
+          "output": 8,
+          "confidence": 1.0,
+          "notes": "Used canonical value from instruction"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 3: Extract Bell Labs license fee",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction value: 25000"],
+          "tool_calls": [],
+          "output": 25000,
+          "confidence": 1.0,
+          "notes": "Used canonical value; not needed for final computation"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 4: Geocode 'Chinese yuan' then get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode('Chinese yuan') → lat:47.0023, lng:9.0571", "maps_elevation → 672.0 meters"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 672,
+          "confidence": 1.0,
+          "notes": "Map clue executed via AAR tools"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 5: Extract Yale University establishment year",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction value: 9"],
+          "tool_calls": [],
+          "output": 9,
+          "confidence": 1.0,
+          "notes": "Used canonical value from instruction"
+        },
+        {
+          "id": "goal1-5",
+          "content": "Clue 6: Search temples near 40.715622 and count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places('temples near 40.715622') → 2 results"],
+          "tool_calls": ["maps_search_places"],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "Not used in final computation"
+        },
+        {
+          "id": "goal1-6",
+          "content": "Clue 7: Count languages on Market economy page",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction value: 72"],
+          "tool_calls": [],
+          "output": 72,
+          "confidence": 1.0,
+          "notes": "Used canonical value from instruction"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5", "goal1-6"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 2: Sum digits of clue 1 year",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["Clue 1 = 8, digit sum = 8"],
+          "tool_calls": [],
+          "output": 8,
+          "confidence": 1.0,
+          "notes": "Single digit, sum is itself. Not used in final."
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 8: Reverse digits of clue 7",
+          "depends_on": ["goal1-6"],
+          "status": "done",
+          "evidence": ["Clue 7 = 72, reversed = 27"],
+          "tool_calls": [],
+          "output": 27,
+          "confidence": 1.0,
+          "notes": "Used in final computation"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-3", "goal1-4", "goal2-2"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 9: Compute digital_root(clue1 + clue4 + clue5 + clue8)",
+          "depends_on": ["goal1-1", "goal1-3", "goal1-4", "goal2-2"],
+          "status": "done",
+          "evidence": ["8 + 672 + 9 + 27 = 716", "digital_root(716) = 7+1+6 = 14 → 1+4 = 5"],
+          "tool_calls": ["python_execute_code"],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Final answer is 5"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": 5,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/074__linear_medium-sample_181/answer.txt",
+    "rationale": "digital_root(8 + 672 + 9 + 27) = digital_root(716) = 5"
+  }
+}

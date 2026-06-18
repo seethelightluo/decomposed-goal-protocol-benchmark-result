@@ -1,0 +1,165 @@
+[
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "ls -la /testbed/data"
+      }
+    },
+    "total 76\ndrwxrwxr-x 2 ubuntu ubuntu  4096 Jun 13 03:05 .\ndrwxrwxr-x 5 ubuntu ubuntu  4096 Jun 13 18:56 ..\n-rw-rw-r-- 1 ubuntu ubuntu 69044 Jun 13 03:05 company_budget.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/company_budget.jpg"
+      }
+    },
+    "Failed to recognize text from /testbed/data/company_budget.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "file /testbed/data/company_budget.jpg"
+      }
+    },
+    "/bin/bash: line 1: file: command not found"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "head -c 16 /testbed/data/company_budget.jpg | xxd"
+      }
+    },
+    "00000000: 8950 4e47 0d0a 1a0a 0000 000d 4948 4452  .PNG........IHDR"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cp /testbed/data/company_budget.jpg /testbed/data/company_budget.png && ls -la /testbed/data"
+      }
+    },
+    "total 144\ndrwxrwxr-x 2 ubuntu ubuntu  4096 Jun 14 03:56 .\ndrwxrwxr-x 5 ubuntu ubuntu  4096 Jun 13 18:56 ..\n-rw-rw-r-- 1 ubuntu ubuntu 69044 Jun 13 03:05 company_budget.jpg\n-rw-r--r-- 1 root   root   69044 Jun 14 03:56 company_budget.png"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/company_budget.png"
+      }
+    },
+    "Failed to recognize text from /testbed/data/company_budget.png"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "ls /usr/bin/ | grep -iE 'convert|identify|magick|tesseract|python' | head -20"
+      }
+    },
+    "convert\nconvert-im7\nconvert-im7.q16\nidentify\nidentify-im7\nidentify-im7.q16\nmagick\nmagick-im7\nmagick-im7.q16\nmagick-script\nmagick-script-im7\nmagick-script-im7.q16\npython3\npython3-config\npython3.14\npython3.14-config\ntesseract\nx86_64-linux-gnu-python3-config\nx86_64-linux-gnu-python3.14-config"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "tesseract /testbed/data/company_budget.png /testbed/data/company_budget_output 2>&1 && cat /testbed/data/company_budget_output.txt"
+      }
+    },
+    "Company Reimbursement\nSalary Reimbursement\nemployee: 35, salary for each: $150000\n\nMachine Purchase Reimbursement\nAmount: $150000\n\nBudget for the Year\nTotal Budget: $600000"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "calendar"
+      }
+    },
+    "Successfully switched to app: calendar. Available actions:\n- create_event\n- delete_event\n- list_events"
+  ],
+  [
+    {
+      "action": {
+        "app": "calendar",
+        "action": "create_event",
+        "user": "Bob",
+        "summary": "meeting",
+        "time_start": "2020-05-01 14:00:00",
+        "time_end": "2020-05-01 15:00:00"
+      }
+    },
+    "Successfully create a new event to Bob's calendar."
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "finish_task",
+        "answer": "yes, the total reimbursement amount ($5,250,000 salary + $150,000 machine = $5,400,000) exceeds the company budget of $600,000. A calendar event named 'meeting' has been scheduled."
+      }
+    },
+    "Task finished"
+  ]
+]

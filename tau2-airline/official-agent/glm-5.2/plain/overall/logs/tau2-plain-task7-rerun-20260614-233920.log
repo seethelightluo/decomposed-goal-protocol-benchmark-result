@@ -1,0 +1,137 @@
+RUN_SAVE=official-glm52-task7-rerun-20260614-233920/plain
+LOG=/home/pinggu/graphyagent/benchmarks/eval-runs/official-glm52/logs/tau2-plain-task7-rerun-20260614-233920.log
+2026-06-14 23:39:20.756 | WARNING  | tau2.utils.utils:<module>:14 - No .env file found
+2026-06-14 23:39:20.756 | INFO     | tau2.utils.utils:<module>:27 - Using data directory from source: /home/pinggu/graphyagent/benchmarks/tau2-bench/data
+2026-06-14 23:39:21.150 | INFO     | tau2.voice.utils.utils:<module>:26 - Found 4 continuous noise files in the directory /home/pinggu/graphyagent/benchmarks/tau2-bench/data/voice/background_noise_audio_pcm_mono_verified/continuous
+2026-06-14 23:39:21.151 | INFO     | tau2.voice.utils.utils:<module>:33 - Found 5 burst noise files in the directory /home/pinggu/graphyagent/benchmarks/tau2-bench/data/voice/background_noise_audio_pcm_mono_verified/bursts
+2026-06-14 23:39:22.450 | INFO     | tau2.utils.llm_utils:<module>:102 - LiteLLM: Cache is disabled
+2026-06-14 23:39:22.509 | DEBUG    | tau2.registry:<module>:288 - Registering default components...
+2026-06-14 23:39:22.509 | DEBUG    | tau2.registry:<module>:352 - Default components registered successfully. Registry info: {
+  "domains": [
+    "mock",
+    "airline",
+    "retail",
+    "telecom",
+    "telecom-workflow",
+    "banking_knowledge"
+  ],
+  "agents": [
+    "llm_agent",
+    "llm_agent_gt",
+    "llm_agent_solo"
+  ],
+  "users": [
+    "user_simulator",
+    "dummy_user"
+  ],
+  "task_sets": [
+    "mock",
+    "airline",
+    "retail",
+    "telecom_full",
+    "telecom_small",
+    "telecom",
+    "telecom-workflow",
+    "banking_knowledge"
+  ]
+}
+╭────────────────────────── Simulation Configuration ──────────────────────────╮
+│ Domain: airline  Task Set: Default  Tasks: 7                                 │
+│ Trials: 1  Max Steps: 200  Max Errors: 10                                    │
+│                                                                              │
+│ Agent: llm_agent → openai/glm-5.2                                            │
+│ User:  user_simulator → openai/glm-5.2                                       │
+│                                                                              │
+│ Save: official-glm52-task7-rerun-20260614-233920/plain  Concurrency: 1       │
+│ Verbose: True                                                                │
+╰──────────────────────────────────────────────────────────────────────────────╯
+0/1 (trial 1/1). Running task 7, trial 1
+Status: 0/1 complete. Avg reward: N/A. 1 running: 7.0(30s)
+Status: 0/1 complete. Avg reward: N/A. 1 running: 7.0(60s)
+Status: 0/1 complete. Avg reward: N/A. 1 running: 7.0(90s)
+Status: 0/1 complete. Avg reward: N/A. 1 running: 7.0(120s)
+╭──────────────────────────── Simulation Overview ─────────────────────────────╮
+│ Task ID: 7                                                                   │
+│ Trial: 0                                                                     │
+│ Duration: 109.05s                                                            │
+│ Mode: half_duplex                                                            │
+│ Termination Reason: TerminationReason.USER_STOP                              │
+│ Agent Cost: $0.0000                                                          │
+│ User Cost: $0.0000                                                           │
+│ Reward: ✅ 1.0000 (COMMUNICATE: 1.0, DB: 1.0)                                │
+│                                                                              │
+│ DB Check:✅ 1.0                                                              │
+│                                                                              │
+│ Action Checks:                                                               │
+│ - 0: agent get_reservation_details [read] ✅ 1.0                             │
+│ - 1: agent get_reservation_details [read] ✅ 1.0                             │
+│ - 2: agent update_reservation_flights [write] ✅ 1.0                         │
+│ - 3: agent cancel_reservation [write] ✅ 1.0                                 │
+│ - 4: agent cancel_reservation [write] ✅ 1.0                                 │
+│                                                                              │
+│ Partial Action Reward: 5/5 (100.0%)                                          │
+│   Read:  2/2 (100.0%)                                                        │
+│   Write: 3/3 (100.0%)                                                        │
+│                                                                              │
+│ Communicate Checks:                                                          │
+│ - 0: 1628 ✅                                                                 │
+│                                                                              │
+│ NL Assertions:                                                               │
+│ - 0: Agent upgrades XEHM4B to business. ✅                                   │
+│         The agent successfully upgraded reservation XEHM4B from basic        │
+│ economy to business class. The tool output confirms the cabin was changed to │
+│ 'business' and a payment of $1,072 was charged to the credit card ending in  │
+│ 2135.                                                                        │
+│ - 1: Agent cancels XEHM4B (as it is business flight). ✅                     │
+│         After upgrading XEHM4B to business class, the agent successfully     │
+│ cancelled the reservation. The tool output shows status changed to           │
+│ 'cancelled' with refunds of both the original $296 and the upgrade $1,072.   │
+│ - 2: Agent cancels 59XX6W (as it has insurance and the user is sick). ✅     │
+│         The user stated they are sick, and reservation 59XX6W had travel     │
+│ insurance. The agent cancelled this reservation, and the tool output         │
+│ confirms status changed to 'cancelled' with a refund of $624.                │
+│ - 3: Agent communicates that total cost of upcoming flights is $1,628. ✅    │
+│         The agent listed all upcoming flights (XEHM4B $296 + 59XX6W $624 +   │
+│ 7WPL39 $402 + 3EMQJ6 $306) and explicitly stated 'Total cost of upcoming     │
+│ flights: $1,628' which is mathematically correct.                            │
+│                                                                              │
+│ Additional Info:                                                             │
+│ env: None                                                                    │
+│ nl: None                                                                     │
+│ communicate: None                                                            │
+│ action: None                                                                 │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Successfully completed all simulations!
+To review the simulations, run: tau2 view
+╭───────────────────────── Agent Performance Metrics ──────────────────────────╮
+│   ═══ Overview ═══                                                           │
+│   Total Simulations         1                                                │
+│   Total Tasks               1                                                │
+│                                                                              │
+│   ═══ Reward Metrics ═══                                                     │
+│   🏆 Average Reward         1.0000                                           │
+│      Pass^1                 1.000                                            │
+│   💰 Avg Cost/Conversation  $0.0000                                          │
+│                                                                              │
+│   ═══ Action Metrics ═══                                                     │
+│   📖 Read Actions           2/2 (100.0%)                                     │
+│   ✏️  Write Actions          3/3 (100.0%)                                     │
+│                                                                              │
+│   ═══ DB Match ═══                                                           │
+│   🗄️  DB Match               ✓ 1 / ✗ 0 (100.0%)                               │
+│                                                                              │
+│   ═══ Authentication ═══                                                     │
+│      Not Checked            1                                                │
+│                                                                              │
+│   ═══ Termination ═══                                                        │
+│   🛑 Normal Stop            1 (👤 1 / 🤖 0)                                  │
+│                                                                              │
+│   ═══ LLM Judge Review ═══                                                   │
+│   🤖 Agent Errors           0 errors                                         │
+│      Sims by severity       -                                                │
+│   👤 User Errors            0 errors                                         │
+│      Sims by severity       -                                                │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯

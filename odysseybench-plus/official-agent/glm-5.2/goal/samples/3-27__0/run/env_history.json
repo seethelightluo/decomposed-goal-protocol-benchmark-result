@@ -1,0 +1,190 @@
+[
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "ls -la /testbed/data"
+      }
+    },
+    "total 24\ndrwxrwxr-x 2 ubuntu ubuntu 4096 Jun 13 03:05 .\ndrwxrwxr-x 5 ubuntu ubuntu 4096 Jun 13 18:51 ..\n-rw-rw-r-- 1 ubuntu ubuntu 1907 Jun 13 03:05 Bob_card.png\n-rw-rw-r-- 1 ubuntu ubuntu 6206 Jun 13 03:05 John_card.jpg\n-rw-rw-r-- 1 ubuntu ubuntu 1871 Jun 13 03:05 Tom_card.png"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/Bob_card.png"
+      }
+    },
+    "Failed to recognize text from /testbed/data/Bob_card.png"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "file /testbed/data/Bob_card.png && python3 -c \"from PIL import Image; img = Image.open('/testbed/data/Bob_card.png'); print(img.size, img.mode, img.format); img.convert('RGB').save('/testbed/data/Bob_card.jpg')\""
+      }
+    },
+    "PIL: line 1: file: command not found"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 -c \"from PIL import Image; img = Image.open('/testbed/data/Bob_card.png'); print(img.size, img.mode, img.format); img.convert('RGB').save('/testbed/data/Bob_card.jpg')\""
+      }
+    },
+    "File \"<string>\", line 1\n    from\n        ^\nSyntaxError: invalid syntax"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 << 'EOF'\nfrom PIL import Image\nimg = Image.open('/testbed/data/Bob_card.png')\nprint(img.size, img.mode, img.format)\nimg.convert('RGB').save('/testbed/data/Bob_card.jpg')\nprint('saved Bob_card.jpg')\nEOF"
+      }
+    },
+    "/bin/bash: line 7: warning: here-document at line 1 delimited by end-of-file (wanted `EOF')\n(400, 200) RGB PNG\nsaved Bob_card.jpg\nTraceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\nNameError: name 'EOF' is not defined"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "ls -la /testbed/data/Bob_card.jpg"
+      }
+    },
+    "-rw-r--r-- 1 root root 6062 Jun 15 04:52 /testbed/data/Bob_card.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/Bob_card.jpg"
+      }
+    },
+    "Failed to recognize text from /testbed/data/Bob_card.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 -c \"from PIL import Image; im=Image.open('/testbed/data/Bob_card.png'); im=im.convert('L').resize((im.width*5, im.height*5), Image.LANCZOS); im.save('/testbed/data/Bob_card_big.png'); print('saved', im.size)\""
+      }
+    },
+    "File \"<string>\", line 1\n    from\n        ^\nSyntaxError: invalid syntax"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 /testbed/data/preprocess.py"
+      }
+    },
+    "python3: can't open file '/testbed/data/preprocess.py': [Errno 2] No such file or directory"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cat > /testbed/data/preprocess.py << 'PYEOF'\nfrom PIL import Image\nimg = Image.open('/testbed/data/Bob_card.png')\nimg = img.convert('L').resize((img.width*5, img.height*5), Image.LANCZOS)\nimg.save('/testbed/data/Bob_card_big.png')\nprint('saved', img.size)\nPYEOF"
+      }
+    },
+    "/bin/bash: line 7: warning: here-document at line 1 delimited by end-of-file (wanted `PYEOF')"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cat /testbed/data/preprocess.py 2>/dev/null; echo '---'; ls -la /testbed/data/"
+      }
+    },
+    "from PIL import Image\nimg = Image.open('/testbed/data/Bob_card.png')\nimg = img.convert('L').resize((img.width*5, img.height*5), Image.LANCZOS)\nimg.save('/testbed/data/Bob_card_big.png')\nprint('saved', img.size)\nPYEOF \n---\ntotal 36\ndrwxrwxr-x 2 ubuntu ubuntu 4096 Jun 15 04:55 .\ndrwxrwxr-x 5 ubuntu ubuntu 4096 Jun 13 18:51 ..\n-rw-r--r-- 1 root   root   6062 Jun 15 04:52 Bob_card.jpg\n-rw-rw-r-- 1 ubuntu ubuntu 1907 Jun 13 03:05 Bob_card.png\n-rw-rw-r-- 1 ubuntu ubuntu 6206 Jun 13 03:05 John_card.jpg\n-rw-rw-r-- 1 ubuntu ubuntu 1871 Jun 13 03:05 Tom_card.png\n-rw-r--r-- 1 root   root    218 Jun 15 04:55 preprocess.py"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "printf 'from PIL import Image\\nimg = Image.open(\"/testbed/data/Bob_card.png\")\\nimg = img.convert(\"L\").resize((img.width*5, img.height*5), Image.LANCZOS)\\nimg.save(\"/testbed/data/Bob_card_big.png\")\\nprint(\"saved\", img.size)\\n' > /testbed/data/preprocess.py && cat /testbed/data/preprocess.py && echo '---RUN---' && python3 /testbed/data/preprocess.py"
+      }
+    },
+    "from PIL import Image\nimg = Image.open(/testbed/data/Bob_card.png)\nimg = img.convert(L).resize((img.width*5, img.height*5), Image.LANCZOS)\nimg.save(/testbed/data/Bob_card_big.png)\nprint(saved, img.size)\n---RUN---\n  File \"/testbed/data/preprocess.py\", line 2\n    img = Image.open(/testbed/data/Bob_card.png)\n                     ^\nSyntaxError: invalid syntax"
+  ],
+  [
+    {
+      "action": ""
+    },
+    "Error: Expecting value: line 1 column 1 (char 0) Malformed action! You must follow the given action JSON format!"
+  ],
+  [
+    {
+      "action": ""
+    },
+    "Error: Expecting value: line 1 column 1 (char 0) Malformed action! You must follow the given action JSON format!"
+  ],
+  [
+    {
+      "action": ""
+    },
+    "Error: Expecting value: line 1 column 1 (char 0) Malformed action! You must follow the given action JSON format!"
+  ]
+]

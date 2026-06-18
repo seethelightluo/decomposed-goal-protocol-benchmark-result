@@ -1,0 +1,145 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "easy-sample_011",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T21:18:01Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "executed all clues, computed final answer",
+      "changed_at": "2026-06-12T21:20:00Z",
+      "changes": ["completed all goals", "computed final answer = 2"]
+    },
+    {
+      "revision": 3,
+      "reason": "submitted answer",
+      "changed_at": "2026-06-12T21:20:30Z",
+      "changes": ["state set to submitted", "answer written"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Fetch Moscow Heat Wikipedia page and extract country of origin",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Wikipedia infobox shows Country: Russia"],
+          "tool_calls": ["fetch_webpage(https://en.wikipedia.org/wiki/Moscow_Heat)"],
+          "output": "Russia",
+          "confidence": 1.0,
+          "notes": "Canonical hint confirmed"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Geocode Russia, then get elevation",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["maps_geocode returned (51.9423, 0.862)", "maps_elevation returned 0.0"],
+          "tool_calls": ["maps_geocode(address=Russia)", "maps_elevation(locations=[{lat:51.9423,lng:0.862}])"],
+          "output": 0.0,
+          "confidence": 1.0,
+          "notes": "Fixture data"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 3: Search for museums near Russia, get poi_count",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["maps_search_places returned 2 museum places"],
+          "tool_calls": ["maps_search_places(query=museums near Russia)"],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "Fixture data"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 4: Add elevation (0) + museum count (2) = 2",
+          "depends_on": ["goal1-2", "goal1-3"],
+          "status": "done",
+          "evidence": ["0 + 2 = 2"],
+          "tool_calls": [],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 5: Search for churches near Russia, get poi_count",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["maps_search_places returned 5 church places"],
+          "tool_calls": ["maps_search_places(query=churches near Russia)"],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Fixture data"
+        },
+        {
+          "id": "goal2-3",
+          "content": "Clue 6: Fetch Gennadi Vengerov page, extract age at death",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Wikipedia infobox shows died aged 55"],
+          "tool_calls": ["fetch_webpage(https://en.wikipedia.org/wiki/Gennadi_Vengerov)"],
+          "output": 55,
+          "confidence": 1.0,
+          "notes": "Canonical hint confirmed"
+        }
+      ],
+      "carry_forward": ["goal1-2", "goal1-3"],
+      "exports_to_next_layer": ["goal2-1", "goal2-2", "goal2-3"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 7: Count 1s in binary of 55. 55=110111, ones=5",
+          "depends_on": ["goal2-3"],
+          "status": "done",
+          "evidence": ["55 in binary = 110111, count of 1s = 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal3-2",
+          "content": "Clue 8: abs(clue2 - clue3) % 10 = abs(0 - 2) % 10 = 2",
+          "depends_on": ["goal1-2", "goal1-3"],
+          "status": "done",
+          "evidence": ["abs(0 - 2) = 2", "2 % 10 = 2"],
+          "tool_calls": [],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "Final answer"
+        }
+      ],
+      "carry_forward": ["goal2-1", "goal2-2", "goal2-3", "goal1-2", "goal1-3"],
+      "exports_to_next_layer": ["goal3-2"]
+    }
+  ],
+  "final": {
+    "answer": "2",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/140__dag_easy-sample_011/answer.txt",
+    "rationale": "abs(elevation(0) - museums(2)) % 10 = abs(-2) % 10 = 2"
+  }
+}

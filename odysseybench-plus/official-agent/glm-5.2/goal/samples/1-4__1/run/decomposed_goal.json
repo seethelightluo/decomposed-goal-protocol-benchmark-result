@@ -1,0 +1,178 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Added yogurt (amount 2) to row 5 of shopping_list.xlsx.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T05:29:04.977391+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Understand the current OdysseyBench task and available apps.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "Understood task. Will locate the xlsx and use the excel app.",
+          "output": "Task: buy two yogurt and add to shopping list excel file. Shopping list is an .xlsx file under /testbed/data. Use excel app to append 'Yogurt' (qty 2) to the shopping list.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 1.0,
+          "content": "Use official OdysseyBench app actions to complete the task.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "location": "row 5, columns 1 and 2",
+              "summary": "yogurt / 2",
+              "target": "shopping_list.xlsx"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Read shopping_list.xlsx. Existing rows: header (Name, amount), apple (2), cabbage (2), onion (2). Will append yogurt (qty 2) at row 5.",
+          "output": "Wrote 'yogurt' to (5,1) and '2' to (5,2) in shopping_list.xlsx",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 1.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "finish_task with answer None",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 9,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T05:27:38.397180+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T05:27:45.521013+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "Understood task, beginning execution",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T05:27:49.094046+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Starting execution: locating shopping list file",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T05:28:04.156261+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Listing directory contents to find the shopping list file",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T05:28:17.427887+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Located shopping_list.xlsx, will now use excel app",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T05:28:24.988596+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Reading shopping_list.xlsx to understand its structure before adding items",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T05:28:47.305678+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Read shopping_list.xlsx; need to append yogurt with amount 2 in row 5",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T05:29:02.339250+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Added yogurt (amount 2) to row 5 of shopping_list.xlsx; task complete",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T05:29:04.977591+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Task complete: added yogurt with amount 2 to the shopping list",
+      "revision": 9
+    }
+  ],
+  "sample_id": "odyssey/1-4/1",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

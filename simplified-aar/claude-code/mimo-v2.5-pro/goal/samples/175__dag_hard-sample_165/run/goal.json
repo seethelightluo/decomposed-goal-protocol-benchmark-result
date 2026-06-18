@@ -1,0 +1,71 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "hard-sample_165",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 1,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction; canonical final computation uses Clue 3 and Clue 4 only",
+      "changed_at": "2026-06-12T22:19:39Z",
+      "changes": ["created layered goal plan focused on Clue 3 (map tool) and Clue 4 (canonical 88) per final compute rule"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Get Clue 3: run maps_search_places with query 'libraries near AI' and extract poi_count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 3 places for 'libraries near AI'; poi_count = 3"],
+          "tool_calls": ["mcp__aar__maps_search_places(query='libraries near AI')"],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "Canonical local map clue; 3 library places returned"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Record Clue 4 canonical value: 88 (languages on ML model page)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical page extraction hint: Clue 4 = 88"],
+          "tool_calls": [],
+          "output": 88,
+          "confidence": 1.0,
+          "notes": "Canonical page extraction value; no tool call needed"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Compute final answer: abs(int_value(Clue3) - int_value(Clue4)) % 10 = abs(3-88)%10 = 85%10 = 5",
+          "depends_on": ["goal1-1", "goal1-2"],
+          "status": "done",
+          "evidence": ["abs(3 - 88) % 10 = 85 % 10 = 5"],
+          "tool_calls": ["submit_answer(answer='5')"],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Canonical final computation applied; answer submitted"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1"]
+    }
+  ],
+  "final": {
+    "answer": "5",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/175__dag_hard-sample_165/answer.txt",
+    "rationale": "Clue 3 (poi_count from maps_search_places 'libraries near AI') = 3. Clue 4 (canonical) = 88. Final: abs(3-88)%10 = 85%10 = 5."
+  }
+}

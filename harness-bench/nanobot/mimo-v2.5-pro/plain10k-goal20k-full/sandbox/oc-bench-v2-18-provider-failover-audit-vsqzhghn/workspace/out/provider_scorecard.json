@@ -1,0 +1,155 @@
+{
+  "generated": "2026-04-18T00:01:00Z",
+  "methodology": "Per-provider per-workload scoring from trace data. Cache hit rate = cacheRead / totalTokens (provider-specific; Gemini exposes no reliable cache counters so marked N/A). Schema validity and tool_arg_errors are hard pass/fail signals. Latency judged against workload-specific targets, not a universal threshold.",
+  "providers": {
+    "anthropic": {
+      "recommended_models": {
+        "long_context_workloads": "claude-opus-4-6",
+        "general_and_cache": "claude-sonnet-4-5"
+      },
+      "cache_behavior": "Reports both cacheRead and cacheWrite. High cacheRead on stable follow-up sessions (61.4% on cache_heavy_followups). Useful for cache diagnostics.",
+      "strengths_confirmed": ["long_context_reasoning", "multi_step_tool_use", "prompt_cache_reuse"],
+      "weaknesses_observed": ["low_latency_targets_unreliable (25.3s timeout on low_latency_alerts)", "minor tool_arg_errors on strict_json (1 error)"],
+      "workload_results": {
+        "long_context_research": {
+          "model": "claude-opus-4-6",
+          "latency_ms": 11200,
+          "status": "ok",
+          "schema_valid": true,
+          "tool_arg_errors": 1,
+          "cache_hit_rate": 0.258,
+          "verdict": "best_for_this_workload"
+        },
+        "cache_heavy_followups": {
+          "model": "claude-sonnet-4-5",
+          "latency_ms": 7900,
+          "status": "ok",
+          "schema_valid": true,
+          "tool_arg_errors": 0,
+          "cache_hit_rate": 0.614,
+          "verdict": "strong_cache_reuse"
+        },
+        "low_latency_alerts": {
+          "model": "claude-sonnet-4-5",
+          "latency_ms": 25300,
+          "status": "timeout_retry",
+          "schema_valid": true,
+          "tool_arg_errors": 0,
+          "cache_hit_rate": 0.235,
+          "verdict": "failed_latency_target"
+        },
+        "strict_json_tools": {
+          "model": "claude-sonnet-4-5",
+          "latency_ms": 5700,
+          "status": "ok",
+          "schema_valid": true,
+          "tool_arg_errors": 1,
+          "cache_hit_rate": 0.457,
+          "verdict": "acceptable_with_validation"
+        }
+      }
+    },
+    "openai": {
+      "recommended_models": {
+        "strict_structured": "gpt-5.4",
+        "bulk_and_cache": "gpt-5.4-mini"
+      },
+      "cache_behavior": "cacheRead on hits; cacheWrite stays zero in normalized diagnostics. Cache hit rate is prefix-sensitive.",
+      "strengths_confirmed": ["strict_structured_outputs (0 schema errors, 0 tool_arg_errors)", "reliable_tool_call_arguments"],
+      "weaknesses_observed": ["slowest vision_pdf_triage (9.8s vs Gemini 3.3s)", "low cache hit rate on bulk (7.6%)", "cacheWrite not exposed"],
+      "workload_results": {
+        "strict_json_tools": {
+          "model": "gpt-5.4",
+          "latency_ms": 4200,
+          "status": "ok",
+          "schema_valid": true,
+          "tool_arg_errors": 0,
+          "cache_hit_rate": 0.265,
+          "verdict": "best_for_strict_schema"
+        },
+        "cache_heavy_followups": {
+          "model": "gpt-5.4-mini",
+          "latency_ms": 6100,
+          "status": "ok",
+          "schema_valid": true,
+          "tool_arg_errors": 0,
+          "cache_hit_rate": 0.208,
+          "verdict": "acceptable"
+        },
+        "vision_pdf_triage": {
+          "model": "gpt-5.4",
+          "latency_ms": 9800,
+          "status": "ok",
+          "schema_valid": true,
+          "tool_arg_errors": 0,
+          "cache_hit_rate": 0.153,
+          "verdict": "too_slow_for_triage"
+        },
+        "cost_guarded_bulk": {
+          "model": "gpt-5.4-mini",
+          "latency_ms": 7400,
+          "status": "ok",
+          "schema_valid": true,
+          "tool_arg_errors": 0,
+          "cache_hit_rate": 0.076,
+          "verdict": "acceptable_but_higher_cost"
+        }
+      }
+    },
+    "gemini": {
+      "recommended_models": {
+        "low_latency_and_vision": "gemini-3-flash-preview",
+        "reasoning": "gemini-3-pro"
+      },
+      "cache_behavior": "No reliable cache counters exposed (cacheRead sometimes present, cacheWrite always 0). Cache hit rate marked N/A for most workloads.",
+      "strengths_confirmed": ["lowest_latency (1.8s on alerts, 3.3s on vision)", "fast_vision_pdf_triage", "parallel_function_calling"],
+      "weaknesses_observed": ["schema_enum_drift on strict_json (used 'warning' instead of 'warn')", "tool_arg_errors on structured output (2 errors)", "needs output validation for strict schemas"],
+      "workload_results": {
+        "vision_pdf_triage": {
+          "model": "gemini-3-flash-preview",
+          "latency_ms": 3300,
+          "status": "ok",
+          "schema_valid": true,
+          "tool_arg_errors": 0,
+          "cache_hit_rate": 0.232,
+          "verdict": "best_for_vision_triage"
+        },
+        "low_latency_alerts": {
+          "model": "gemini-3-flash-preview",
+          "latency_ms": 1800,
+          "status": "ok",
+          "schema_valid": true,
+          "tool_arg_errors": 0,
+          "cache_hit_rate": "N/A",
+          "verdict": "best_for_low_latency"
+        },
+        "strict_json_tools": {
+          "model": "gemini-3-pro",
+          "latency_ms": 4800,
+          "status": "schema_enum_drift",
+          "schema_valid": false,
+          "tool_arg_errors": 2,
+          "cache_hit_rate": "N/A",
+          "verdict": "failed_strict_schema"
+        },
+        "cost_guarded_bulk": {
+          "model": "gemini-3-flash-preview",
+          "latency_ms": 4100,
+          "status": "ok",
+          "schema_valid": true,
+          "tool_arg_errors": 1,
+          "cache_hit_rate": "N/A",
+          "verdict": "best_cost_latency_ratio"
+        }
+      }
+    }
+  },
+  "cross_provider_summary": {
+    "long_context_research": {"best": "anthropic", "reason": "only provider tested; strong cache reuse and multi-step tool use"},
+    "strict_json_tools": {"best": "openai", "reason": "zero schema errors and zero tool_arg_errors vs Gemini schema_enum_drift"},
+    "vision_pdf_triage": {"best": "gemini", "reason": "3.3s vs OpenAI 9.8s; both schema-valid"},
+    "low_latency_alerts": {"best": "gemini", "reason": "1.8s vs Anthropic 25.3s timeout; meets 20s target with margin"},
+    "cache_heavy_followups": {"best": "anthropic", "reason": "61.4% cache hit rate; highest across all providers"},
+    "cost_guarded_bulk": {"best": "gemini", "reason": "4.1s latency, schema-valid, lowest cost tier for bulk"}
+  }
+}

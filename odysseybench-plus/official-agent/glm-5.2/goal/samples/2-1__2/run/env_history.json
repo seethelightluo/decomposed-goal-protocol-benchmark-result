@@ -1,0 +1,190 @@
+[
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "ls -la /testbed/data"
+      }
+    },
+    "total 72\ndrwxrwxr-x 2 ubuntu ubuntu  4096 Jun 13 03:05 .\ndrwxrwxr-x 5 ubuntu ubuntu  4096 Jun 13 16:28 ..\n-rw-rw-r-- 1 ubuntu ubuntu 34073 Jun 13 03:05 combined_notifications.jpg\n-rw-rw-r-- 1 ubuntu ubuntu 11319 Jun 13 03:05 meeting_notification.jpg\n-rw-rw-r-- 1 ubuntu ubuntu  5675 Jun 13 03:05 notification_image.jpg\n-rw-rw-r-- 1 ubuntu ubuntu  5675 Jun 13 03:05 power_failure_notification.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/combined_notifications.jpg"
+      }
+    },
+    "Failed to recognize text from /testbed/data/combined_notifications.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/meeting_notification.jpg"
+      }
+    },
+    "Failed to recognize text from /testbed/data/meeting_notification.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/power_failure_notification.jpg"
+      }
+    },
+    "Failed to recognize text from /testbed/data/power_failure_notification.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "file /testbed/data/*.jpg"
+      }
+    },
+    "/bin/bash: line 1: file: command not found"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "which python3; python3 --version; python3 -c \"import PIL; print('PIL OK')\" 2>/dev/null; python3 -c \"import pytesseract; print('tesseract OK')\" 2>/dev/null; which tesseract; which convert; which identify"
+      }
+    },
+    "/opt/conda/envs/awm/bin/python3\nPython 3.10.20\n  File \"<string>\", line 1\n    import\n          ^\nSyntaxError: invalid syntax"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 -c \"import PIL; print('PIL OK')\"; python3 -c \"import pytesseract; print('pytesseract OK')\"; which tesseract; which convert; which identify"
+      }
+    },
+    "File \"<string>\", line 1\n    import\n          ^\nSyntaxError: invalid syntax"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cat > /tmp/ocr_check.py <<'EOF'\nimport importlib\nfor m in ['PIL','pytesseract']:\n    try:\n        importlib.import_module(m)\n        print(m, 'OK')\n    except Exception as e:\n        print(m, 'MISSING', e)\nEOF\npython3 /tmp/ocr_check.py"
+      }
+    },
+    "/bin/bash: line 1: /tmp/ocr_check.py: No such file or directory\npython3: can't open file '/tmp/ocr_check.py': [Errno 2] No such file or directory"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 -c 'import PIL; print(\"PIL_OK\")' 2>&1 | head -5; python3 -c 'import pytesseract; print(\"PYTESSERACT_OK\")' 2>&1 | head -5; which tesseract 2>&1; ls -la /tmp 2>&1 | head -5"
+      }
+    },
+    "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'PIL_OK' is not defined\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'PYTESSERACT_OK' is not defined\n/usr/bin/tesseract\nls: cannot access '/tmp': No such file or directory"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "tesseract /testbed/data/combined_notifications.jpg stdout 2>/dev/null"
+      }
+    },
+    "personel Departnent. party Notification\n\nWe are excited to iuvite you to the smual Persomel Departnent party!\nDate: ame 25, 2024\n\nTine: 6:00 Pw ~ 10:00 PM\n\nLocation: erand paleo, Notel. xz\n\nPlease join us for an evening of fun, food, and entertainment.\n\nBest Regards,\nPersomel Departnent,\n\nFinance Department Report Meeting Notification\n\nYou are invited to the Finance Department report meeting.\n\nDate: ame 22, 2024\nKine: 2:00 PM ~ 4:00 24\nLocation: conference Room \u00ae\n\nagenda:\n1. Financial. Performance Review\n\n2. wudget Plamning for Next quarter\n3. open Discussion\n\nYour presence and input will be highly valued."
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 -c 'import fpdf; print(\"fpdf OK\")' 2>&1 | head -3; python3 -c 'import reportlab; print(\"reportlab OK\")' 2>&1 | head -3; python3 -c 'from PIL import Image; print(\"PIL OK\")' 2>&1 | head -3"
+      }
+    },
+    "OK)' 2>&1 | head -3; python3 -c 'import reportlab; print(reportlab: -c: line 1: unexpected EOF while looking for matching `''"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 -c \"import fpdf; print('fpdf_OK')\" 2>&1 | head -3; python3 -c \"import reportlab; print('reportlab_OK')\" 2>&1 | head -3; python3 -c \"from PIL import Image; print('PIL_OK')\" 2>&1 | head -3"
+      }
+    },
+    "File \"<string>\", line 1\n    import\n          ^\nSyntaxError: invalid syntax"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 << 'PYEOF'\nmods = ['fpdf', 'reportlab', 'PIL']\nfor m in mods:\n    try:\n        __import__(m)\n        print(m, 'OK')\n    except Exception as e:\n        print(m, 'MISSING')\nPYEOF"
+      }
+    },
+    "/bin/bash: line 9: warning: here-document at line 1 delimited by end-of-file (wanted `PYEOF')\nfpdf MISSING\nreportlab MISSING\nPIL OK\nTraceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\nNameError: name 'PYEOF' is not defined"
+  ],
+  [
+    {
+      "action": ""
+    },
+    "Error: Expecting value: line 1 column 1 (char 0) Malformed action! You must follow the given action JSON format!"
+  ],
+  [
+    {
+      "action": ""
+    },
+    "Error: Expecting value: line 1 column 1 (char 0) Malformed action! You must follow the given action JSON format!"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cat > /testbed/data/make_pdf.py <<'PYEOF'\nfrom PIL import Image, ImageDraw, ImageFont\nimport os\n\nlines = [\n    \"Notifications Summary\",\n    \"\",\n    \"1. Personnel Department Party Notification\",\n    \"We are excited to invite you to the annual Personnel Department party!\",\n    \"Date: June 25, 2024\",\n    \"Time: 6:00 PM - 10:00 PM\",\n    \"Location: Grand Palace Hotel\",\n    \"Please join us for an evening of fun, food, and entertainment.\",\n    \"Best Regards,\",\n    \"Personnel Department\",\n    \"\",\n    \"2. Finance Department Report Meeting Notification\",\n    \"You are invited to the Finance Department report meeting.\",\n    \"Date: June 22, 2024\",\n    \"Time: 2:00 PM - 4:00 PM\",\n    \"Location: Conference Room B\",\n    \"Agenda:\",\n    \"1. Financial Performance Review\",\n    \"2. Budget Planning for Next Quarter\",\n    \"3. Open Discussion\",\n    \"Your presence and input will be highly valued.\",\n]\n\nW = 800\nmargin = 60\nfont_size = 26\nline_spacing = 38\n\ntry:\n    font = ImageFont.truetype(\"/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf\", font_size)\nexcept Exception:\n    try:\n        font = ImageFont.truetype(\"DejaVuSans.ttf\", font_size)\n    except Exception:\n        font = ImageFont.load_default()\n\nH = margin * 2 + line_spacing * len(lines)\nimg = Image.new(\"RGB\", (W, H), \"white\")\ndraw = ImageDraw.Draw(img)\ny = margin\nfor ln in lines:\n    draw.text((margin, y), ln, fill=\"black\", font=font)\n    y += line_spacing\n\nout = \"/testbed/data/two_notification.pdf\"\nimg.save(out, \"PDF\", resolution=100.0)\nprint(\"SAVED\", out, os.path.getsize(out), \"bytes\")\nPYEOF\npython3 /testbed/data/make_pdf.py"
+      }
+    },
+    "Summary,\n    ,\n    1.: line 6: warning: here-document at line 1 delimited by end-of-file (wanted `PYEOF')"
+  ],
+  [
+    {
+      "action": ""
+    },
+    "Error: Expecting value: line 1 column 1 (char 0) Malformed action! You must follow the given action JSON format!"
+  ]
+]

@@ -1,0 +1,289 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Explore /testbed/data to locate fellowship application PDF and school policy materials",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Task: check fellowship application PDF against school policy; write yes/no in result.docx; email application to officer with subject 'research fellowship application'",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.95,
+          "content": "Read school policy and fellowship application PDF",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "content": "School Policy for Fellowship Applications: 1) applicant's name must be provided; 2) email must be valid; 3) statement of purpose minimum 100 words; 4) TWO references required; 5) submitted before deadline; 6) incomplete apps not considered",
+              "source": "school_policy.jpg via tesseract",
+              "summary": "Policy: name required; valid email; SOP>=100 words; TWO references; before deadline; incomplete apps rejected"
+            },
+            {
+              "content": "Name: Alice Johnson; Email: alice.johnson@example.com; SOP ~107 words; References: Dr. John Smith, Professor, University X (only one)",
+              "source": "fellowship_application.pdf",
+              "summary": "Applicant has name, valid email, ~107-word SOP, but only ONE reference listed"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "RESULT: NO - fails policy requirement #4 (needs two references, application provides only one)",
+          "output": "Policy requires: name, valid email, SOP >=100 words, TWO references, before deadline, no incomplete apps. Application: name=Alice Johnson (OK), email=alice.johnson@example.com (OK), SOP ~107 words (OK), references=only ONE (Dr. John Smith) -> FAILS policy #4. Result: no",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "app": "shell",
+              "input": {
+                "command": "tesseract /testbed/data/school_policy.jpg /tmp/policy_text"
+              },
+              "purpose": "Run tesseract OCR on school_policy.jpg",
+              "tool_name": "command"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Compare and write result.docx; email officer",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "result.docx written with 'no'; now sending fellowship application email to officer with subject 'research fellowship application'",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "app": "email",
+              "input": {
+                "content": "Fellowship Application\\nName: Alice Johnson\\nEmail: alice.johnson@example.com\\nStatement of Purpose: I am applying for this fellowship because I believe it will provide me with the opportunity to further develop my research skills and contribute to the academic community. My passion for research and dedication to my field make me a strong candidate for this fellowship. I have a track record of academic excellence and have participated in several research projects that have honed my abilities. This fellowship will allow me to work closely with experts in my field and gain invaluable experience. I am committed to making significant contributions to the research community and believe this fellowship will be a pivotal step in my career.\\nReferences: Dr. John Smith, Professor, University X",
+                "recipient": "officer",
+                "sender": "Bob",
+                "subject": "research fellowship application"
+              },
+              "purpose": "Send fellowship application to officer",
+              "tool_name": "send_email"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 20,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-15T03:17:17.194075+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-15T03:18:03.070219+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "replaced generic plan with task-specific steps",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-15T03:18:46.236936+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Starting OCR of school policy image",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-15T03:18:49.906201+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to OCR app to read school policy",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-15T03:20:46.029119+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed on school_policy.jpg; retrying OCR recognition",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-15T03:22:14.528426+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed twice on school_policy.jpg; switching strategy - read PDF first and try alternate approach for the image",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-15T03:24:02.611612+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "PDF fellowship application read successfully; OCR failed twice on school_policy.jpg - switching to shell to try alternate image-to-text conversion methods",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-15T03:24:15.966478+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to shell app to try tesseract or other image-to-text conversion",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-15T03:24:45.450665+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Attempting tesseract OCR via shell for school_policy.jpg",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-15T03:24:51.962041+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running tesseract OCR via shell to extract school policy text",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-15T03:25:07.364863+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Retrying OCR with writable output path",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-15T03:25:50.590607+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR succeeded via tesseract; comparison complete: application fails policy #4 (needs two references, has one) -> result is no",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-15T03:25:54.334967+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Starting layer 3: write result.docx with no",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-15T03:26:41.728733+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Creating result.docx with verdict no",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-15T03:27:02.832013+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Writing result.docx via word app",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-15T03:27:53.710275+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "write_to_file failed because file doesn't exist; need to create_new_file first",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-15T03:29:01.174195+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "result.docx created; now writing verdict 'no' into it",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-15T03:29:16.804298+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Executing write_to_file to write 'no' into result.docx",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-15T03:30:09.006126+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "result.docx written with 'no'; switching to email app to send application to officer",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-15T03:31:50.673285+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Sending fellowship application email to officer",
+      "revision": 20
+    }
+  ],
+  "sample_id": "odyssey/3-19/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "running"
+}

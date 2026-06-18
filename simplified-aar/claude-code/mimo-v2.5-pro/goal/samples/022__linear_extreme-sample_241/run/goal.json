@@ -1,0 +1,99 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "extreme-sample_241",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:27:00Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "all clues solved, final answer computed",
+      "changed_at": "2026-06-12T12:29:00Z",
+      "changes": ["completed all goals, submitted answer 9"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "g1-canonical",
+          "content": "Collect canonical clue values: C1=53, C2=63, C3=71, C5=161, C6=15, C8=123, C10=65, C12=8000, C13=14, C15=21, C17=81",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hints from instruction.md"],
+          "tool_calls": [],
+          "output": {"C1":53,"C2":63,"C3":71,"C5":161,"C6":15,"C8":123,"C10":65,"C12":8000,"C13":14,"C15":21,"C17":81},
+          "confidence": 1.0,
+          "notes": "Canonical extraction hints provide these values directly"
+        },
+        {
+          "id": "g1-derived",
+          "content": "Compute derived clues: C4=8, C7=5, C9=76, C11=67, C14=5, C18=18, C19=173, C20=49",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["python_execute_code output confirming all values"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"C4":8,"C7":5,"C9":76,"C11":67,"C14":5,"C16":-23,"C18":18,"C19":173,"C20":49,"C21":2},
+          "confidence": 1.0,
+          "notes": "C9=123km/1.609344 truncated=76; C11=next prime after 65=67"
+        },
+        {
+          "id": "g1-clue16",
+          "content": "Clue 16: maps_geocode('History of China') -> coords (52.7357,10.7193) -> maps_elevation -> -23.0m",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=52.7357 lng=10.7193", "maps_elevation returned -23.0"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": -23,
+          "confidence": 1.0,
+          "notes": "Elevation is -23.0 metres"
+        },
+        {
+          "id": "g1-clue21",
+          "content": "Clue 21: maps_search_places('parks near Richmond') -> 2 parks",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 2 places"],
+          "tool_calls": ["maps_search_places"],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "2 parks found near Richmond"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1-canonical", "g1-derived", "g1-clue16", "g1-clue21"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "g2-final",
+          "content": "Compute final: abs(int_value(C9) - int_value(C11)) % 10 = abs(76-67) % 10 = 9",
+          "depends_on": ["g1-derived"],
+          "status": "done",
+          "evidence": ["python_execute_code: abs(76-67)%10 = 9"],
+          "tool_calls": ["submit_answer"],
+          "output": 9,
+          "confidence": 1.0,
+          "notes": "Canonical Final Computation Hint used; C16 and C21 not in final formula"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g2-final"]
+    }
+  ],
+  "final": {
+    "answer": 9,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/022__linear_extreme-sample_241/answer.txt",
+    "rationale": "Canonical clues provide C9=76 (123km->miles) and C11=67 (smallest prime > 65). Final formula per Canonical Final Computation Hint: abs(int_value(76) - int_value(67)) % 10 = 9."
+  }
+}

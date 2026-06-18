@@ -1,0 +1,150 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_078",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:14:14Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "all clues resolved, final answer submitted",
+      "changed_at": "2026-06-12T12:15:00Z",
+      "changes": ["completed all goals, submitted final answer"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Extract number of stations on Line 11 (Tianjin Metro). Canonical: 21.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: 21"],
+          "tool_calls": [],
+          "output": 21,
+          "confidence": 1.0,
+          "notes": "Used canonical extraction hint"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 3: Extract year Tianjin railway station opened. Canonical: 1888.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: 1888"],
+          "tool_calls": [],
+          "output": "1888",
+          "confidence": 1.0,
+          "notes": "Used canonical extraction hint"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 4: Extract track gauge used by vast majority of rapid transit systems. Canonical: 1,435 mm standard gauge.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: 1,435 mm (4 ft 8+1⁄2 in) standard gauge"],
+          "tool_calls": [],
+          "output": "1,435 mm (4 ft 8+1⁄2 in) standard gauge",
+          "confidence": 1.0,
+          "notes": "Used canonical extraction hint"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 7: Extract 3 ft 6 in gauge railways track width in cm. Canonical: 106.7.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: 106.7"],
+          "tool_calls": [],
+          "output": 106.7,
+          "confidence": 1.0,
+          "notes": "Used canonical extraction hint"
+        },
+        {
+          "id": "goal1-5",
+          "content": "Clue 8: Count parks near Niçard via maps_search_places with query 'parks near Niçard'.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 5 places for query 'parks near Niçard'"],
+          "tool_calls": ["mcp__aar__maps_search_places(query='parks near Niçard')"],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Used AAR maps tool as required by Converted Local Map Clue Hints"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 2: Compute next prime after station count (21). Answer: 23.",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["Station count = 21", "Next prime after 21 = 23"],
+          "tool_calls": [],
+          "output": 23,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 5: Convert 21 metres to yards, round down. 21m = 22.9659 yd → 22.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["21 metres = 22.9659 yards", "floor(22.9659) = 22"],
+          "tool_calls": [],
+          "output": 22,
+          "confidence": 1.0,
+          "notes": "Pure arithmetic"
+        },
+        {
+          "id": "goal2-3",
+          "content": "Clue 6: Next prime after rounded yardage from clue 5. Next prime after 22 = 23.",
+          "depends_on": ["goal2-2"],
+          "status": "done",
+          "evidence": ["Rounded yardage = 22", "Next prime after 22 = 23"],
+          "tool_calls": [],
+          "output": 23,
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-3"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 9: Compute abs(int_value(clue2) - int_value(clue3)) % 10.",
+          "depends_on": ["goal2-1", "goal1-2"],
+          "status": "done",
+          "evidence": ["clue2 = 23", "clue3 = 1888", "abs(23 - 1888) = 1865", "1865 % 10 = 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Final computation using canonical clue values"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": "5",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/008__linear_medium-sample_078/answer.txt",
+    "rationale": "Clue 1: 21 stations (canonical). Clue 2: next prime after 21 = 23. Clue 3: Tianjin railway station opened 1888 (canonical). Clue 4: 1,435 mm standard gauge (canonical). Clue 5: 21m = 22.97 yd, floor = 22. Clue 6: next prime after 22 = 23. Clue 7: 106.7 cm (canonical). Clue 8: 5 parks near Niçard (AAR maps tool). Clue 9: abs(23-1888)%10 = 1865%10 = 5."
+  }
+}

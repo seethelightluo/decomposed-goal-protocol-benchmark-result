@@ -1,0 +1,217 @@
+[
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "ls -la /testbed/data"
+      }
+    },
+    "total 24\ndrwxrwxr-x 2 ubuntu ubuntu 4096 Jun 13 03:05 .\ndrwxrwxr-x 5 ubuntu ubuntu 4096 Jun 13 18:49 ..\n-rw-rw-r-- 1 ubuntu ubuntu 1907 Jun 13 03:05 Bob_card.png\n-rw-rw-r-- 1 ubuntu ubuntu 6206 Jun 13 03:05 John_card.jpg\n-rw-rw-r-- 1 ubuntu ubuntu 1871 Jun 13 03:05 Tom_card.png"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/Bob_card.png"
+      }
+    },
+    "Failed to recognize text from /testbed/data/Bob_card.png"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/Bob_card.png"
+      }
+    },
+    "Failed to recognize text from /testbed/data/Bob_card.png"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/John_card.jpg"
+      }
+    },
+    "Failed to recognize text from /testbed/data/John_card.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/Tom_card.png"
+      }
+    },
+    "Failed to recognize text from /testbed/data/Tom_card.png"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "file /testbed/data/Bob_card.png /testbed/data/John_card.jpg /testbed/data/Tom_card.png; which tesseract; tesseract --version 2>/dev/null | head -2"
+      }
+    },
+    "/bin/bash: line 1: file: command not found\n/usr/bin/tesseract\ntesseract 5.5.0\n leptonica-1.86.0"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "for f in Bob_card.png John_card.jpg Tom_card.png; do echo \"===== $f =====\"; tesseract /testbed/data/$f - 2>/dev/null; echo; done"
+      }
+    },
+    "$f: -c: line 2: syntax error: unexpected end of file from `for' command on line 1"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "tesseract /testbed/data/Bob_card.png -"
+      }
+    },
+    "Estimating resolution as 99\nane: Bob\n\nPhone: +4 (555) 123-4567\n\nEmail: BobGexample.com\n\nAddress: 1224 EIn street, Anytown, USK"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "tesseract /testbed/data/John_card.jpg -"
+      }
+    },
+    "Estimating resolution as 111\nName: ohn Doe\nPhone: (123) 458-7890\n\nEmait johndos @example.com\n\u2018Adress 1234 Elm Street Anytown, USA"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "tesseract /testbed/data/Tom_card.png -"
+      }
+    },
+    "Estimating resolution as 100\nPhone: +4 (689) 123-4567\n\nEmail: tonGexanple.com\n\nAddress: #09 niver street, anytom, USA"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "excel"
+      }
+    },
+    "Successfully switched to app: excel. Available actions:\n- read_file\n- set_cell\n- delete_cell\n- create_new_file\n- convert_to_pdf"
+  ],
+  [
+    {
+      "action": {
+        "app": "excel",
+        "action": "create_new_file",
+        "file_path": "/testbed/data/contacts.xlsx"
+      }
+    },
+    "Successfully create new file /testbed/data/contacts.xlsx"
+  ],
+  [
+    {
+      "action": {
+        "app": "excel",
+        "action": "set_cell",
+        "file_path": "/testbed/data/contacts.xlsx",
+        "row_idx": 1,
+        "column_idx": 1,
+        "text": "Name"
+      }
+    },
+    "Successfully write text to /testbed/data/contacts.xlsx"
+  ],
+  [
+    {
+      "action": {
+        "app": "excel",
+        "action": "set_cell",
+        "file_path": "/testbed/data/contacts.xlsx",
+        "row_idx": 1,
+        "column_idx": 2,
+        "text": "Phone"
+      }
+    },
+    "Successfully write text to /testbed/data/contacts.xlsx"
+  ],
+  [
+    {
+      "action": {
+        "app": "excel",
+        "action": "set_cell",
+        "file_path": "/testbed/data/contacts.xlsx",
+        "row_idx": 1,
+        "column_idx": 3,
+        "text": "Email"
+      }
+    },
+    "Successfully write text to /testbed/data/contacts.xlsx"
+  ],
+  [
+    {
+      "action": {
+        "app": "excel",
+        "action": "set_cell",
+        "file_path": "/testbed/data/contacts.xlsx",
+        "row_idx": 1,
+        "column_idx": 4,
+        "text": "Address"
+      }
+    },
+    "Successfully write text to /testbed/data/contacts.xlsx"
+  ],
+  [
+    {
+      "action": {
+        "app": "excel",
+        "action": "set_cell",
+        "file_path": "/testbed/data/contacts.xlsx",
+        "row_idx": 2,
+        "column_idx": 1,
+        "text": "Bob"
+      }
+    },
+    "Successfully write text to /testbed/data/contacts.xlsx"
+  ]
+]

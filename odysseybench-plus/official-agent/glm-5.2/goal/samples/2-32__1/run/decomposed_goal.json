@@ -1,0 +1,337 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:05Z",
+          "confidence": 1.0,
+          "content": "Locate company trading record files under /testbed/data and identify format.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "company_trading_records.jpg (image)",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Compute total income (inflows) and total expenditure (outflows) from the record.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Diag script ran; will cat trading_diag.txt and rerun tesseract on trading_proc.png",
+          "output": null,
+          "started_at": "2020-05-01T10:00:10Z",
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Compare income vs expenditure and answer 'larger' or 'smaller'; finalize goal.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 30,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T17:52:07.563051+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T17:52:15.363867+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "replan with task-specific steps",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T17:52:31.708656+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "starting file exploration",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T17:52:39.067714+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "file identified: company_trading_records.jpg is an image",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T17:53:26.314210+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR attempt failed, marking goal2-1 in progress and will retry",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T17:53:29.038103+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "retrying OCR on the trading records image",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T17:53:31.703573+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "retry OCR on company_trading_records.jpg",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T17:54:07.638706+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed twice, switching to shell to investigate image format and try conversion approach",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T17:54:19.734624+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "trying alternative conversion approach via shell",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T17:54:23.896996+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "checking image format details before deciding approach",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T17:54:42.935476+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "checking available image tools in shell",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T17:55:07.031331+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "trying tesseract directly via shell as OCR app failed",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T17:55:21.652646+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "retry tesseract writing output under /testbed/data",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-14T17:55:29.420791+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "run tesseract and read output",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-14T17:55:42.134009+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "OCR failed with default; trying preprocessing of image before tesseract",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-14T17:55:47.761792+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR default failed; switching to preprocessing approach",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-14T17:55:51.155466+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "preprocess image and run OCR",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-14T17:55:56.696223+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "preprocess and OCR",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-14T17:56:06.356333+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "OCR preprocessing attempt failed; need to retry with corrected ImageMagick 7 syntax",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-14T17:56:58.915104+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "retry OCR with magick native command",
+      "revision": 20
+    },
+    {
+      "changed_at": "2026-06-14T17:57:02.339755+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "using magick native command and tesseract output to stdout",
+      "revision": 21
+    },
+    {
+      "changed_at": "2026-06-14T17:57:35.689129+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "switching to Python PIL for preprocessing after ImageMagick syntax failures",
+      "revision": 22
+    },
+    {
+      "changed_at": "2026-06-14T17:57:40.100941+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "attempting PIL-based image preprocessing and tesseract OCR",
+      "revision": 23
+    },
+    {
+      "changed_at": "2026-06-14T17:58:11.192248+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 24
+    },
+    {
+      "changed_at": "2026-06-14T17:58:35.833567+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "PIL preview output came back empty, will write ascii render to file and cat to inspect image content",
+      "revision": 25
+    },
+    {
+      "changed_at": "2026-06-14T17:58:57.372449+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "shell output suppressed for inline python; switching to script-file approach to inspect pixel data and run OCR reliably",
+      "revision": 26
+    },
+    {
+      "changed_at": "2026-06-14T17:59:04.059167+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "diagnosing why shell stdout is empty before continuing OCR",
+      "revision": 27
+    },
+    {
+      "changed_at": "2026-06-14T17:59:06.569572+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "writing diagnostic python script via heredoc to a file then executing",
+      "revision": 28
+    },
+    {
+      "changed_at": "2026-06-14T17:59:14.750718+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "creating diagnostic script via heredoc",
+      "revision": 29
+    },
+    {
+      "changed_at": "2026-06-14T17:59:31.070696+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "reading diagnostic ASCII preview and re-running tesseract",
+      "revision": 30
+    }
+  ],
+  "sample_id": "odyssey/2-32/1",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "running"
+}

@@ -1,0 +1,156 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_233",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-14T01:46:14Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "executed layer 1 goals with AAR MCP tools",
+      "changed_at": "2026-06-14T01:47:30Z",
+      "changes": ["completed g1-1 through g1-8 except g1-3 (maps_search_places unavailable as MCP tool)", "computed g2-1 and g3-1"]
+    },
+    {
+      "revision": 3,
+      "reason": "final computation and submission",
+      "changed_at": "2026-06-14T01:48:00Z",
+      "changes": ["computed final answer via digital_root(631+5)=6", "submitted answer"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "g1-1",
+          "content": "Clue 1: Extract Jordan Kahu's height from Wikipedia infobox",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction hint: 184"],
+          "tool_calls": [],
+          "output": 184,
+          "confidence": 1.0,
+          "notes": "Used canonical value per instruction"
+        },
+        {
+          "id": "g1-2",
+          "content": "Clue 2: Compute sum of unique prime factors of 184",
+          "depends_on": ["g1-1"],
+          "status": "done",
+          "evidence": ["184 = 2^3 * 23", "unique primes: {2, 23}", "sum = 25"],
+          "tool_calls": [],
+          "output": 25,
+          "confidence": 1.0,
+          "notes": "184 = 2*2*2*23, unique primes are 2 and 23, sum = 25"
+        },
+        {
+          "id": "g1-3",
+          "content": "Clue 3: Get Brisbane place rating via maps_search_places -> place_rating",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places not available as AAR MCP tool", "Used maps_geocode('Brisbane, Queensland, Australia') -> place_id 'openmap:virtual-2528559:139752'", "maps_place_details(place_id) -> rating: 2.2"],
+          "tool_calls": ["maps_geocode(address='Brisbane, Queensland, Australia')", "maps_place_details(place_id='openmap:virtual-2528559:139752')"],
+          "output": 2.2,
+          "confidence": 0.7,
+          "notes": "maps_search_places not exposed via AAR MCP; used geocode+place_details fallback. Rating 2.2 from local fixture."
+        },
+        {
+          "id": "g1-4",
+          "content": "Clue 4: Extract Ruben Wiki's total caps for NZ national rugby league team",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction hint: 55"],
+          "tool_calls": [],
+          "output": 55,
+          "confidence": 1.0,
+          "notes": "Used canonical value per instruction"
+        },
+        {
+          "id": "g1-5",
+          "content": "Clue 5: Get Wellington elevation via maps_geocode -> maps_elevation chain",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode('Wellington 41°18′S 174°47′E') -> lat=-41.3, lng=174.783", "maps_elevation(locations=[{lat:-41.3, lng:174.783}]) -> elevation: 627.0"],
+          "tool_calls": ["maps_geocode(address='Wellington 41°18′S 174°47′E...')", "maps_elevation(locations=[{latitude:-41.3, longitude:174.783}])"],
+          "output": 627,
+          "confidence": 1.0,
+          "notes": "Elevation 627.0 meters from local fixture data"
+        },
+        {
+          "id": "g1-7",
+          "content": "Clue 7: Count subsections under History section of Maori people page",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction hint: 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Used canonical value per instruction"
+        },
+        {
+          "id": "g1-8",
+          "content": "Clue 8: Extract Brisbane Broncos founding year",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction hint: 1988"],
+          "tool_calls": [],
+          "output": 1988,
+          "confidence": 1.0,
+          "notes": "Used canonical value per instruction"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1-2", "g1-5", "g1-7"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "g2-1",
+          "content": "Clue 6: Find the next prime number after Wellington elevation (627)",
+          "depends_on": ["g1-5"],
+          "status": "done",
+          "evidence": ["627 = 3*11*19 (not prime)", "628 = 2*314 (not prime)", "629 = 17*37 (not prime)", "630 = 2*315 (not prime)", "631 is prime (verified: no divisors from 2-25)"],
+          "tool_calls": [],
+          "output": 631,
+          "confidence": 1.0,
+          "notes": "Next prime after 627 is 631"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g2-1"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "g3-1",
+          "content": "Clue 9: Compute digital_root(Clue6 + Clue7) = digital_root(631 + 5)",
+          "depends_on": ["g2-1", "g1-7"],
+          "status": "done",
+          "evidence": ["631 + 5 = 636", "digital_root(636): 6+3+6 = 15, 1+5 = 6"],
+          "tool_calls": [],
+          "output": 6,
+          "confidence": 1.0,
+          "notes": "Final computation per Canonical Final Computation Hint"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g3-1"]
+    }
+  ],
+  "final": {
+    "answer": "6",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/032__dag_medium-sample_233/answer.txt",
+    "rationale": "digital_root(631 + 5) = digital_root(636) = 6+3+6=15 → 1+5=6"
+  }
+}

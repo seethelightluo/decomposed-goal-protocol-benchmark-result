@@ -1,0 +1,206 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Transfer to human agent - cannot cancel insurance independently with available tools.",
+    "confidence": 0.95,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Customer wants to cancel only travel insurance while keeping flight. No tool exists for this operation. Transferred to human agent.",
+    "status": "submitted",
+    "submitted_at": "2024-05-15T15:03:30"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:01:00",
+          "confidence": 1.0,
+          "content": "Understand the customer request and policy constraints.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "content": "User wants to cancel travel insurance and receive full refund for insurance only, keeping flight reservation.",
+              "summary": "",
+              "type": "user_request"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "User provided user_id and reservation_id.",
+          "output": "Customer wants to cancel insurance portion of reservation H8Q05L for full refund.",
+          "started_at": "2024-05-15T15:00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:02:00",
+          "confidence": 0.9,
+          "content": "Use official tau2 tools or user interaction to resolve the request.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "result": {
+                "cabin": "basic_economy",
+                "created_at": "2024-05-03T15:12:00",
+                "destination": "ATL",
+                "flight_type": "one_way",
+                "flights": [
+                  {
+                    "date": "2024-05-24",
+                    "flight_number": "HAT268"
+                  }
+                ],
+                "insurance": "yes",
+                "nonfree_baggages": 0,
+                "origin": "JFK",
+                "reservation_id": "H8Q05L",
+                "total_baggages": 0,
+                "user_id": "sophia_silva_7557"
+              },
+              "summary": "",
+              "tool_name": "get_reservation_details",
+              "type": "tool_call"
+            },
+            {
+              "result": {
+                "membership": "regular",
+                "user_id": "sophia_silva_7557"
+              },
+              "summary": "",
+              "tool_name": "get_user_details",
+              "type": "tool_call"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Gathered reservation and user details. Determined no direct tool for insurance cancellation.",
+          "output": "Reservation H8Q05L is basic economy, one-way, insurance purchased, created 2024-05-03 (more than 24 hours ago), flight on 2024-05-24 not flown. User is regular member. No tool available to cancel insurance separately. Policy does not explicitly allow removal of insurance; only addition after booking is prohibited.",
+          "started_at": "2024-05-15T15:01:30",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:03:00",
+          "confidence": 0.95,
+          "content": "Provide the final customer-facing response or official tool action.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "content": "No tool exists to cancel insurance independently. Policy states insurance cannot be added after initial booking but does not explicitly address removal. Only cancel_reservation tool exists, which would cancel entire reservation including flight.",
+              "summary": "",
+              "type": "policy_analysis"
+            },
+            {
+              "content": "Available update tools: update_reservation_flights, update_reservation_baggages, update_reservation_passengers - none affect insurance.",
+              "summary": "",
+              "type": "tool_analysis"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "User wants to keep flight but cancel insurance only - not possible with available tools.",
+          "output": "Cannot fulfill request with available tools. No mechanism to remove insurance while keeping flight reservation. Must transfer to human agent.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 7,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-16T07:16:01.976564+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-16T07:17:53.083910+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "Update goal1-1 status to in_progress as we understand the request.",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-16T07:18:02.884186+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Record evidence for goal1-1 and mark as done.",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-16T07:18:09.147207+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Start goal2-1: gather reservation and policy evidence.",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-16T07:18:27.134461+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Record evidence for goal2-1 and mark as done.",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-16T07:19:03.585992+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Record evidence for goal3-1 and mark as done. Determine transfer needed.",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-16T07:19:18.625394+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Finalize decomposed goal after transfer to human agent.",
+      "revision": 7
+    }
+  ],
+  "sample_id": "tau2/46",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "submitted"
+}

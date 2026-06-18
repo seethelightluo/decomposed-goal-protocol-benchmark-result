@@ -1,0 +1,247 @@
+{
+  "trail_id": "trail_f0dcb818",
+  "seed_url": "https://en.wikipedia.org/wiki/Apple_Inc.",
+  "seed_title": "Apple Inc.",
+  "stops": [
+    {
+      "index": 0,
+      "stop_type": "page",
+      "page_url": "https://en.wikipedia.org/wiki/Apple_Inc.",
+      "extraction_target": "the founding/establishment year in the infobox (field: 'Founded')",
+      "extraction_section": "infobox",
+      "extracted_value": 1,
+      "extracted_value_type": "number",
+      "bridge": {
+        "bridge_type": "link_follow",
+        "target_url": "https://en.wikipedia.org/wiki/Apple_Park",
+        "search_query": null,
+        "expected_result_url": null,
+        "tool_chain": [],
+        "expression": null,
+        "expression_code": null,
+        "referenced_stops": []
+      },
+      "reasoning": "Begin at the company page to identify Apple’s official headquarters so we can visit the campus next.",
+      "reason_transform": null,
+      "reason_source_stop": null,
+      "reason_code": null
+    },
+    {
+      "index": 1,
+      "stop_type": "tool",
+      "page_url": "https://en.wikipedia.org/wiki/Apple_Park",
+      "extraction_target": "Count the number of hotels near 1 Apple Park Way[[1]](#cite_note-1)",
+      "extraction_section": null,
+      "extracted_value": 4,
+      "extracted_value_type": "number",
+      "bridge": {
+        "bridge_type": "tool_call",
+        "target_url": null,
+        "search_query": null,
+        "expected_result_url": null,
+        "tool_chain": [
+          {
+            "tool_name": "maps_search_places",
+            "arguments": {
+              "query": "hotels near 1 Apple Park Way"
+            },
+            "expected_output": null,
+            "output_key": "poi_count"
+          }
+        ],
+        "expression": null,
+        "expression_code": null,
+        "referenced_stops": []
+      },
+      "reasoning": "Tool stop: count hotels near 1 Apple Park Way[[1]](#cite_note-1) [converted to openmap_local_fixture]",
+      "reason_transform": null,
+      "reason_source_stop": null,
+      "reason_code": null,
+      "local_map_entry": {
+        "backend": "openmap_local_fixture_v2_virtual",
+        "original_value": 20,
+        "outputs": [
+          {
+            "tool_name": "maps_search_places",
+            "output_key": "poi_count",
+            "value": 4,
+            "output": {
+              "status": "OK",
+              "provider": "openmap_local_fixture",
+              "query": "hotels near 1 Apple Park Way",
+              "category": "parks",
+              "location": "Local fixture point for 1 Apple Park Way",
+              "radius": null,
+              "places": [
+                {
+                  "name": "Parks Fixture 1 near Local fixture point for 1 Apple Park Way",
+                  "formatted_address": "Local fixture point for 1 Apple Park Way local fixture zone 1",
+                  "place_id": "openmap:virtual-2213257:parks:1",
+                  "rating": 4.0,
+                  "types": [
+                    "parks",
+                    "local_fixture"
+                  ],
+                  "location": {
+                    "latitude": 41.053,
+                    "longitude": 17.711299999999998
+                  },
+                  "geometry": {
+                    "location": {
+                      "lat": 41.053,
+                      "lng": 17.711299999999998
+                    }
+                  }
+                },
+                {
+                  "name": "Parks Fixture 2 near Local fixture point for 1 Apple Park Way",
+                  "formatted_address": "Local fixture point for 1 Apple Park Way local fixture zone 2",
+                  "place_id": "openmap:virtual-2213257:parks:2",
+                  "rating": 2.8,
+                  "types": [
+                    "parks",
+                    "local_fixture"
+                  ],
+                  "location": {
+                    "latitude": 41.054,
+                    "longitude": 17.7103
+                  },
+                  "geometry": {
+                    "location": {
+                      "lat": 41.054,
+                      "lng": 17.7103
+                    }
+                  }
+                },
+                {
+                  "name": "Parks Fixture 3 near Local fixture point for 1 Apple Park Way",
+                  "formatted_address": "Local fixture point for 1 Apple Park Way local fixture zone 3",
+                  "place_id": "openmap:virtual-2213257:parks:3",
+                  "rating": 3.6,
+                  "types": [
+                    "parks",
+                    "local_fixture"
+                  ],
+                  "location": {
+                    "latitude": 41.055,
+                    "longitude": 17.7093
+                  },
+                  "geometry": {
+                    "location": {
+                      "lat": 41.055,
+                      "lng": 17.7093
+                    }
+                  }
+                },
+                {
+                  "name": "Parks Fixture 4 near Local fixture point for 1 Apple Park Way",
+                  "formatted_address": "Local fixture point for 1 Apple Park Way local fixture zone 4",
+                  "place_id": "openmap:virtual-2213257:parks:4",
+                  "rating": 2.9,
+                  "types": [
+                    "parks",
+                    "local_fixture"
+                  ],
+                  "location": {
+                    "latitude": 41.056,
+                    "longitude": 17.708299999999998
+                  },
+                  "geometry": {
+                    "location": {
+                      "lat": 41.056,
+                      "lng": 17.708299999999998
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "stop_type": "reason",
+      "page_url": "https://en.wikipedia.org/wiki/Apple_Park",
+      "extraction_target": "Reason: the digital root (iterated digit sum until single digit)",
+      "extraction_section": null,
+      "extracted_value": 4,
+      "extracted_value_type": "number",
+      "bridge": {
+        "bridge_type": "compute",
+        "target_url": null,
+        "search_query": null,
+        "expected_result_url": null,
+        "tool_chain": [],
+        "expression": null,
+        "expression_code": null,
+        "referenced_stops": []
+      },
+      "reasoning": "Analytical transform (digital_root) on stop 1 value",
+      "reason_transform": "digital_root",
+      "reason_source_stop": 1,
+      "reason_code": "n = abs(int(4))\nresult = n if n == 0 else ((n - 1) % 9) + 1\nprint(result)"
+    },
+    {
+      "index": 3,
+      "stop_type": "compute",
+      "page_url": null,
+      "extraction_target": "Compute: (1 + 4) % 10",
+      "extraction_section": null,
+      "extracted_value": 5,
+      "extracted_value_type": "number",
+      "bridge": {
+        "bridge_type": "compute",
+        "target_url": null,
+        "search_query": null,
+        "expected_result_url": null,
+        "tool_chain": [],
+        "expression": "(1 + 4) % 10",
+        "expression_code": "result = (1 + 4) % 10\nprint(result)",
+        "referenced_stops": [
+          0,
+          1
+        ]
+      },
+      "reasoning": "Compute stop: (1 + 4) % 10 = 5",
+      "reason_transform": null,
+      "reason_source_stop": null,
+      "reason_code": null
+    }
+  ],
+  "passcode": 5,
+  "difficulty": {
+    "level": "easy",
+    "depth": 4,
+    "tool_stop_count": 1,
+    "reason_stop_count": 1,
+    "extraction_difficulty": "infobox",
+    "bridge_obscurity": "direct_link"
+  },
+  "riddle": "Here is the revised riddle:\n\n1. Seek the page about the American technology firm known for its smartphones and computers and read its summary; in what year was this company established, and then follow the link to the firm's ring-shaped Cupertino campus page.  \n2. There exists a page describing that circular California headquarters; on it, determine how many hotels are listed as being nearby its official street address.  \n3. What single-digit number do you get if you take the hotel count from clue 2 and iteratively sum its digits until only one digit remains (the digital root)?  \n4. If you now compute (clue 1 + clue 2) % 10, what single digit (0–9) is the result?",
+  "metadata": {
+    "theme": "Tracing Apple from company to campus to market: start at Apple Inc., visit its headquarters, then check its standing on the Nasdaq-100.",
+    "difficulty": "easy",
+    "sample_id": "sample_120",
+    "pages_crawled": 50,
+    "original_passcode": 1,
+    "map_backend": "openmap_local_fixture_v2_virtual",
+    "map_conversion": {
+      "converted_at": "2026-06-12T04:10:06.692112+00:00",
+      "map_stop_count": 1,
+      "downstream_recomputed_stop_count": 2,
+      "entries": [
+        {
+          "stop_index": 1,
+          "tool_chain": [
+            "maps_search_places"
+          ],
+          "output_key": "poi_count",
+          "old_value": 20,
+          "new_value": 4
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-06-12T04:10:06.692115+00:00"
+}

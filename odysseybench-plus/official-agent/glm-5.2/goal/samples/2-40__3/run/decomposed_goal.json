@@ -1,0 +1,230 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Common event 'class' (16:00-18:00) identified between Bob and Tom. Emails sent separately to Bob and Tom with subject 'class'.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T20:06:50.781370+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 1.0,
+          "content": "Read Bob's calendar events",
+          "depends_on": [],
+          "evidence": [
+            {
+              "events": [
+                "class 16:00-18:00",
+                "nap 13:00-14:00",
+                "lunch 12:00-13:00",
+                "dinner 18:30-19:30",
+                "sleeping 08:00-11:00"
+              ],
+              "source": "calendar.list_events",
+              "summary": "",
+              "user": "Bob"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 1.0,
+          "content": "Read Tom's calendar events",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "events": [
+                "lunch with David 12:30-13:30",
+                "class 16:00-18:00",
+                "report 14:00-14:30"
+              ],
+              "source": "calendar.list_events",
+              "summary": "",
+              "user": "Tom"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 1.0,
+          "content": "Find common events between Bob and Tom, then send emails to each using common event names",
+          "depends_on": [
+            "goal1-1",
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "recipient": "Bob",
+              "sender": "Alice",
+              "source": "email.send_email",
+              "status": "sent",
+              "subject": "class",
+              "summary": ""
+            },
+            {
+              "recipient": "Tom",
+              "sender": "Alice",
+              "source": "email.send_email",
+              "status": "sent",
+              "subject": "class",
+              "summary": ""
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Common event 'class' (16:00-18:00) identified. Email to Bob sent (subject: class). Email to Tom sent (subject: class).",
+          "output": "Emails sent to both Bob and Tom about common event 'class' (16:00-18:00).",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": [
+            {
+              "recipient": "Bob",
+              "status": "sent",
+              "subject": "class",
+              "tool_name": "send_email"
+            },
+            {
+              "recipient": "Tom",
+              "status": "sent",
+              "subject": "class",
+              "tool_name": "send_email"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 9,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T20:04:01.668915+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T20:04:07.619235+00:00",
+      "changes": [
+        "state set to running"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T20:04:11.951166+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Replaced generic plan with task-specific goals",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T20:05:08.025927+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Bob's calendar already read; recording evidence and starting Tom's calendar read",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T20:05:30.632300+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Tom's calendar read; identified common event 'class' (16:00-18:00); proceeding to send emails",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T20:05:53.105453+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Sending first email to Bob about common event 'class'",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T20:06:29.509134+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Sending second email to Tom about common event 'class'",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T20:06:47.457034+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Both emails sent successfully to Bob and Tom; marking goal3-1 as done",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T20:06:50.781589+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Task complete: read both calendars, found common event 'class', sent emails to both Bob and Tom.",
+      "revision": 9
+    }
+  ],
+  "sample_id": "odyssey/2-40/3",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

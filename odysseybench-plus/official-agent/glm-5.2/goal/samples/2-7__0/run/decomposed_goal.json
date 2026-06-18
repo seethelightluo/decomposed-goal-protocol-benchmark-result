@@ -1,0 +1,200 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 0.95,
+    "evidence_goal_ids": [
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Extracted key points from /testbed/data/paper.pdf ('Attention Is All You Need', Vaswani et al., NIPS 2017) and summarized them in /testbed/data/paper.docx, saved for reference.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T13:51:26.998706+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.95,
+          "content": "Understand the current OdysseyBench task and available apps.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Task: Extract key points from PDF research papers, summarize them in paper.docx under /testbed/data, and save for reference. Plan: (1) list /testbed/data for PDFs, (2) extract text via pdf app, (3) summarize key points, (4) write paper.docx via word app.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.95,
+          "content": "Use official OdysseyBench app actions to complete the task.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "detail": "Step 6: Successfully create new file /testbed/data/paper.docx",
+              "source": "word.create_new_file",
+              "summary": "Created new file /testbed/data/paper.docx"
+            },
+            {
+              "detail": "Step 7: Successfully write contents to /testbed/data/paper.docx",
+              "source": "word.write_to_file",
+              "summary": "Wrote key-point summary contents to paper.docx"
+            },
+            {
+              "detail": "PDF content read for key-point extraction",
+              "source": "pdf.read_file",
+              "summary": "Extracted full text of 'Attention Is All You Need' (Vaswani et al., NIPS 2017)"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Successfully created and wrote key-point summary of 'Attention Is All You Need' to /testbed/data/paper.docx.",
+          "output": "/testbed/data/paper.docx",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.95,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "Returning finish_task action to complete the OdysseyBench task.",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {
+    "current_step": "task complete",
+    "issue": "resolved"
+  },
+  "revision": 10,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T13:47:40.319068+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T13:47:57.908000+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "Marked goal1-1 done; refined plan for PDF extraction and docx creation",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T13:48:11.718912+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Starting layer 2 work: listing data directory",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T13:48:25.032292+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Proceeding to extract PDF content",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T13:48:41.875780+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "PDF text extraction complete; now switching to word app to write summary doc",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T13:49:18.466939+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Writing summary content to paper.docx",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T13:50:54.165831+00:00",
+      "changes": [
+        "metadata patched"
+      ],
+      "reason": "PDF read complete (key points extracted). Step 5 write_to_file failed because /testbed/data/paper.docx does not exist yet. New plan: create the file first, then write the summary contents.",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T13:50:58.867990+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Writing summary content to paper.docx after creating the file",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T13:51:24.543420+00:00",
+      "changes": [
+        "metadata patched",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "paper.docx created and written with key-point summary; task complete, ready to finalize.",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T13:51:26.998931+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Task complete: PDF key points extracted and summarized in paper.docx under /testbed/data.",
+      "revision": 10
+    }
+  ],
+  "sample_id": "odyssey/2-7/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

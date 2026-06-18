@@ -1,0 +1,251 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 0.95,
+    "evidence_goal_ids": [],
+    "notes": "Read business_travel.jpg via tesseract OCR. Identified recipients Bob and Tom. Sent Business Travel Notification emails to both Bob and Tom successfully.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T20:48:54.773470+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.5,
+          "content": "List /testbed/data to find the business traveling image and bussiness_travel.eml files",
+          "depends_on": [],
+          "evidence": [
+            {
+              "directory": "/testbed/data",
+              "files": [
+                "business_travel.jpg",
+                "daily_schedule.jpg"
+              ],
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "Listing files via shell",
+          "output": "business_travel.jpg, daily_schedule.jpg",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 0.9,
+          "content": "Read business travel image via OCR to extract staff travel details",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "raw": "business Travel notification\n\nDear Bob and Ton,\n\nYou are requaved to travel to our New York office for a business nesting.\nPlease arvmge your travel accordingly.\n\nBest regards,\nYour company",
+              "result": "Business Travel notification - Dear Bob and Tom - travel to New York office for business meeting",
+              "summary": "",
+              "tool": "shell.tesseract"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Trying tesseract directly via shell to OCR business_travel.jpg",
+          "output": "Business Travel notification. Dear Bob and Tom, You are required to travel to our New York office for a business meeting. Please arrange your travel accordingly.",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Send business travel notification email to corresponding staff (Bob and Tom) via email app. The .eml file does not exist, so compose the email from the image content.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "Sending business travel notification email to Bob and Tom",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 17,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T20:43:14.673207+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T20:43:24.937760+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Adding detailed plan for the task",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T20:43:26.787723+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Proceeding with shell to list files",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T20:43:29.262161+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Reset goal1-1 to in_progress to actually list files",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T20:43:42.216256+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Files listed: business_travel.jpg and daily_schedule.jpg found in /testbed/data. Proceeding to OCR.",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T20:44:21.112704+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed for business_travel.jpg, retrying recognize_file",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T20:45:09.941095+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed twice for business_travel.jpg, switching to llm app to analyze image content",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T20:45:52.415299+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed twice, switching to shell to try alternative OCR tools (tesseract/python) and search for .eml file",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T20:46:07.587151+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Trying shell-based OCR tools (tesseract, python pytesseract) to read business_travel.jpg",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T20:46:18.452554+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Run tesseract directly to OCR business_travel.jpg",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T20:46:20.449379+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running tesseract directly via shell to OCR business_travel.jpg",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T20:46:32.966059+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "OCR completed; identified staff Bob and Tom. Now searching for business_travel.eml.",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T20:46:36.878020+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR via tesseract succeeded; extracted staff names Bob and Tom, destination New York office.",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-14T20:46:41.461115+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Searching the filesystem for business_travel.eml file.",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-14T20:47:04.407208+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "No .eml file found in filesystem; need to compose and send business travel notification email from image content to corresponding staff (Bob and Tom). Switching to email app.",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-14T20:47:14.487678+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Composing and sending business travel notification email to Bob and Tom via email app",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-14T20:48:54.773639+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 17
+    }
+  ],
+  "sample_id": "odyssey/2-45/1",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

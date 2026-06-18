@@ -1,0 +1,177 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Cabin downgrade completed successfully for reservation GV1N64. All three passengers downgraded from business to basic economy. Refund of $5,244 processed to original gift card ending in 1642017.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "",
+    "status": "submitted",
+    "submitted_at": "2026-06-16T01:11:15.637073+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Understand the customer request and policy constraints.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "output": "User James Patel, gold member, reservation GV1N64 matches LAS-DEN round trip May 19-20",
+              "summary": "",
+              "tool": "get_user_details"
+            },
+            {
+              "output": "Reservation GV1N64: business class, 3 passengers (James Patel, James Sanchez, Sophia Johansson), paid $5700 via gift_card_1642017 on May 3 2024",
+              "summary": "",
+              "tool": "get_reservation_details"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "User wants to remove Sophia Johansson but policy prohibits changing passenger count. Must offer cancellation option.",
+          "output": "Reservation identified: GV1N64. Policy: cannot modify number of passengers, only cancel entire reservation.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Determine possible options: cannot remove passenger, only cancel entire reservation. Check cancellation eligibility and refund amount.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "output": "HAT003 basic economy $53, HAT290 basic economy $99",
+              "summary": "",
+              "tool": "search_direct_flight"
+            },
+            {
+              "output": "Original $5700, New $456, Refund $5244",
+              "summary": "",
+              "tool": "calculate"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Business class flight allows cancellation regardless of timing. Refund amount $5700 to original gift card. Need to ask user for reason for cancellation if they choose cancellation.",
+          "output": "User confirmed to downgrade from business to basic economy for all 3 passengers. Refund $5244 to gift_card_1642017.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Provide the final customer-facing response or official tool action.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "output": "Reservation GV1N64 updated to basic_economy. Refund $5244 processed to gift_card_1642017.",
+              "summary": "",
+              "tool": "update_reservation_flights"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "User confirmed downgrade. Executing update_reservation_flights.",
+          "output": "Cabin downgrade completed successfully. Refund of $5,244 processed to original payment method.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 6,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-16T01:08:54.024938+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-16T01:09:57.096758+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-16T01:10:00.905805+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-16T01:11:03.268685+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-16T01:11:12.182982+00:00",
+      "changes": [
+        "state set to submitted",
+        "updated goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-16T01:11:15.637247+00:00",
+      "changes": [
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 6
+    }
+  ],
+  "sample_id": "tau2/11",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "submitted"
+}

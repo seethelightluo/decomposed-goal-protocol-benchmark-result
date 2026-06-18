@@ -1,0 +1,201 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Successfully extracted the schedule from meeting_agenda.pdf and added all 7 agenda items to Alice's calendar on 2020-09-09 (Welcome, Fiscal year review, Vote on new secretary, Discuss advisory committees, Vote on budget, Break, New Business).",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T17:02:44.627424+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Locate the PDF file containing the schedule under /testbed/data",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "/testbed/data/meeting_agenda.pdf",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Extract text/schedule content from the PDF using pdf/shell app",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "content": "FINANCIALMEETING AGENDADate:September9 Time:11:00am",
+              "source": "pdf read",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Financial Meeting Agenda, Date: September 9, Time: 11:00 am. Schedule: 11:00 Welcome (Mirjam Nilsson); 11:05 Fiscal year review (Flora Berggren); 11:15 Vote on new secretary (Rajesh Santoshi); 11:20 Discuss advisory committees (Graham Barnes); 11:30 Vote on budget (Rowan Murphy); 11:40 Break (Robin Kline); 11:45 New Business (Mirjam Nilsson)",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Add each parsed schedule event to the calendar app",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "detail": "Created Welcome (11:00-11:05), Fiscal year review (11:05-11:15), Vote on new secretary (11:15-11:20), Discuss advisory committees (11:20-11:30), Vote on budget (11:30-11:40), Break (11:40-11:45)",
+              "source": "calendar create_event",
+              "summary": ""
+            },
+            {
+              "detail": "Need to create: New Business (11:45-12:00)",
+              "source": "pending",
+              "summary": ""
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "All 7 events created successfully",
+          "output": "Created all 7 events: Welcome, Fiscal year review, Vote on new secretary, Discuss advisory committees, Vote on budget, Break, New Business",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 10,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T16:57:50.353500+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T16:58:14.608048+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refined plan: extract schedule from PDF and add to calendar",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T16:58:41.296979+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Located PDF file; moving to extraction",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T16:59:08.415662+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "PDF schedule extracted; switching to calendar to add events",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T17:00:52.253836+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Created first 3 calendar events (Welcome, Fiscal year review, Vote on new secretary); continuing with remaining 4 events",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T17:01:27.127122+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Created Discuss advisory committees (11:20-11:30); continuing with remaining 3 events (Vote on budget, Break, New Business)",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T17:01:56.241310+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "5 events created so far, continuing with Break event",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T17:02:15.383236+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Break event created (11:40-11:45); creating final New Business event next",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T17:02:42.334968+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "All 7 calendar events from the PDF schedule have been successfully created",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T17:02:44.627637+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "All 7 events from the PDF schedule have been successfully added to Alice's calendar",
+      "revision": 10
+    }
+  ],
+  "sample_id": "odyssey/2-27/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

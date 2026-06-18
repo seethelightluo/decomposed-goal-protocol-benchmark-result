@@ -1,0 +1,202 @@
+[
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "email"
+      }
+    },
+    "Successfully switched to app: email. Available actions:\n- send_email\n- list_emails\n- read_email"
+  ],
+  [
+    {
+      "action": {
+        "app": "email",
+        "action": "list_emails",
+        "username": "Bob"
+      }
+    },
+    "No emails found for Bob."
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "ls -la /testbed/data/"
+      }
+    },
+    "total 20\ndrwxrwxr-x 2 ubuntu ubuntu  4096 Jun 13 03:05 .\ndrwxrwxr-x 5 ubuntu ubuntu  4096 Jun 13 18:49 ..\n-rw-rw-r-- 1 ubuntu ubuntu 11613 Jun 13 03:05 business_travel_notification.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/business_travel_notification.jpg"
+      }
+    },
+    "Failed to recognize text from /testbed/data/business_travel_notification.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "file /testbed/data/business_travel_notification.jpg"
+      }
+    },
+    "/bin/bash: line 1: file: command not found"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 -c \"from PIL import Image; img = Image.open('/testbed/data/business_travel_notification.jpg'); print(img.size, img.format, img.mode)\""
+      }
+    },
+    "File \"<string>\", line 1\n    from\n        ^\nSyntaxError: invalid syntax"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 << 'EOF'\nfrom PIL import Image\nimg = Image.open('/testbed/data/business_travel_notification.jpg')\nprint(img.size, img.format, img.mode)\nEOF"
+      }
+    },
+    "/bin/bash: line 5: warning: here-document at line 1 delimited by end-of-file (wanted `EOF')\nTraceback (most recent call last):\n  File \"<stdin>\", line 4, in <module>\n(600, 200) JPEG RGB\nNameError: name 'EOF' is not defined"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "find /testbed -type f 2>/dev/null | head -100"
+      }
+    },
+    "/testbed/data/business_travel_notification.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/business_travel_notification.jpg"
+      }
+    },
+    "Failed to recognize text from /testbed/data/business_travel_notification.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "which tesseract; python3 -c \"import pytesseract; print('pytesseract available')\" 2>&1; python3 -c \"import easyocr; print('easyocr available')\" 2>&1"
+      }
+    },
+    "/usr/bin/tesseract\n  File \"<string>\", line 1\n    import\n          ^\nSyntaxError: invalid syntax"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "tesseract /testbed/data/business_travel_notification.jpg /tmp/notification_text 2>&1; cat /tmp/notification_text.txt"
+      }
+    },
+    "Error, could not create TXT output file: No such file or directory\ncat: /tmp/notification_text.txt: No such file or directory"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "mkdir -p /testbed/data/tmp_ocr && tesseract /testbed/data/business_travel_notification.jpg /testbed/data/tmp_ocr/out 2>&1; cat /testbed/data/tmp_ocr/out.txt 2>&1"
+      }
+    },
+    "Estimating resolution as 97\nbusiness Travel notification\n\nDear Bob and Ton,\n\nYou are requived to travel to our New York office for a business nesting.\nPlease arvmge your travel accordingly.\n\nBest regards,\nYour company"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "printf '%s\\n' 'from PIL import Image' 'import pytesseract' \"img = Image.open('/testbed/data/business_travel_notification.jpg')\" 'img_large = img.resize((img.size[0]*4, img.size[1]*4), Image.LANCZOS)' 'print(pytesseract.image_to_string(img_large))' > /testbed/data/tmp_ocr/ocr.py && python3 /testbed/data/tmp_ocr/ocr.py"
+      }
+    },
+    "from PIL import Image\nimport pytesseract\nimg"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cd /testbed/data/tmp_ocr && python3 ocr.py"
+      }
+    },
+    "python3: can't open file '/testbed/data/tmp_ocr/ocr.py': [Errno 2] No such file or directory"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cat > /testbed/data/tmp_ocr/ocr.py << 'PYEOF'\nfrom PIL import Image, ImageOps, ImageFilter\nimport pytesseract\nimg = Image.open('/testbed/data/business_travel_notification.jpg').convert('L')\nimg = ImageOps.autocontrast(img)\nimg = img.resize((img.size[0]*5, img.size[1]*5), Image.LANCZOS)\nimg = img.filter(ImageFilter.SHARPEN)\nprint(pytesseract.image_to_string(img))\nPYEOF\npython3 /testbed/data/tmp_ocr/ocr.py"
+      }
+    },
+    "Business Travel Notification\n\nDear Bob and Tom,\n\nYou are required to travel to our New York office for a business meeting.\nPlease arrange your travel accordingly.\n\nBest regards,\nYour Company"
+  ]
+]

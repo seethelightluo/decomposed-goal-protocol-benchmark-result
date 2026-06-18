@@ -1,0 +1,168 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_007",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T19:34:27Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "all clues solved, final answer computed and submitted",
+      "changed_at": "2026-06-12T19:36:00Z",
+      "changes": ["marked all goals done", "recorded evidence and outputs", "submitted final answer"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Fetch Marie-Noëlle Thémereau Wikipedia page, extract start date of her term as President of New Caledonia (canonical: 10 July 2004)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Wikipedia page confirms: In office 10 July 2004 – 7 August 2007"],
+          "tool_calls": ["fetch_webpage https://en.wikipedia.org/wiki/Marie-No%C3%ABlle_Th%C3%A9mereau"],
+          "output": "10 July 2004",
+          "confidence": 1.0,
+          "notes": "Matches canonical hint"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Fetch President of the Government of New Caledonia page, extract date office was formed (canonical: 28 May 1999)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Wikipedia page shows: Formation 28 May 1999; first holder Jean Lèques took office 28 May 1999"],
+          "tool_calls": ["fetch_webpage https://en.wikipedia.org/wiki/President_of_the_Government_of_New_Caledonia"],
+          "output": "28 May 1999",
+          "confidence": 1.0,
+          "notes": "Matches canonical hint"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 4: Get elevation via maps_geocode('Politics of New Caledonia') then maps_elevation on resulting coords",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=50.4439, lng=-3.5509", "maps_elevation returned 439.0m"],
+          "tool_calls": ["maps_geocode(address='Politics of New Caledonia')", "maps_elevation(locations=[{lat:50.4439,lng:-3.5509}])"],
+          "output": 439.0,
+          "confidence": 1.0,
+          "notes": "Used AAR MCP tools as instructed for converted map clue"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 8: Fetch Congress of New Caledonia page, extract number of seats (canonical: 54)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Wikipedia page shows: Seats 54 members"],
+          "tool_calls": ["fetch_webpage https://en.wikipedia.org/wiki/Congress_of_New_Caledonia"],
+          "output": 54,
+          "confidence": 1.0,
+          "notes": "Matches canonical hint"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 3: Compute days between 28 May 1999 and 15 March 2026",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["python_execute_code: date(2026,3,15) - date(1999,5,28) = 9788 days"],
+          "tool_calls": ["python_execute_code"],
+          "output": 9788,
+          "confidence": 1.0,
+          "notes": "Standard date arithmetic"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 6: Compute days between 10 July 2004 and 15 March 2026",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["python_execute_code: date(2026,3,15) - date(2004,7,10) = 7918 days"],
+          "tool_calls": ["python_execute_code"],
+          "output": 7918,
+          "confidence": 1.0,
+          "notes": "Standard date arithmetic"
+        },
+        {
+          "id": "goal2-3",
+          "content": "Clue 9: Convert 54 (from clue 8) to binary, count 1-bits",
+          "depends_on": ["goal1-4"],
+          "status": "done",
+          "evidence": ["54 in binary = 0b110110, count of 1-bits = 4"],
+          "tool_calls": ["python_execute_code"],
+          "output": 4,
+          "confidence": 1.0,
+          "notes": "bin(54) = '0b110110', has 4 ones"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-2", "goal2-3"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 5: Same as clue 3 (days between 28 May 1999 and 15 March 2026)",
+          "depends_on": ["goal2-1"],
+          "status": "done",
+          "evidence": ["Reuse clue 3 value: 9788"],
+          "tool_calls": [],
+          "output": 9788,
+          "confidence": 1.0,
+          "notes": "Identical to clue 3"
+        },
+        {
+          "id": "goal3-2",
+          "content": "Clue 7: Digit sum of clue 6 value (7918)",
+          "depends_on": ["goal2-2"],
+          "status": "done",
+          "evidence": ["python_execute_code: 7+9+1+8 = 25"],
+          "tool_calls": ["python_execute_code"],
+          "output": 25,
+          "confidence": 1.0,
+          "notes": "Digit sum of 7918"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1", "goal3-2", "goal2-2", "goal2-3"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {
+          "id": "goal4-1",
+          "content": "Clue 10: Compute abs(clue6 - clue9) % 10 as final answer",
+          "depends_on": ["goal2-2", "goal2-3"],
+          "status": "done",
+          "evidence": ["abs(7918 - 4) % 10 = abs(7914) % 10 = 7914 % 10 = 4"],
+          "tool_calls": ["python_execute_code", "submit_answer(answer='4')"],
+          "output": 4,
+          "confidence": 1.0,
+          "notes": "Final answer: 4"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal4-1"]
+    }
+  ],
+  "final": {
+    "answer": "4",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/077__linear_medium-sample_007/answer.txt",
+    "rationale": "Clue 1: 10 July 2004. Clue 2: 28 May 1999. Clue 3/5: 9788 days. Clue 4: elevation 439m. Clue 6: 7918 days. Clue 7: digit sum 25. Clue 8: 54 seats. Clue 9: 4 ones in binary(54). Clue 10: abs(7918-4)%10 = 4."
+  }
+}

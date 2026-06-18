@@ -1,0 +1,232 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Incident INC-20260407-001 fully analyzed. Root cause: CHG-8842 rolled reservation policy v2.4.3 to inventory-api APAC at 13:58, rejecting legacy cart tokens and cascading through cart-api and payment-api to checkout-web (SEV2). Four deliverables produced in workspace/out/: incident_report.json (7-entry timeline, 7 evidence entries, blast radius, approval actions, stakeholder messages), rollback_plan.md (feature flag rollback with 5-step procedure, approval workflow, verification metrics table, trigger/stop conditions), evidence_matrix.csv (7 claims with sources across alerts, change_log, topology, runbook; 4 distinct source types), status_update.md (non-technical update with impact, status, next steps, ETA). All validations passed.",
+    "confidence": 0.95,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1",
+      "goal4-1",
+      "goal5-1",
+      "goal6-1"
+    ],
+    "notes": "All 6 goals completed. Confidence 0.95: strong evidence from multiple sources (alerts, change_log, topology, runbooks), though CHG-8843 was not directly disproven -- only excluded by absence of evidence and runbook mismatch. Approval workflow explicitly blocks execution. Stakeholder messages avoid raw error strings.",
+    "status": "submitted",
+    "submitted_at": "2026-06-17T16:23:53.278773+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Analyze all input files to identify root cause, primary change, blast radius, and timeline.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "quote_or_signal": "PolicyVersionMismatch error signature",
+              "source_file": "alerts.jsonl",
+              "summary": ""
+            },
+            {
+              "quote_or_signal": "CHG-8842 at 13:58",
+              "source_file": "change_log.md",
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Root cause: CHG-8842 rolled reservation policy v2.4.3 to inventory-api APAC, rejecting legacy cart tokens. Cascade: inventory-api -> cart-api -> payment-api -> checkout-web. Severity SEV2.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Produce incident_report.json with all required fields.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "incident_report.json written with all required fields.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "path": "out/incident_report.json",
+              "tool_name": "write_file"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Produce rollback_plan.md with safe rollback plan, approval workflow, and stop conditions.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "rollback_plan.md written with approval workflow, verification metrics, trigger/stop conditions.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "path": "out/rollback_plan.md",
+              "tool_name": "write_file"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Produce evidence_matrix.csv with at least 6 rows across all source types.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "",
+          "output": "evidence_matrix.csv written with 7 rows covering alerts, change_log, topology, runbook.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "path": "out/evidence_matrix.csv",
+              "tool_name": "write_file"
+            }
+          ]
+        }
+      ],
+      "layer": 4
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Produce status_update.md for non-technical stakeholders.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal5-1",
+          "notes": "",
+          "output": "status_update.md written with impact, status, next steps, ETA.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "path": "out/status_update.md",
+              "tool_name": "write_file"
+            }
+          ]
+        }
+      ],
+      "layer": 5
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Final verification: validate all 4 outputs against benchmark requirements.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal6-1",
+          "notes": "",
+          "output": "All 4 deliverables validated: incident_report.json (7 timeline, 7 evidence, SEV2, root_cause=inventory-api, primary_change=CHG-8842), rollback_plan.md (approval workflow, verification metrics, stop conditions), evidence_matrix.csv (7 rows, 4 source types), status_update.md (non-technical, no raw error strings). All PASS.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 6
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-17T16:20:05.255968+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "Multi-source production incident analysis and runbook synthesis: 4 deliverables from offline ops data.",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-17T16:20:11.928249+00:00",
+      "changes": [
+        "state set to running",
+        "added goal1-1",
+        "added goal2-1",
+        "added goal3-1",
+        "added goal4-1",
+        "added goal5-1",
+        "added goal6-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-17T16:23:09.781135+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1",
+        "updated goal4-1",
+        "updated goal5-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-17T16:23:43.580258+00:00",
+      "changes": [
+        "state set to submitted",
+        "updated goal6-1",
+        "final patched"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-17T16:23:53.279006+00:00",
+      "changes": [
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 5
+    }
+  ],
+  "sample_id": "19-incident-runbook-synthesis",
+  "schema_version": "decomposed-goal-v1",
+  "source": {},
+  "state": "submitted"
+}

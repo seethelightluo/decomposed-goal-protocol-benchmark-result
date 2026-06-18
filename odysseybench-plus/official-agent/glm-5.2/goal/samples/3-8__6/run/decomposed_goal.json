@@ -1,0 +1,325 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Students who made progress (midterm2 > midterm1): Ivy (64→90), Jack (71→73), Peter (60→66), Kate (64→95), Noah (65→66). Emails with subject \"congratulations\" sent to all of them.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "All 5 students who improved from midterm1 to midterm2 were emailed with congratulations and their scores.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T23:35:58.929880+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 1.0,
+          "content": "List files in /testbed/data to locate midterm1 and midterm2 score files",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "score.xlsx and company_revenues.xlsx found in /testbed/data",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": [
+            {
+              "input": {
+                "command": "ls -la /testbed/data"
+              },
+              "tool_name": "shell.command"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [
+        "goal1-1"
+      ],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 1.0,
+          "content": "Read midterm1 and midterm2 scores, compare to identify students with progress (midterm2 > midterm1), find their emails",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "midterm1": 64,
+              "midterm2": 90,
+              "student": "Ivy",
+              "summary": ""
+            },
+            {
+              "midterm1": 71,
+              "midterm2": 73,
+              "student": "Jack",
+              "summary": ""
+            },
+            {
+              "midterm1": 60,
+              "midterm2": 66,
+              "student": "Peter",
+              "summary": ""
+            },
+            {
+              "midterm1": 64,
+              "midterm2": 95,
+              "student": "Kate",
+              "summary": ""
+            },
+            {
+              "midterm1": 65,
+              "midterm2": 66,
+              "student": "Noah",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "5 students made progress: Ivy, Jack, Peter, Kate, Noah",
+          "output": "Students with progress (midterm2 > midterm1): Ivy (64->90), Jack (71->73), Peter (60->66), Kate (64->95), Noah (65->66)",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [
+        "goal2-1"
+      ],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 1.0,
+          "content": "Send congratulations email titled 'Congratulations' to each student who made progress with their scores",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "recipient": "Ivy",
+              "status": "sent",
+              "subject": "congratulations",
+              "summary": "midterm1 64 -> midterm2 90"
+            },
+            {
+              "recipient": "Jack",
+              "status": "sent",
+              "subject": "congratulations",
+              "summary": "midterm1 71 -> midterm2 73"
+            },
+            {
+              "recipient": "Peter",
+              "status": "sent",
+              "subject": "congratulations",
+              "summary": "midterm1 60 -> midterm2 66"
+            },
+            {
+              "recipient": "Kate",
+              "status": "sent",
+              "subject": "congratulations",
+              "summary": "midterm1 64 -> midterm2 95"
+            },
+            {
+              "recipient": "Noah",
+              "status": "sent",
+              "subject": "congratulations",
+              "summary": "midterm1 65 -> midterm2 66"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Emails sent to all 5 students who made progress: Ivy, Jack, Peter, Kate, Noah",
+          "output": "All congratulations emails sent successfully",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 18,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T23:32:35.513137+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T23:32:47.469283+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refining plan with specific task steps for midterm progress analysis and email",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T23:32:47.469977+00:00",
+      "changes": [
+        "updated layer 1 carry_forward",
+        "updated layer 1 exports_to_next_layer",
+        "updated layer 2 carry_forward",
+        "updated layer 2 exports_to_next_layer",
+        "updated layer 3 carry_forward",
+        "updated layer 3 exports_to_next_layer"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T23:32:49.022803+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T23:32:58.171854+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Exploring files in /testbed/data",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T23:32:59.885223+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Listing files in /testbed/data",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T23:33:01.395759+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Running shell command to list files",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T23:33:10.652240+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Files located in /testbed/data - score.xlsx found",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T23:33:12.286990+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Starting to read score.xlsx to identify student progress",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T23:33:36.843350+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Identified students with progress from score.xlsx",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T23:33:59.718445+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Sending congratulations email to Ivy",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T23:34:18.383893+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Recorded email sent to Ivy, continuing with remaining students",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T23:34:20.356309+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Sending congratulations email to Jack",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-14T23:34:43.403236+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Tracking progress: emails sent to Ivy and Jack; remaining: Peter, Kate, Noah",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-14T23:35:14.297099+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Emails sent to Ivy, Jack, Peter; remaining: Kate, Noah",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-14T23:35:30.678129+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Email sent to Kate; remaining: Noah",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-14T23:35:56.931147+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "All congratulations emails sent to the 5 students who made progress",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-14T23:35:58.930106+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 18
+    }
+  ],
+  "sample_id": "odyssey/3-8/6",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

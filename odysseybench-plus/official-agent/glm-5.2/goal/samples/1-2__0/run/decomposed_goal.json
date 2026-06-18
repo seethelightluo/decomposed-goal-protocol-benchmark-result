@@ -1,0 +1,225 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "A common 1-hour slot for Bob and Tom to meet on 5/1/2024 is 14:30-15:30.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal2-2",
+      "goal2-3",
+      "goal2-4"
+    ],
+    "notes": "Bob busy 08-11, 12-14, 16-18, 18:30-19:30; Tom busy 08-11:50, 12:30-13:30, 14-14:30, 16-18, 18:30-19:30. Both free 14:30-16:00, so 14:30-15:30 is a 1-hour common slot.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T05:11:25.420657+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2026-06-14T05:10:30+00:00",
+          "confidence": 0.0,
+          "content": "Understand the current OdysseyBench task and available apps.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Task: find common 1-hour Zoom meeting slot for Bob and Tom on 5/1/2024. Apps: calendar (list_events, create_event, delete_event).",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2026-06-14T05:11:00+00:00",
+          "confidence": 1.0,
+          "content": "Use official OdysseyBench app actions to complete the task.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Common slot identified: 2024-05-01 14:30-15:30.",
+          "started_at": "2026-06-14T05:10:30+00:00",
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2026-06-14T05:11:00+00:00",
+          "confidence": 1.0,
+          "content": "Check Tom's calendar events on 5/1/2024 to identify busy times.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal2-2",
+          "notes": "",
+          "output": "Tom busy 2024-05-01: 08:00-11:50, 12:30-13:30, 14:00-14:30, 16:00-18:00, 18:30-19:30.",
+          "started_at": "2026-06-14T05:10:30+00:00",
+          "status": "done",
+          "tool_calls": [
+            {
+              "app": "calendar",
+              "parameters": {
+                "username": "Tom"
+              },
+              "tool_name": "list_events"
+            }
+          ]
+        },
+        {
+          "completed_at": "2026-06-14T05:11:00+00:00",
+          "confidence": 1.0,
+          "content": "Find a common 1-hour free slot between Bob and Tom on 5/1/2024.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal2-3",
+          "notes": "",
+          "output": "Common free 1-hour slot: 14:30-15:30 on 5/1/2024.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2026-06-14T05:10:45+00:00",
+          "confidence": 1.0,
+          "content": "Check Bob's calendar events on 5/1/2024 to identify busy times.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal2-4",
+          "notes": "",
+          "output": "Bob busy 2024-05-01: 08:00-11:00, 12:00-13:00, 13:00-14:00, 16:00-18:00, 18:30-19:30. Free: 11:00-12:00, 14:00-16:00, 19:30+.",
+          "started_at": "2026-06-14T05:10:35+00:00",
+          "status": "done",
+          "tool_calls": [
+            {
+              "app": "calendar",
+              "parameters": {
+                "username": "Bob"
+              },
+              "tool_name": "list_events"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 8,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T05:09:46.980045+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T05:10:06.841263+00:00",
+      "changes": [
+        "added goal2-2",
+        "added goal2-3"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T05:10:32.134704+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal2-2"
+      ],
+      "reason": "Start checking calendars for Bob and Tom on 5/1/2024",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T05:10:35.170022+00:00",
+      "changes": [
+        "added goal2-4"
+      ],
+      "reason": "Adding goal to check Bob's calendar and marking in progress",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T05:10:40.141662+00:00",
+      "changes": [
+        "updated goal2-4"
+      ],
+      "reason": "Going to call list_events for Bob",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T05:10:56.895340+00:00",
+      "changes": [
+        "updated goal2-4",
+        "updated goal2-2"
+      ],
+      "reason": "Bob's calendar listed; busy: 08-11, 12-13, 13-14, 16-18, 18:30-19:30. Now listing Tom's.",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T05:11:20.344909+00:00",
+      "changes": [
+        "state set to submitted",
+        "updated goal2-2",
+        "updated goal2-3",
+        "updated goal2-1"
+      ],
+      "reason": "Both calendars analyzed; common 1-hour free slot is 14:30-15:30 on 5/1/2024.",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T05:11:25.420876+00:00",
+      "changes": [
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 8
+    }
+  ],
+  "sample_id": "odyssey/1-2/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

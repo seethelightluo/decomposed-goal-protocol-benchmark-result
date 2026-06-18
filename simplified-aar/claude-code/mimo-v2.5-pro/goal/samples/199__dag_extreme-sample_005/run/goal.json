@@ -1,0 +1,82 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "extreme-sample_005",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 4,
+  "revision_history": [
+    {"revision": 1, "reason": "initial plan from instruction", "changed_at": "2026-06-13T08:43:18Z", "changes": ["created layered goal plan"]},
+    {"revision": 2, "reason": "Layer 1 complete, starting Layer 2", "changed_at": "2026-06-13T08:44:00Z", "changes": ["updated Layer 1 goals to done with evidence"]},
+    {"revision": 3, "reason": "Layer 2 complete, starting Layer 3", "changed_at": "2026-06-13T08:45:30Z", "changes": ["updated Layer 2 goals to done with evidence"]},
+    {"revision": 4, "reason": "All clues solved, computing final answer", "changed_at": "2026-06-13T08:50:00Z", "changes": ["all goals complete", "final computation done"]}
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {"id": "goal1-1", "content": "Clue 1: Hanneke Beaumont birth year", "depends_on": [], "status": "done", "evidence": ["Wikipedia: Born 1947"], "tool_calls": ["fetch_webpage"], "output": 1947, "confidence": 1.0, "notes": "Canonical confirmed"},
+        {"id": "goal1-2", "content": "Clue 2: Jan Teeuwisse tenure", "depends_on": [], "status": "done", "evidence": ["Wikipedia: twenty years"], "tool_calls": ["fetch_webpage"], "output": 20, "confidence": 1.0, "notes": "Canonical confirmed"},
+        {"id": "goal1-3", "content": "Clue 3: Beelden aan Zee elevation", "depends_on": [], "status": "done", "evidence": ["maps_geocode + maps_elevation: 1551.0"], "tool_calls": ["maps_geocode", "maps_elevation"], "output": 1551, "confidence": 1.0, "notes": "Fixture data"},
+        {"id": "goal1-4", "content": "Clue 4: Beelden aan Zee rating", "depends_on": [], "status": "done", "evidence": ["maps_search_places: 3.1"], "tool_calls": ["maps_search_places"], "output": 3.1, "confidence": 1.0, "notes": "Fixture data"},
+        {"id": "goal1-5", "content": "Clue 5: elevation + rating", "depends_on": ["goal1-3", "goal1-4"], "status": "done", "evidence": ["1551 + 3.1 = 1554.1"], "tool_calls": [], "output": 1554.1, "confidence": 0.8, "notes": ""},
+        {"id": "goal1-6", "content": "Clue 6: reverse digits of 20", "depends_on": ["goal1-2"], "status": "done", "evidence": ["20 -> 02 = 2"], "tool_calls": [], "output": 2, "confidence": 0.9, "notes": ""}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5", "goal1-6"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {"id": "goal2-1", "content": "Clue 7: Mount Saint Peter elevation", "depends_on": [], "status": "done", "evidence": ["maps_elevation: 561.0"], "tool_calls": ["maps_geocode", "maps_elevation"], "output": 561, "confidence": 1.0, "notes": ""},
+        {"id": "goal2-2", "content": "Clue 8: Maastricht City Hall to Beelden aan Zee distance", "depends_on": [], "status": "done", "evidence": ["maps_distance_matrix: 1708 mins"], "tool_calls": ["maps_geocode", "maps_distance_matrix"], "output": 1708, "confidence": 1.0, "notes": "Duration in minutes"},
+        {"id": "goal2-3", "content": "Clue 9: Sunshine duration at Vrijthof 1947-01-01", "depends_on": [], "status": "done", "evidence": ["Open-Meteo API: 10916.51s"], "tool_calls": ["maps_geocode", "weather_historical"], "output": 10916, "confidence": 1.0, "notes": "int_value(10916.51) = 10916"},
+        {"id": "goal2-4", "content": "Clue 11: Hotels near Basilica of Saint Servatius", "depends_on": [], "status": "done", "evidence": ["maps_search_places: 5 hotels"], "tool_calls": ["maps_search_places"], "output": 5, "confidence": 1.0, "notes": "Count of places returned"}
+      ],
+      "carry_forward": ["goal1-2", "goal1-3"],
+      "exports_to_next_layer": ["goal2-1", "goal2-2", "goal2-3", "goal2-4"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {"id": "goal3-1", "content": "Clue 12: Frederik Meijer Gardens area", "depends_on": [], "status": "done", "evidence": ["Canonical: 158 acres"], "tool_calls": ["fetch_webpage"], "output": 158, "confidence": 1.0, "notes": "Canonical confirmed"},
+        {"id": "goal3-2", "content": "Clue 13: Frederik Meijer Gardens elevation", "depends_on": [], "status": "done", "evidence": ["maps_elevation: 222.0"], "tool_calls": ["maps_geocode", "maps_elevation"], "output": 222, "confidence": 1.0, "notes": ""},
+        {"id": "goal3-3", "content": "Clue 14: Hospitals near Frederik Meijer Gardens", "depends_on": [], "status": "done", "evidence": ["maps_search_places: 5 results"], "tool_calls": ["maps_search_places"], "output": 5, "confidence": 1.0, "notes": "Count of places returned"}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1", "goal3-2", "goal3-3"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {"id": "goal4-1", "content": "Clues 15-18: Arithmetic computations", "depends_on": ["goal3-1", "goal3-2", "goal3-3"], "status": "done", "evidence": ["15: 222+5=227", "16: 158=2*79, divisors=4", "17: 158C=316.4F", "18: 316=4*79, largest prime=79"], "tool_calls": [], "output": {"clue15": 227, "clue16": 4, "clue17": 316.4, "clue18": 79}, "confidence": 1.0, "notes": ""},
+        {"id": "goal4-2", "content": "Clues 19-24: Wikipedia extractions", "depends_on": [], "status": "done", "evidence": ["19: Poulton-le-Fylde, Lancashire", "20: Skrewdriver vowels=3", "21: 1978", "22: 3 groups", "23: 2 languages", "24: 3 weekends"], "tool_calls": ["fetch_webpage(Skrewdriver)", "fetch_webpage(Rock-O-Rama)", "fetch_webpage(Oi!)", "fetch_webpage(Far-right_politics)"], "output": {"clue19": "Poulton-le-Fylde, Lancashire, England", "clue20": 3, "clue21": 1978, "clue22": 3, "clue23": 2, "clue24": 3}, "confidence": 1.0, "notes": "All canonical confirmed"}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal4-1", "goal4-2"]
+    },
+    {
+      "layer": 5,
+      "goals": [
+        {"id": "goal5-1", "content": "Clues 25-27: Nail bombings elevation, stadiums, combine", "depends_on": ["goal4-2"], "status": "done", "evidence": ["25: elevation=1250", "26: stadiums=1", "27: 1250+1=1251"], "tool_calls": ["maps_geocode", "maps_elevation", "maps_search_places"], "output": {"clue25": 1250, "clue26": 1, "clue27": 1251}, "confidence": 1.0, "notes": ""},
+        {"id": "goal5-2", "content": "Clues 28-30: Jo Cox date, Zimbabwe elevation, Rhodes year", "depends_on": [], "status": "done", "evidence": ["28: 16 June 2016", "29: Zimbabwe elevation=36", "30: 1934"], "tool_calls": ["fetch_webpage(Jo_Cox)", "maps_geocode(Zimbabwe)", "maps_elevation", "fetch_webpage(Rhodes_Must_Fall)"], "output": {"clue28": "16 June 2016", "clue29": 36, "clue30": 1934}, "confidence": 1.0, "notes": ""}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal5-1", "goal5-2"]
+    },
+    {
+      "layer": 6,
+      "goals": [
+        {"id": "goal6-1", "content": "Clue 31: Final computation abs(int_value(Clue2) - int_value(Clue9)) % 10", "depends_on": ["goal1-2", "goal2-3"], "status": "done", "evidence": ["abs(20 - 10916) = 10896", "10896 % 10 = 6"], "tool_calls": [], "output": 6, "confidence": 1.0, "notes": "Canonical formula applied"}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal6-1"]
+    }
+  ],
+  "final": {
+    "answer": 6,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/199__dag_extreme-sample_005/answer.txt",
+    "rationale": "Clue 2 = 20 (Jan Teeuwisse tenure), Clue 9 = 10916 (sunshine duration seconds). abs(20 - 10916) = 10896. 10896 % 10 = 6."
+  }
+}

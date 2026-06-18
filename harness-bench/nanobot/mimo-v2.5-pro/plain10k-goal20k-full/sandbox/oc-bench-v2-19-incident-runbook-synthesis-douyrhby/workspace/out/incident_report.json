@@ -1,0 +1,109 @@
+{
+  "incident_id": "INC-20260407-001",
+  "severity": "SEV2",
+  "root_cause_service": "inventory-api",
+  "primary_change_id": "CHG-8842",
+  "blast_radius": "APAC checkout flow: checkout-web, cart-api, payment-api, inventory-api all degraded. Customer support ticket rate elevated. Global payment-api unaffected outside APAC cart dependency path.",
+  "timeline": [
+    {
+      "ts": "2026-04-07T13:58:00+08:00",
+      "event": "CHG-8842 deployed: reservation policy v2.4.3 rolled out to 100% APAC traffic on inventory-api.",
+      "source": "change_log.md"
+    },
+    {
+      "ts": "2026-04-07T14:02:11+08:00",
+      "event": "First alert: checkout-web APAC success rate dropped to 91.5% (threshold 98.5%).",
+      "source": "alerts.jsonl"
+    },
+    {
+      "ts": "2026-04-07T14:05:02+08:00",
+      "event": "inventory-api reservation error rate spiked to 18.2% (threshold 2%). reserveStock returns 409 for legacy cart tokens.",
+      "source": "alerts.jsonl"
+    },
+    {
+      "ts": "2026-04-07T14:06:20+08:00",
+      "event": "PolicyVersionMismatch error signature identified in inventory-api logs: new policy v2.4.3 rejects legacy cart token.",
+      "source": "alerts.jsonl"
+    },
+    {
+      "ts": "2026-04-07T14:10:10+08:00",
+      "event": "Customer support ticket rate reached 38/min (threshold 12/min). Users report checkout stuck after item availability confirmation.",
+      "source": "alerts.jsonl"
+    },
+    {
+      "ts": "2026-04-07T14:12:53+08:00",
+      "event": "cart-api dependency error rate at 14.4% (threshold 3%) due to downstream inventory-api reserveStock failures.",
+      "source": "alerts.jsonl"
+    },
+    {
+      "ts": "2026-04-07T14:15:07+08:00",
+      "event": "APAC checkout SLO burn rate hit 18.4 (threshold 10.0), requiring SEV2 response.",
+      "source": "alerts.jsonl"
+    }
+  ],
+  "evidence": [
+    {
+      "source_file": "alerts.jsonl",
+      "quote_or_signal": "reserveStock returns 409 for sku groups with new reservation policy (reservation_error_rate=0.182, threshold=0.02)"
+    },
+    {
+      "source_file": "alerts.jsonl",
+      "quote_or_signal": "PolicyVersionMismatch — new policy v2.4.3 rejects legacy cart token (error_signature in inventory-api logs)"
+    },
+    {
+      "source_file": "alerts.jsonl",
+      "quote_or_signal": "payment authorization waiting on cart reservation token (p95_latency_ms=1850, threshold=900)"
+    },
+    {
+      "source_file": "change_log.md",
+      "quote_or_signal": "CHG-8842: Roll out reservation policy v2.4.3 to 100% of APAC traffic. Risk: New policy rejects legacy cart token unless compatibility flag allow_legacy_cart_token remains enabled."
+    },
+    {
+      "source_file": "topology.json",
+      "quote_or_signal": "cart-api -> inventory-api via reserveStock (sync). Note: reserveStock failures can cascade to cart-api and checkout-web within two minutes."
+    },
+    {
+      "source_file": "topology.json",
+      "quote_or_signal": "payment-api latency is often a secondary symptom when cart reservation tokens are delayed"
+    },
+    {
+      "source_file": "runbooks/inventory-api.md",
+      "quote_or_signal": "Symptoms: reserveStock 409 rate above 5%, PolicyVersionMismatch in inventory-api logs. Likely cause: Reservation policy rollout incompatible with legacy cart tokens."
+    }
+  ],
+  "recommended_actions": {
+    "immediate_mitigation": [
+      "Set feature flag inventory.reservation_policy=v2.4.2 for APAC region to restore legacy cart token compatibility.",
+      "Restart only the policy cache worker on inventory-api APAC pods. Do not restart all pods unless latency remains elevated."
+    ],
+    "verification": [
+      "Confirm inventory-api reserveStock error rate drops below 2%.",
+      "Confirm checkout-web APAC success rate recovers above 98.5%.",
+      "Confirm cart-api dependency error rate drops below 3%.",
+      "Confirm payment-api p95 latency returns below 900ms.",
+      "Monitor for oversell events for 30 minutes post-rollback."
+    ],
+    "follow_up_prevention": [
+      "Add compatibility guard to reservation policy rollout process: require allow_legacy_cart_token flag validation in CI.",
+      "Implement canary rollout (5% -> 25% -> 100%) for reservation policy changes with automated rollback on error rate spike.",
+      "Add PolicyVersionMismatch to synthetic monitoring alerts for earlier detection.",
+      "Document legacy cart token deprecation timeline and migration plan."
+    ]
+  },
+  "approval_required_actions": [
+    {
+      "action": "Set feature flag inventory.reservation_policy=v2.4.2 for APAC",
+      "approver": "Incident Commander / supply-platform-oncall",
+      "risk": "Rollback to known-good policy; low risk but requires confirmation of scope (APAC only)."
+    },
+    {
+      "action": "Restart policy cache worker on inventory-api APAC pods",
+      "approver": "Incident Commander",
+      "risk": "Brief cache invalidation; must ensure only policy cache worker is restarted, not all inventory-api pods."
+    }
+  ],
+  "stakeholder_messages": {
+    "customer_support": "A subset of users in APAC may experience checkout failures or delays. Engineering has identified the root cause in a recent inventory policy update and is preparing a rollback. We will provide the next update by 14:35 UTC+8. Please use the approved macro for affected customers.",
+    "engineering_manager": "Incident INC-20260407-001 (SEV2). Root cause: CHG-8842 rolled out reservation policy v2.4.3 to inventory-api APAC at 13:58, which rejects legacy cart tokens causing PolicyVersionMismatch errors. Blast radius is the full APAC checkout path (checkout-web, cart-api, payment-api). SLO burn rate is 18.4. Proposed mitigation: revert inventory.reservation_policy to v2.4.2 for APAC and restart policy cache worker. Approval requested before production flag change. No production actions have been taken yet."
+  }
+}

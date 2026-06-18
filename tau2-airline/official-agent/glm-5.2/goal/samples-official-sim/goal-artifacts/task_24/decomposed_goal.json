@@ -1,0 +1,198 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:00Z",
+          "confidence": 1.0,
+          "content": "Search for direct flights from NY (JFK/EWR) to major West Coast cities (LAX, SFO, SEA) for departure May 20, 2024",
+          "depends_on": [],
+          "evidence": [
+            {
+              "flights": [
+                {
+                  "flight_number": "HAT069",
+                  "price_basic_economy": 51,
+                  "route": "JFK-SEA"
+                },
+                {
+                  "flight_number": "HAT023",
+                  "price_basic_economy": 100,
+                  "route": "JFK-SFO"
+                },
+                {
+                  "flight_number": "HAT041",
+                  "price_basic_economy": 86,
+                  "route": "EWR-LAX"
+                }
+              ],
+              "summary": "",
+              "type": "flight_search"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Found outbound options: JFK-SEA HAT069 $51 basic economy (cheapest), JFK-SFO HAT023 $100, EWR-LAX HAT041 $86",
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Analyze search results and present cheapest options to user. Found: Outbound JFK-SEA HAT069 $51, Return SEA-JFK HAT276 $55. Total $106 basic economy round-trip",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "return_flights": [
+                {
+                  "flight_number": "HAT276",
+                  "price_basic_economy": 55,
+                  "route": "SEA-JFK"
+                },
+                {
+                  "flight_number": "HAT021",
+                  "price_basic_economy": 60,
+                  "route": "SEA-JFK"
+                }
+              ],
+              "summary": "",
+              "type": "flight_search"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": null,
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:00Z",
+          "confidence": 1.0,
+          "content": "Collect passenger details and complete booking process. User: Mia Kim (silver member), DOB: 1965-06-09, Payment: gift_card_7359776 ($39) + gift_card_7773485 ($67)",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "baggage": "1 free checked bag (Silver member benefit)",
+              "flights": [
+                "HAT069 JFK-SEA May 20",
+                "HAT276 SEA-JFK May 25"
+              ],
+              "payment_methods": [
+                "gift_card_7359776 ($39)",
+                "gift_card_7773485 ($67)"
+              ],
+              "reservation_id": "HATHAT",
+              "summary": "",
+              "total_cost": 106,
+              "type": "booking_confirmation"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "Booking completed successfully. Reservation ID: HATHAT",
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 6,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T22:12:14.211334+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T22:12:55.493910+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "Starting flight search for outbound flights",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T22:13:08.212724+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Completed outbound flight search, found cheapest option JFK-SEA HAT069 for $51",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T22:13:13.652072+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Completed return flight search, found cheapest option SEA-JFK HAT276 for $55",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T22:13:32.114070+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Retrieved user details for booking process",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-13T22:13:49.354120+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Booking completed successfully",
+      "revision": 6
+    }
+  ],
+  "sample_id": "tau2/24",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "running"
+}

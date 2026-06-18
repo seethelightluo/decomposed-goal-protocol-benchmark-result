@@ -1,0 +1,55 @@
+{
+  "providers": {
+    "xiaomi_mimo": {
+      "apiKey": "${GRAPHYAGENT_SIMPLE_API_KEY}",
+      "apiBase": "${GRAPHYAGENT_SIMPLE_BASE_URL}"
+    }
+  },
+  "agents": {
+    "defaults": {
+      "provider": "xiaomi_mimo",
+      "model": "mimo-v2.5-pro",
+      "maxTokens": 2048,
+      "contextWindowTokens": 20000,
+      "temperature": 0,
+      "reasoningEffort": null,
+      "maxToolIterations": 200,
+      "maxToolResultChars": 16000,
+      "maxMessages": 120,
+      "idleCompactAfterMinutes": 0,
+      "workspace": "/home/pinggu/graphyagent/benchmarks/harness-bench/data/nanobot-mimo-plain10k-goal20k-full/sandbox/oc-bench-v2-13-doc-synthesis-iwk4h7o2/.nanobot/workspace",
+      "botName": "nanobot",
+      "botIcon": ""
+    }
+  },
+  "tools": {
+    "restrictToWorkspace": false,
+    "exec": {
+      "enable": true,
+      "timeout": 120
+    },
+    "web": {
+      "enable": false
+    },
+    "mcpServers": {
+      "decomposed-goal": {
+        "type": "stdio",
+        "command": "/home/pinggu/decomposed-goal-protocol/.venv/bin/decomposed-goal-mcp",
+        "args": [
+          "--stdio"
+        ],
+        "env": {
+          "DECOMPOSED_GOAL_HISTORY": "1",
+          "DECOMPOSED_GOAL_ROOT": "/home/pinggu/graphyagent/benchmarks/harness-bench/data/nanobot-mimo-plain10k-goal20k-full/sandbox/oc-bench-v2-13-doc-synthesis-iwk4h7o2/workspace"
+        },
+        "toolTimeout": 30,
+        "enabledTools": [
+          "create_decomposed_goal",
+          "update_decomposed_goal",
+          "read_decomposed_goal",
+          "finalize_decomposed_goal"
+        ]
+      }
+    }
+  }
+}

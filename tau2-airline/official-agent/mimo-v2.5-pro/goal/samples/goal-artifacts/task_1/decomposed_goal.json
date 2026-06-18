@@ -1,0 +1,200 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Understand the customer request and policy constraints.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "content": "User wants to cancel reservation OUEA45 for Philadelphia to LaGuardia trip. Reason: already approved by customer support representative.",
+              "source": "user",
+              "summary": ""
+            },
+            {
+              "content": "Cancellation policy requires checking if any portion of flight has already been flown. If yes, agent cannot help and must transfer.",
+              "source": "policy",
+              "summary": ""
+            },
+            {
+              "content": "User ID: raj_sanchez_7340, silver member, has insurance.",
+              "source": "user_details",
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "User mentioned reservation OUEA45 but described Philadelphia to LaGuardia; reservation shows LAS to DTW. Need to verify.",
+          "output": "Identified user and reservation ID. Need to check flight status.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "input": {
+                "user_id": "raj_sanchez_7340"
+              },
+              "output": "User details retrieved, reservations listed.",
+              "tool_name": "get_user_details"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Use official tau2 tools or user interaction to resolve the request.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "content": "Reservation OUEA45 details: LAS to DTW, business cabin, 2 passengers, insurance yes, flights HAT284 and HAT073 on 2024-05-12.",
+              "source": "get_reservation_details",
+              "summary": ""
+            },
+            {
+              "content": "Flight HAT284 status: landed. Flight HAT073 status: landed.",
+              "source": "get_flight_status",
+              "summary": ""
+            },
+            {
+              "content": "Policy: If any portion of the flight has already been flown, the agent cannot help and transfer is needed.",
+              "source": "policy",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Flights have already landed; policy requires transfer to human agent.",
+          "output": "Both flights have landed (already flown). Cancellation not possible by agent per policy.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "input": {
+                "reservation_id": "OUEA45"
+              },
+              "output": "Reservation details retrieved.",
+              "tool_name": "get_reservation_details"
+            },
+            {
+              "input": {
+                "date": "2024-05-12",
+                "flight_number": "HAT284"
+              },
+              "output": "landed",
+              "tool_name": "get_flight_status"
+            },
+            {
+              "input": {
+                "date": "2024-05-12",
+                "flight_number": "HAT073"
+              },
+              "output": "landed",
+              "tool_name": "get_flight_status"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Provide the final customer-facing response or official tool action.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "content": "Transferred user to human agent due to flown flights (both flights landed).",
+              "source": "transfer_to_human_agents",
+              "summary": ""
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Transfer required per policy.",
+          "output": "User transferred to human agent due to flown flights.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "input": {
+                "summary": "User Raj Sanchez (user_id: raj_sanchez_7340) wants to cancel reservation OUEA45, which includes flights HAT284 and HAT073 on 2024-05-12. Both flights have already landed (status: landed). According to policy, if any portion of the flight has already been flown, the agent cannot help and transfer is needed. User mentioned a customer support representative already approved the cancellation, but I need to transfer to a human agent as per policy."
+              },
+              "output": "Transfer successful",
+              "tool_name": "transfer_to_human_agents"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 3,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-15T23:32:11.019751+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-15T23:33:42.502966+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Updated goals with findings: flights have already landed, cancellation cannot be processed by agent, need transfer.",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-15T23:33:55.041853+00:00",
+      "changes": [
+        "state set to submitted",
+        "updated goal3-1"
+      ],
+      "reason": "Finalized: transferred to human agent because flights have already landed.",
+      "revision": 3
+    }
+  ],
+  "sample_id": "tau2/1",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "submitted"
+}

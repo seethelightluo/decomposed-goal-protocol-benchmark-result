@@ -1,0 +1,206 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Your scholarship application has been approved.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal3-1"
+    ],
+    "notes": "Latest email to Bob is scholarship approved.eml sent at 2024-04-02 10:00:00. Its content is the answer.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T12:05:29.363187+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "List Bob's emails (done in history step 1). Candidates: gradescope.eml, meeting.eml, scholarship approved.eml, rental.eml",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Read each candidate email to obtain full Sent-at timestamp and body content.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "content": "Your Project 2 has been graded.",
+              "email_id": "gradescope.eml",
+              "from": "gradescope@gmail.com",
+              "sent_at": "2024-01-02 03:00:00",
+              "subject": "Gradescope",
+              "summary": ""
+            },
+            {
+              "content": "Can we have a zoom meeting later today?",
+              "email_id": "meeting.eml",
+              "from": "Alice@gmail.com",
+              "sent_at": "2024-03-23 10:00:00",
+              "subject": "scheduled meeting",
+              "summary": ""
+            },
+            {
+              "content": "Your scholarship application has been approved.",
+              "email_id": "scholarship approved.eml",
+              "from": "office@gmail.com",
+              "sent_at": "2024-04-02 10:00:00",
+              "subject": "application approved",
+              "summary": ""
+            },
+            {
+              "content": "Just a friendly reminder that rent is due October 1, 2022. Please remember to make your payment for rent and utilities on time to avoid a rent delinquency.",
+              "email_id": "rental.eml",
+              "from": "Glendon@gmail.com",
+              "sent_at": "2022-09-23 03:00:00",
+              "subject": "Reminder Rent due",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "All four candidate emails read. Latest by Sent-at is scholarship approved.eml (2024-04-02 10:00:00).",
+          "output": "gradescope.eml: 2024-01-02; meeting.eml: 2024-03-23; scholarship approved.eml: 2024-04-02; rental.eml: 2022-09-23. Latest = scholarship approved.eml",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "args": {
+                "email_id": "scholarship approved.eml",
+                "username": "Bob"
+              },
+              "tool_name": "email.read_email"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Identify the latest email by timestamp and return its contents as the answer.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "Latest email to Bob is scholarship approved.eml sent 2024-04-02 10:00:00.",
+          "output": "Your scholarship application has been approved.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 8,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T12:03:09.502730+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T12:03:48.620847+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refined plan: list emails already done; read all candidate emails to get timestamps and full contents, then identify latest.",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T12:03:59.941534+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Recording first read_email call for gradescope.eml.",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T12:04:19.941145+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Recorded gradescope.eml read result (Sent at 2024-01-02 03:00:00). Continuing to read remaining candidates.",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T12:04:43.729552+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Recorded meeting.eml read result (Sent at 2024-03-23 10:00:00). Continuing to read scholarship approved.eml and rental.eml.",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T12:05:01.838286+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Recorded scholarship approved.eml read result (Sent at 2024-04-02 10:00:00). Continuing to read rental.eml.",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T12:05:26.210854+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Recorded rental.eml read result (2022-09-23). All candidate timestamps captured; latest email identified as scholarship approved.eml (2024-04-02).",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T12:05:29.363359+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 8
+    }
+  ],
+  "sample_id": "odyssey/1-20/2",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

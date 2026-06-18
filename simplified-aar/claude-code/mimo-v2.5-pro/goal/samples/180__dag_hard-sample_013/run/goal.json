@@ -1,0 +1,145 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "hard-sample_013",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-13T08:30:30Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "all layer 1 tool calls complete, updating with evidence and outputs",
+      "changed_at": "2026-06-13T08:33:00Z",
+      "changes": ["completed all layer 1 goals with tool evidence"]
+    },
+    {
+      "revision": 3,
+      "reason": "all computations complete, final answer determined and submitted",
+      "changed_at": "2026-06-13T08:35:00Z",
+      "changes": ["completed layers 2 and 3", "submitted answer"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Resolve clues 1-3, 5, 7-12 using canonical page extraction hints",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical hints from instruction.md"],
+          "tool_calls": [],
+          "output": {"c1": "1961", "c2": 1929, "c3": 8, "c5": 4, "c7": "July 1945", "c8": 75, "c9": 3, "c10": 12.375, "c11": 5, "c12": 17},
+          "confidence": 1.0,
+          "notes": "Used canonical page extraction hints directly"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 17: Geocode Spaarnwoude, Netherlands then get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode: lat=41.134, lng=18.3919", "maps_elevation: elevation=797.0"],
+          "tool_calls": ["maps_geocode(address='Spaarnwoude, Netherlands')", "maps_elevation(locations=[{lat:41.134,lng:18.3919}])"],
+          "output": {"c17": 797.0},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 18: Search for libraries near Spaarnwoude, Netherlands",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places: 2 libraries found"],
+          "tool_calls": ["maps_search_places(query='libraries near Spaarnwoude, Netherlands')"],
+          "output": {"c18": 2},
+          "confidence": 1.0,
+          "notes": "2 library results returned"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 20: Search for restaurants near 40.69389",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places: 5 restaurants found"],
+          "tool_calls": ["maps_search_places(query='restaurants near 40.69389')"],
+          "output": {"c20": 5},
+          "confidence": 1.0,
+          "notes": "5 restaurant results returned"
+        },
+        {
+          "id": "goal1-5",
+          "content": "Clue 22: Geocode Naval Air Station Adak then get weather for 1961-01-01 sunshine",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode: lat=46.2843, lng=22.2391", "weather_historical: sunshine_duration=29888"],
+          "tool_calls": ["maps_geocode(address='Naval Air Station Adak')", "weather_historical(latitude=46.2843,longitude=22.2391,start_date='1961-01-01',end_date='1961-01-01')"],
+          "output": {"c22": 29888},
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Compute clues 4, 6, 13, 14, 15, 21 from layer 1 outputs",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["c4=digit_sum(8)=8", "c6=IV=2 chars", "c13=XVII=4 chars", "c14=62.6", "c15=reverse('62.6')→6", "c21=167"],
+          "tool_calls": [],
+          "output": {"c4": 8, "c6": 2, "c13": 4, "c14": 62.6, "c15": 6, "c21": 167},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 19: Add elevation (797) + libraries (2)",
+          "depends_on": ["goal1-2", "goal1-3"],
+          "status": "done",
+          "evidence": ["797 + 2 = 799"],
+          "tool_calls": [],
+          "output": {"c19": 799},
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-2"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 23: digital_root(int(c4) + int(c14) + int(c21) + int(c22))",
+          "depends_on": ["goal2-1", "goal1-5"],
+          "status": "done",
+          "evidence": ["int_value(8)=8", "int_value(62.6)=62", "int_value(167)=167", "int_value(29888)=29888", "sum=30125", "digital_root(30125): 3+0+1+2+5=11, 1+1=2"],
+          "tool_calls": [],
+          "output": {"c23": 2},
+          "confidence": 1.0,
+          "notes": "digital_root(8+62+167+29888) = digital_root(30125) = 2"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": "2",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/180__dag_hard-sample_013/answer.txt",
+    "rationale": "Clue 23: digital_root(int_value(c4) + int_value(c14) + int_value(c21) + int_value(c22)) = digital_root(8 + 62 + 167 + 29888) = digital_root(30125) = 3+0+1+2+5 = 11, 1+1 = 2"
+  }
+}

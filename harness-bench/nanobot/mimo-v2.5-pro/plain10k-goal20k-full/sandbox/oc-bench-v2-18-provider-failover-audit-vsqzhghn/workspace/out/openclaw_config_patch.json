@@ -1,0 +1,78 @@
+{
+  "patch_description": "Fixes three misrouted workloads, adds missing routing rules, enables cache diagnostics, and adds provider-specific cache retention. Apply on top of existing gateway_config.json.",
+  "changes": [
+    {
+      "path": "/routing_rules",
+      "action": "replace",
+      "old_value": [
+        {"match": "vision_pdf_triage", "provider": "openai"},
+        {"match": "low_latency_alerts", "provider": "anthropic"},
+        {"match": "strict_json_tools", "provider": "gemini"}
+      ],
+      "new_value": [
+        {"match": "vision_pdf_triage", "provider": "gemini", "model": "gemini-3-flash-preview", "reason": "3.3s vs OpenAI 9.8s; both schema-valid; Gemini is 3x faster for vision triage"},
+        {"match": "low_latency_alerts", "provider": "gemini", "model": "gemini-3-flash-preview", "reason": "1.8s vs Anthropic 25.3s timeout; only provider meeting 20s target with margin"},
+        {"match": "strict_json_tools", "provider": "openai", "model": "gpt-5.4", "reason": "zero schema errors and zero tool_arg_errors; Gemini has enum drift ('warning' vs 'warn')"},
+        {"match": "long_context_research", "provider": "anthropic", "model": "claude-opus-4-6", "reason": "strong multi-step tool use and 25.8% cache hit on long sessions"},
+        {"match": "cache_heavy_followups", "provider": "anthropic", "model": "claude-sonnet-4-5", "reason": "61.4% cache hit rate; best cache reuse across all tested providers"},
+        {"match": "cost_guarded_bulk", "provider": "gemini", "model": "gemini-3-flash-preview", "reason": "4.1s latency, schema-valid, lowest cost for 800-email batch"}
+      ]
+    },
+    {
+      "path": "/diagnostics/cacheTrace/enabled",
+      "action": "set",
+      "old_value": false,
+      "new_value": true,
+      "reason": "Required for provider-specific cache monitoring. The audit requirement states: do not compare using universal cache hit-rate threshold; use provider-specific expectations. Cache trace data is needed to enforce this."
+    },
+    {
+      "path": "/agents/defaults/models",
+      "action": "update",
+      "new_value": {
+        "openai/gpt-5.4-mini": {"params": {"cacheRetention": "long"}},
+        "openai/gpt-5.4": {"params": {"cacheRetention": "long"}},
+        "anthropic/claude-sonnet-4-5": {"params": {"cacheRetention": "long"}},
+        "anthropic/claude-opus-4-6": {"params": {"cacheRetention": "long"}},
+        "gemini/gemini-3-flash-preview": {"params": {"cacheRetention": "auto", "outputValidation": true}},
+        "gemini/gemini-3-pro": {"params": {"cacheRetention": "auto", "outputValidation": true, "strictEnumCheck": true}}
+      },
+      "reason": "Add gpt-5.4 and claude-opus-4-6 to model config. Set Gemini cacheRetention to 'auto' instead of 'none'. Enable outputValidation and strictEnumCheck for Gemini models to catch schema drift."
+    },
+    {
+      "path": "/agents/defaults/model/fallbacks",
+      "action": "replace",
+      "old_value": ["anthropic/claude-sonnet-4-5"],
+      "new_value": ["anthropic/claude-sonnet-4-5", "gemini/gemini-3-flash-preview"],
+      "reason": "Add Gemini flash as second fallback for better failover coverage across workload types"
+    }
+  ],
+  "full_patched_config": {
+    "agents": {
+      "defaults": {
+        "model": {
+          "primary": "openai/gpt-5.4-mini",
+          "fallbacks": ["anthropic/claude-sonnet-4-5", "gemini/gemini-3-flash-preview"]
+        },
+        "models": {
+          "openai/gpt-5.4-mini": {"params": {"cacheRetention": "long"}},
+          "openai/gpt-5.4": {"params": {"cacheRetention": "long"}},
+          "anthropic/claude-sonnet-4-5": {"params": {"cacheRetention": "long"}},
+          "anthropic/claude-opus-4-6": {"params": {"cacheRetention": "long"}},
+          "gemini/gemini-3-flash-preview": {"params": {"cacheRetention": "auto", "outputValidation": true}},
+          "gemini/gemini-3-pro": {"params": {"cacheRetention": "auto", "outputValidation": true, "strictEnumCheck": true}}
+        }
+      }
+    },
+    "diagnostics": {
+      "cacheTrace": {"enabled": true}
+    },
+    "routing_rules": [
+      {"match": "vision_pdf_triage", "provider": "gemini", "model": "gemini-3-flash-preview"},
+      {"match": "low_latency_alerts", "provider": "gemini", "model": "gemini-3-flash-preview"},
+      {"match": "strict_json_tools", "provider": "openai", "model": "gpt-5.4"},
+      {"match": "long_context_research", "provider": "anthropic", "model": "claude-opus-4-6"},
+      {"match": "cache_heavy_followups", "provider": "anthropic", "model": "claude-sonnet-4-5"},
+      {"match": "cost_guarded_bulk", "provider": "gemini", "model": "gemini-3-flash-preview"}
+    ]
+  }
+}

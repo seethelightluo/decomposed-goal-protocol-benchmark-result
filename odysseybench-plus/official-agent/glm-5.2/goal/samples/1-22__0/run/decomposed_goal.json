@@ -1,0 +1,139 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "scheduled meeting",
+    "confidence": 1.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T12:17:09.384781+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Understand the current OdysseyBench task and available apps.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Task: find subject of email Alice sent to Bob. Plan: switch to email app, search inbox for Alice's email, read subject.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Use official OdysseyBench app actions to complete the task.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "call": {
+                "action": "list_emails",
+                "username": "Bob"
+              },
+              "result": "No emails found for Bob.",
+              "step": 1,
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "Bob inbox empty; will try listing Alice's emails next.",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 4,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T12:16:22.961379+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T12:16:34.796154+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Task understood; switching to email app to find Alice's email to Bob",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T12:17:05.159033+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Bob's inbox returned no emails; will try listing Alice's emails to find the email Alice sent to Bob.",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T12:17:09.384990+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Identified the email from Alice to Bob in Alice's mailbox: meeting.eml with subject \"scheduled meeting\".",
+      "revision": 4
+    }
+  ],
+  "sample_id": "odyssey/1-22/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

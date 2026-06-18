@@ -1,0 +1,176 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Successfully changed passenger name from Mei Lee to Mei Garcia on reservation 3RK2T9. Date of birth remained the same (1989-12-13). First passenger Anya Garcia was unchanged.",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Passenger name change completed successfully on reservation 3RK2T9",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T22:38:11.908720+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:30Z",
+          "confidence": 1.0,
+          "content": "Get user details and reservation details to verify reservation exists and understand current passenger information",
+          "depends_on": [],
+          "evidence": [
+            {
+              "result": "User anya_garcia_5901 is silver member",
+              "summary": "",
+              "tool": "get_user_details"
+            },
+            {
+              "result": "Reservation 3RK2T9 has 2 passengers: Anya Garcia (1992-11-12) and Mei Lee (1989-12-13)",
+              "summary": "",
+              "tool": "get_reservation_details"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "User is silver member, reservation is basic economy one-way MCO to SFO via PHX",
+          "output": "Reservation verified with 2 passengers",
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:01:00Z",
+          "confidence": 1.0,
+          "content": "Ask user which passenger(s) they want to change and collect new name/DOB information while maintaining exactly 2 passengers",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "result": "User confirmed changing Mei Lee to Mei Garcia, keeping same DOB 1989-12-13",
+              "summary": "",
+              "tool": "user_confirmation"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "User confirmed name change",
+          "output": "New passenger info collected: Anya Garcia (1992-11-12) and Mei Garcia (1989-12-13)",
+          "started_at": "2024-05-15T15:00:30Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:01:15Z",
+          "confidence": 1.0,
+          "content": "Update passenger information on reservation 3RK2T9 after getting explicit user confirmation",
+          "depends_on": [
+            "goal1-1",
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "result": "Successfully updated passengers: Anya Garcia and Mei Garcia (changed from Mei Lee)",
+              "summary": "",
+              "tool": "update_reservation_passengers"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Reservation 3RK2T9 updated - Mei Lee changed to Mei Garcia",
+          "output": "Passenger name change completed successfully",
+          "started_at": "2024-05-15T15:01:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 6,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T22:37:20.556221+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T22:37:34.716605+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Updating plan for passenger name change request",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T22:37:43.012452+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Reservation details retrieved, now collecting new passenger information from user",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T22:38:04.597288+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "User confirmed passenger change, now updating reservation",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T22:38:09.447276+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Passenger update completed successfully",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-13T22:38:11.908890+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 6
+    }
+  ],
+  "sample_id": "tau2/40",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "submitted"
+}

@@ -1,0 +1,244 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "hard-sample_057",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T19:49:46Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "executed all clues, computed final answer",
+      "changed_at": "2026-06-12T19:50:30Z",
+      "changes": ["completed all goals", "computed final answer"]
+    },
+    {
+      "revision": 3,
+      "reason": "submitted final answer",
+      "changed_at": "2026-06-12T19:51:00Z",
+      "changes": ["submitted answer 0"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Extract Pasquale Tridico graduation year (canonical: 2000)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical page extraction hint: 2000"],
+          "tool_calls": [],
+          "output": 2000,
+          "confidence": 1.0,
+          "notes": "Canonical value used"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Sum digits of clue1 year",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["2000 -> 2+0+0+0 = 2"],
+          "tool_calls": [],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 3: 2024 European Parliament election Italy seats (canonical: 76)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical page extraction hint: 76"],
+          "tool_calls": [],
+          "output": 76,
+          "confidence": 1.0,
+          "notes": "Canonical value used"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 4: Convert 2000°C to F offset (int(2000*1.8))",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["2000 * 1.8 = 3600"],
+          "tool_calls": [],
+          "output": 3600,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal1-5",
+          "content": "Clue 5: Next prime after clue 4",
+          "depends_on": ["goal1-4"],
+          "status": "done",
+          "evidence": ["3601=13*277, 3602=even, 3603=3*1201, 3604=even, 3605=5*721, 3606=even, 3607 is prime"],
+          "tool_calls": [],
+          "output": 3607,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal1-6",
+          "content": "Clue 6: East Timor voting year (canonical: 2017)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical page extraction hint: 2017"],
+          "tool_calls": [],
+          "output": "2017",
+          "confidence": 1.0,
+          "notes": "Canonical value used"
+        },
+        {
+          "id": "goal1-7",
+          "content": "Clue 7: BIS formation date (canonical: 5 June 2009)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical page extraction hint: 5 June 2009"],
+          "tool_calls": [],
+          "output": "5 June 2009",
+          "confidence": 1.0,
+          "notes": "Canonical value used"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5", "goal1-6", "goal1-7"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 8: Geocode 'United States corporate law' then get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=35.5913, lng=-8.3117", "maps_elevation returned 1070.0"],
+          "tool_calls": ["maps_geocode(address='United States corporate law')", "maps_elevation(locations=[{lat:35.5913,lng:-8.3117}])"],
+          "output": 1070.0,
+          "confidence": 1.0,
+          "notes": "Used converted local map clue hints exactly"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 9: DBT headquarters (canonical)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical page extraction hint"],
+          "tool_calls": [],
+          "output": "Old Admiralty Building, Admiralty Place, London, SW1A 2DY",
+          "confidence": 1.0,
+          "notes": "Canonical value used"
+        },
+        {
+          "id": "goal2-3",
+          "content": "Clue 10: Convert 76°C to F offset (int(76*1.8))",
+          "depends_on": ["goal1-3"],
+          "status": "done",
+          "evidence": ["76 * 1.8 = 136.8 -> int = 136"],
+          "tool_calls": [],
+          "output": 136,
+          "confidence": 1.0,
+          "notes": "Uses clue 3 value 76"
+        },
+        {
+          "id": "goal2-4",
+          "content": "Clue 11: Sum distinct prime factors of clue 10",
+          "depends_on": ["goal2-3"],
+          "status": "done",
+          "evidence": ["136 = 2^3 * 17", "distinct primes: 2, 17", "sum = 19"],
+          "tool_calls": [],
+          "output": 19,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-5",
+          "content": "Clue 12: UK company law subsections (canonical: 5)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical page extraction hint: 5"],
+          "tool_calls": [],
+          "output": 5,
+          "confidence": 1.0,
+          "notes": "Canonical value used"
+        },
+        {
+          "id": "goal2-6",
+          "content": "Clue 13: Count positive divisors of clue 12",
+          "depends_on": ["goal2-5"],
+          "status": "done",
+          "evidence": ["5 is prime, divisors: {1,5}, count=2"],
+          "tool_calls": [],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-7",
+          "content": "Clue 14: Search hospitals near Cambridge via maps_search_places",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 4 hospital results"],
+          "tool_calls": ["maps_search_places(query='hospitals near Cambridge')"],
+          "output": 4,
+          "confidence": 1.0,
+          "notes": "Used converted local map clue hints exactly"
+        },
+        {
+          "id": "goal2-8",
+          "content": "Clue 15: RELX founding date (canonical: August 1993)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical page extraction hint: August 1993"],
+          "tool_calls": [],
+          "output": "August 1993",
+          "confidence": 1.0,
+          "notes": "Canonical value used"
+        },
+        {
+          "id": "goal2-9",
+          "content": "Clue 16: Convert 2000°C to F offset (same as clue 4)",
+          "depends_on": ["goal1-4"],
+          "status": "done",
+          "evidence": ["Same as clue 4: 3600"],
+          "tool_calls": [],
+          "output": 3600,
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-3", "goal2-7"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 17: Compute (clue10 + clue14) % 10",
+          "depends_on": ["goal2-3", "goal2-7"],
+          "status": "done",
+          "evidence": ["clue10 = 136", "clue14 = 4", "(136 + 4) % 10 = 140 % 10 = 0"],
+          "tool_calls": [],
+          "output": 0,
+          "confidence": 1.0,
+          "notes": "Final answer"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": 0,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/090__linear_hard-sample_057/answer.txt",
+    "rationale": "Clue 10 = int(76*1.8) = 136. Clue 14 = 4 hospitals found via maps_search_places. (136+4)%10 = 0."
+  }
+}

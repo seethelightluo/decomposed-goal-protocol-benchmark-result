@@ -1,0 +1,185 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:01:00Z",
+          "confidence": 1.0,
+          "content": "Retrieve user details to identify the Houston-Denver reservation for user sofia_kim_7287",
+          "depends_on": [],
+          "evidence": [
+            {
+              "cabin_class": "economy",
+              "reservation_found": "OBUT9V",
+              "route": "Houston (IAH) to Denver (DEN)",
+              "rule_check": "economy flights can be modified",
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "Found Houston-Denver round trip reservation OBUT9V. Economy class can be modified. Current return is DEN-LAS-IAH on 2024-05-28.",
+          "output": {
+            "cabin": "economy",
+            "current_flights": [
+              "HAT078 IAH-ORD 2024-05-27",
+              "HAT118 ORD-DEN 2024-05-27",
+              "HAT084 DEN-LAS 2024-05-28",
+              "HAT266 LAS-IAH 2024-05-28"
+            ],
+            "insurance": "no",
+            "modification_eligible": true,
+            "passengers": 1,
+            "reservation_id": "OBUT9V"
+          },
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:03:00Z",
+          "confidence": 1.0,
+          "content": "Use official tau2 tools or user interaction to resolve the request.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "flight_change_success": true,
+              "payment_history_updated": true,
+              "reservation_id": "OBUT9V",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": {
+            "flight_change_completed": true,
+            "new_flights": [
+              "HAT078 IAH-ORD 2024-05-27",
+              "HAT118 ORD-DEN 2024-05-27",
+              "HAT084 DEN-LAS 2024-05-27",
+              "HAT266 LAS-IAH 2024-05-27"
+            ],
+            "refund_processed": "$11 to gift_card_7480005"
+          },
+          "started_at": "2024-05-15T15:01:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:04:00Z",
+          "confidence": 1.0,
+          "content": "Add checked bag to reservation and complete customer request",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "baggage_update_success": true,
+              "final_baggage_count": 2,
+              "reservation_id": "OBUT9V",
+              "summary": ""
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "",
+          "output": {
+            "additional_cost": 0,
+            "baggage_updated": true,
+            "both_requests_completed": true,
+            "total_baggages": 2
+          },
+          "started_at": "2024-05-15T15:03:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T22:04:53.804224+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T22:05:15.832351+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "Starting work on retrieving user details for sofia_kim_7287",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T22:05:30.482197+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Found the correct reservation OBUT9V and confirmed it's modifiable. Now need to get new return date from user.",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T22:06:36.339936+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Flight change completed successfully. Now handling additional baggage request.",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T22:06:50.513508+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Baggage update completed successfully. All customer requests fulfilled.",
+      "revision": 5
+    }
+  ],
+  "sample_id": "tau2/21",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "running"
+}

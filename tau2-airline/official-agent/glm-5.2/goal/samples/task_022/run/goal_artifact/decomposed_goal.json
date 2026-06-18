@@ -1,0 +1,194 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:01:00Z",
+          "confidence": 1.0,
+          "content": "Understand the customer request and policy constraints.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "cabin": "basic_economy",
+              "destination": "ORD",
+              "flight_type": "one_way",
+              "origin": "EWR",
+              "reservation_id": "FQ8APE",
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "Reservation FQ8APE: EWR->ORD, one-way, basic economy, passenger Ivan Garcia, flights HAT056+HAT138 on 2024-05-25",
+          "output": "Found NYC-CHI reservation: FQ8APE",
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Use official tau2 tools or user interaction to resolve the request.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Customer wants: 1) Change passenger from Ivan Garcia to Omar Rossi, 2) Upgrade basic economy to economy, 3) Add 3 checked bags. Need to check policy and execute in correct order.",
+          "output": null,
+          "started_at": "2024-05-15T15:02:00Z",
+          "status": "in_progress",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2024-05-15T15:03:00Z",
+          "confidence": 1.0,
+          "content": "Update passenger name from Ivan Garcia to Omar Rossi (DOB: 1970-06-06)",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-2",
+          "notes": "",
+          "output": "Passenger updated from Ivan Garcia to Omar Rossi (1970-06-06)",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2024-05-15T15:03:30Z",
+          "confidence": 1.0,
+          "content": "Upgrade cabin from basic_economy to economy - need payment method",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-3",
+          "notes": "",
+          "output": "Cabin upgraded from basic_economy to economy, cost $209",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2024-05-15T15:04:00Z",
+          "confidence": 1.0,
+          "content": "Add 3 checked bags - calculate based on gold member + economy class allowance",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-4",
+          "notes": "",
+          "output": "Added 3 checked bags - all free due to Gold membership in economy",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Provide the final customer-facing response or official tool action.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T22:07:03.556302+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T22:07:23.549534+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "Customer wants to modify NYC-CHI trip, need to identify correct reservation first",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T22:07:32.606757+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Found the NYC-CHI reservation successfully",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T22:07:45.949414+00:00",
+      "changes": [
+        "updated goal2-1",
+        "added goal2-2",
+        "added goal2-3",
+        "added goal2-4"
+      ],
+      "reason": "Customer requested multiple changes: passenger name, cabin upgrade, baggage addition",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T22:08:41.533358+00:00",
+      "changes": [
+        "updated goal2-2",
+        "updated goal2-3",
+        "updated goal2-4"
+      ],
+      "reason": "All requested changes completed successfully",
+      "revision": 5
+    }
+  ],
+  "sample_id": "tau2/22",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "running"
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "extreme-sample_127",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-13T08:07:19Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed all goals, computed final answer",
+      "changed_at": "2026-06-13T08:08:30Z",
+      "changes": ["resolved all map clues via AAR tools", "computed all intermediate values via python", "final answer = 2"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Extract canonical Wikipedia clues: Clue 1 (45), Clue 3 (70), Clue 5 (29), Clue 6 (122), Clue 7 (8), Clue 8 (Oct 24-29 1929), Clue 11 (49), Clue 13 (94), Clue 15 (980), Clue 16 (2100000), Clue 18 (9.6), Clue 22 (100)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical page extraction hints used directly"],
+          "tool_calls": [],
+          "output": {"clue1": 45, "clue3": 70, "clue5": 29, "clue6": 122, "clue7": 8, "clue8": "October 24-29, 1929", "clue11": 49, "clue13": 94, "clue15": 980, "clue16": 2100000, "clue18": 9.6, "clue22": 100},
+          "confidence": 1.0,
+          "notes": "All canonical values used as specified in instruction.md"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Resolve map clues: Clue 2 (restaurants near Citigroup poi_count), Clue 17 (270 Park Avenue rating), Clue 20 (hospitals near 1585 Broadway poi_count)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places restaurants near Citigroup -> 2 places (poi_count=2)", "maps_search_places 270 Park Avenue -> 5 places, first rating=2.7", "maps_search_places hospitals near 1585 Broadway -> 4 hospitals (poi_count=4)"],
+          "tool_calls": ["maps_search_places(restaurants near Citigroup)", "maps_search_places(270 Park Avenue)", "maps_place_details(openmap:virtual-2725351:parks:1)", "maps_search_places(hospitals near 1585 Broadway)"],
+          "output": {"clue2": 2, "clue17": 2.7, "clue20": 4},
+          "confidence": 0.9,
+          "notes": "Clue 2: poi_count=2 restaurants. Clue 17: first result rating=2.7. Clue 20: poi_count=4 hospitals."
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Compute intermediate clues: Clue 4 (70=LXX, 3 letters), Clue 9 (days from Oct 24 1929 to Jan 20 2026), Clue 10 (next prime after clue 9), Clue 12 (XLIX=4 chars), Clue 14 (122m to feet), Clue 19 (divisors of park area), Clue 21 (1-bits in binary of clue 20)",
+          "depends_on": ["goal1-1", "goal1-2"],
+          "status": "done",
+          "evidence": ["python3 computation: Clue 4=3, Clue 9=35152, Clue 10=35153, Clue 12=4, Clue 14=400, Clue 19=12, Clue 21=1"],
+          "tool_calls": ["python_execute_code"],
+          "output": {"clue4": 3, "clue9": 35152, "clue10": 35153, "clue12": 4, "clue14": 400, "clue19": 12, "clue21": 1},
+          "confidence": 0.95,
+          "notes": "Clue 9: Oct 24 1929 to Jan 20 2026 = 35152 days. Clue 19: divisors of 96 (9.6*10) = 12."
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Final computation: (Clue 9 + Clue 15 + Clue 16) % 10 = (35152 + 980 + 2100000) % 10 = 2136132 % 10 = 2",
+          "depends_on": ["goal2-1"],
+          "status": "done",
+          "evidence": ["python3: (35152 + 980 + 2100000) % 10 = 2"],
+          "tool_calls": ["python_execute_code"],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "Final answer = 2"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": 2,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/124__linear_extreme-sample_127/answer.txt",
+    "rationale": "Final formula: (Clue 9 + Clue 15 + Clue 16) % 10. Clue 9 = 35152 days (Oct 24 1929 to Jan 20 2026). Clue 15 = 980 (State of NY elevation). Clue 16 = 2100000 (Bank of America Tower floor area). Sum = 2136132. 2136132 % 10 = 2."
+  }
+}

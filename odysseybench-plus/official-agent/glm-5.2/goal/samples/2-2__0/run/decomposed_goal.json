@@ -1,0 +1,214 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Extracted name (John Smith) and date (July 15, 2024) from concert_post.pdf and saved as a contact card in /testbed/data/contact.docx.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T13:30:29.950442+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2026-06-14T13:29:00+00:00",
+          "confidence": 1.0,
+          "content": "Locate the Concert Announcement PDF file in /testbed/data",
+          "depends_on": [],
+          "evidence": [
+            {
+              "source": "shell ls",
+              "summary": "",
+              "value": "/testbed/data/concert_post.pdf"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "/testbed/data/concert_post.pdf",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2026-06-14T13:30:00+00:00",
+          "confidence": 1.0,
+          "content": "Read/scan the PDF content to extract name and date",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "source": "pdf read_file",
+              "summary": "Concert Announcement PDF content",
+              "value": "Artist: John Smith; Date: July 15, 2024"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Name: John Smith, Date: July 15, 2024",
+          "started_at": "2026-06-14T13:29:00+00:00",
+          "status": "done",
+          "tool_calls": [
+            {
+              "app": "pdf",
+              "target": "/testbed/data/concert_post.pdf",
+              "tool_name": "read_pdf"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Create contact.docx with a contact card containing the extracted name and date at /testbed/data",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "source": "word write_to_file",
+              "summary": "Contact card written",
+              "value": "Contact Card\nName: John Smith\nDate: July 15, 2024"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Writing contact card content with extracted name (John Smith) and date (July 15, 2024)",
+          "output": "/testbed/data/contact.docx",
+          "started_at": "2026-06-14T13:30:00+00:00",
+          "status": "done",
+          "tool_calls": [
+            {
+              "app": "word",
+              "target": "/testbed/data/contact.docx",
+              "tool_name": "write_to_file"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 10,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T13:28:24.770849+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T13:28:41.519081+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refined plan to concrete task steps: locate PDF, extract name+date, create contact.docx",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T13:28:52.856781+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Located concert_post.pdf in /testbed/data; proceeding to read PDF content",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T13:28:57.175927+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to pdf app to read concert_post.pdf content",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T13:29:28.550894+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Read PDF content; extracted name (John Smith) and date (July 15, 2024). Proceeding to create contact.docx.",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T13:29:52.412945+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Writing contact card (name and date) to contact.docx",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T13:29:55.577984+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Creating new contact.docx file",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T13:30:13.588454+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Writing contact card (name and date) to contact.docx",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T13:30:27.591221+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Contact card with extracted name and date saved to /testbed/data/contact.docx",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T13:30:29.950660+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "All goals complete: PDF scanned, name and date extracted, contact.docx saved.",
+      "revision": 10
+    }
+  ],
+  "sample_id": "odyssey/2-2/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

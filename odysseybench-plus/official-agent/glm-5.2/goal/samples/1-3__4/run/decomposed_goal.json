@@ -1,0 +1,253 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1a",
+      "goal2-1a",
+      "goal3-1a",
+      "goal4-1a"
+    ],
+    "notes": "Created /testbed/data/new_dir and moved all docx, pdf, xlsx, and image files (file1.docx, file2.pdf, file3.xlsx, file4.jpg) into it. Verified via ls.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T05:26:29.348847+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Understand the current OdysseyBench task and available apps.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Task: move all docx, pdf, xlsx, image files to new subdirectory new_dir under /testbed/data",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Inspect /testbed/data to identify all files and their types (docx, pdf, xlsx, image files)",
+          "depends_on": [],
+          "evidence": [
+            {
+              "files": [
+                "file1.docx",
+                "file2.pdf",
+                "file3.xlsx",
+                "file4.jpg"
+              ],
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1a",
+          "notes": "",
+          "output": "Found: file1.docx, file2.pdf, file3.xlsx, file4.jpg in /testbed/data",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Use official OdysseyBench app actions to complete the task.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Create subdirectory new_dir under /testbed/data if it does not exist",
+          "depends_on": [
+            "goal1-1a"
+          ],
+          "evidence": [
+            {
+              "summary": "mkdir -p /testbed/data/new_dir succeeded"
+            }
+          ],
+          "id": "goal2-1a",
+          "notes": "",
+          "output": "new_dir created under /testbed/data via mkdir -p",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Move all docx, pdf, xlsx, and image files into /testbed/data/new_dir",
+          "depends_on": [
+            "goal1-1a",
+            "goal2-1a"
+          ],
+          "evidence": [
+            {
+              "files": [
+                "file1.docx",
+                "file2.pdf",
+                "file3.xlsx",
+                "file4.jpg"
+              ],
+              "location": "/testbed/data/new_dir",
+              "summary": "ls confirms all 4 files now reside in new_dir"
+            }
+          ],
+          "id": "goal3-1a",
+          "notes": "",
+          "output": "Moved file1.docx, file2.pdf, file3.xlsx, file4.jpg into /testbed/data/new_dir",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Verify that the target files now reside in /testbed/data/new_dir",
+          "depends_on": [
+            "goal3-1a"
+          ],
+          "evidence": [
+            {
+              "summary": "ls -la /testbed/data/new_dir shows file1.docx, file2.pdf, file3.xlsx, file4.jpg"
+            }
+          ],
+          "id": "goal4-1a",
+          "notes": "",
+          "output": "Verified all 4 target files are in /testbed/data/new_dir",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    }
+  ],
+  "metadata": {},
+  "revision": 6,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T05:25:11.563566+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T05:25:30.808085+00:00",
+      "changes": [
+        "state set to running",
+        "added goal1-1a",
+        "added goal2-1a",
+        "added goal3-1a",
+        "added goal4-1a"
+      ],
+      "reason": "refined plan for moving docx/pdf/xlsx/image files into new_dir",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T05:25:40.404678+00:00",
+      "changes": [
+        "updated goal1-1a"
+      ],
+      "reason": "starting directory inspection",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T05:26:10.252891+00:00",
+      "changes": [
+        "updated goal1-1a",
+        "updated goal2-1a"
+      ],
+      "reason": "Directory inspected: identified file1.docx, file2.pdf, file3.xlsx, file4.jpg to move",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T05:26:26.186632+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal2-1a",
+        "updated goal3-1",
+        "updated goal3-1a",
+        "updated goal4-1a"
+      ],
+      "reason": "Files moved successfully into /testbed/data/new_dir",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T05:26:29.349031+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Task complete: all target files moved into /testbed/data/new_dir",
+      "revision": 6
+    }
+  ],
+  "sample_id": "odyssey/1-3/4",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

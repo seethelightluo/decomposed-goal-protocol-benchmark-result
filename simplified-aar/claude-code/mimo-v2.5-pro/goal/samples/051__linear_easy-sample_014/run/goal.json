@@ -1,0 +1,89 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "easy-sample_014",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 1,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T18:53:08Z",
+      "changes": ["created layered goal plan"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Extract founding year of Mackey International from Wikipedia (canonical value: 11)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Wikipedia infobox: Founded 11 July 1968"],
+          "tool_calls": ["fetch_webpage: https://en.wikipedia.org/wiki/Mackey_International"],
+          "output": 11,
+          "confidence": 1.0,
+          "notes": "Canonical value 11 confirmed from infobox"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Get driving duration (minutes) from Freedom Tower/Herald Plaza to Fort Lauderdale via maps_directions",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_directions returned duration: 629 mins"],
+          "tool_calls": ["maps_directions: origin=Miami News Tower..., dest=Fort Lauderdale, mode=driving"],
+          "output": 629,
+          "confidence": 1.0,
+          "notes": "Duration minutes_floor = 629"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Reverse digits of driving duration from goal1-2",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["reverse(629) = 926"],
+          "tool_calls": [],
+          "output": 926,
+          "confidence": 1.0,
+          "notes": "629 reversed is 926"
+        }
+      ],
+      "carry_forward": ["goal1-1"],
+      "exports_to_next_layer": ["goal1-1", "goal2-1"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Compute digital_root(clue1 + clue3) = digital_root(goal1-1 + goal2-1)",
+          "depends_on": ["goal1-1", "goal2-1"],
+          "status": "done",
+          "evidence": ["digital_root(11 + 926) = digital_root(937) = 9+3+7 = 19 -> 1+9 = 10 -> 1+0 = 1"],
+          "tool_calls": ["python_execute_code (mental): digital_root(937)"],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "11 + 926 = 937, digital root = 1"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": 1,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/051__linear_easy-sample_014/answer.txt",
+    "rationale": "Clue1: Mackey International founded July 11 -> 11. Clue2: driving duration Freedom Tower/Herald Plaza to Fort Lauderdale = 629 min. Clue3: reverse(629) = 926. Clue4: digital_root(11+926)=digital_root(937)=1."
+  }
+}

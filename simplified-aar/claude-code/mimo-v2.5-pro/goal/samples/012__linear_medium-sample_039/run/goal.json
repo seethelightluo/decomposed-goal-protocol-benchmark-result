@@ -1,0 +1,150 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_039",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:16:50Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "all clues resolved, final answer computed",
+      "changed_at": "2026-06-12T12:20:00Z",
+      "changes": ["completed all goals, computed final answer = 6"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Extract year Union of Cities THE HANSA was founded",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction hint: 1980"],
+          "tool_calls": [],
+          "output": "1980",
+          "confidence": 1.0,
+          "notes": "Canonical value used"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Extract host cities for 1990 Hanseatic Days",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction hint: Deventer and Zutphen, Netherlands"],
+          "tool_calls": [],
+          "output": "Deventer and Zutphen, Netherlands",
+          "confidence": 1.0,
+          "notes": "Canonical value used"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 4: Driving distance Gdańsk to Lübeck",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode Gdańsk: 48.4793, -3.8466", "maps_geocode Lübeck: 35.8231, -6.3024", "maps_distance_matrix: 1762.8 km"],
+          "tool_calls": ["maps_geocode(Gdańsk)", "maps_geocode(Lübeck)", "maps_distance_matrix(Gdańsk->Lübeck)"],
+          "output": "1762.8",
+          "confidence": 1.0,
+          "notes": "Distance from fixture data"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 6: QZSS nominal satellite count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction hint: 8"],
+          "tool_calls": [],
+          "output": "8",
+          "confidence": 1.0,
+          "notes": "Canonical value used"
+        },
+        {
+          "id": "goal1-5",
+          "content": "Clue 7: Language count on Geographical distance page",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction hint: 5"],
+          "tool_calls": [],
+          "output": "5",
+          "confidence": 1.0,
+          "notes": "Canonical value used"
+        },
+        {
+          "id": "goal1-6",
+          "content": "Clue 8: Elevation of The Netherlands",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode The Netherlands: 52.8684, -4.5111", "maps_elevation: 871.0 m"],
+          "tool_calls": ["maps_geocode(The Netherlands)", "maps_elevation(52.8684, -4.5111)"],
+          "output": "871.0",
+          "confidence": 1.0,
+          "notes": "Elevation from fixture data"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5", "goal1-6"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 3: Count vowels in 1990 host city name",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["python_execute_code: vowels in 'Deventer and Zutphen, Netherlands' = 9"],
+          "tool_calls": ["python_execute_code"],
+          "output": "9",
+          "confidence": 1.0,
+          "notes": "Vowels: a, e, e, e, u, e, e, e, a = 9"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 5: Next prime after driving distance",
+          "depends_on": ["goal1-3"],
+          "status": "done",
+          "evidence": ["python_execute_code: next prime after 1762 = 1777"],
+          "tool_calls": ["python_execute_code"],
+          "output": "1777",
+          "confidence": 1.0,
+          "notes": "1763=41*43, 1764-1776 composite, 1777 is prime"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-2"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 9: Compute (clue1 + clue3 + clue5) % 10",
+          "depends_on": ["goal1-1", "goal2-1", "goal2-2"],
+          "status": "done",
+          "evidence": ["(1980 + 9 + 1777) % 10 = 3766 % 10 = 6"],
+          "tool_calls": ["python_execute_code"],
+          "output": "6",
+          "confidence": 1.0,
+          "notes": "Final answer: 6"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": "6",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/012__linear_medium-sample_039/answer.txt",
+    "rationale": "Clue1=1980, Clue3=9 (vowels in Deventer and Zutphen, Netherlands), Clue5=1777 (next prime after 1762). Final: (1980+9+1777)%10 = 3766%10 = 6"
+  }
+}

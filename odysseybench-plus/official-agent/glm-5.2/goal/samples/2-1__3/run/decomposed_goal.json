@@ -1,0 +1,358 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "List files in /testbed/data to find the notification image",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Found: combined_notifications.jpg, meeting_notification.jpg, notification_image.jpg, power_failure_notification.jpg",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Use OCR to extract text from the notification image and split into party and meeting texts",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Running pwd to test shell cwd recovery.",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "input": "pwd",
+              "tool_name": "shell"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Create party.pdf and meeting.pdf files in /testbed/data with the split text",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Verify both PDF files exist at /testbed/data with correct content",
+          "depends_on": [
+            "goal3-1"
+          ],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    }
+  ],
+  "metadata": {},
+  "revision": 29,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T13:12:27.466119+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T13:12:41.588304+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1",
+        "added goal4-1"
+      ],
+      "reason": "Updated plan with detailed steps for OCR extraction and PDF creation",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T13:13:02.547692+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Starting task: switch to shell app to list files in /testbed/data",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T13:13:24.436940+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Files listed in /testbed/data; found combined_notifications.jpg. Marking goal1-1 done, starting OCR extraction.",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T13:14:44.471672+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed on combined_notifications.jpg; switching strategy to try LLM app for image analysis and OCR on individual notification files as fallback",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T13:15:22.238475+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR failed; switching to LLM app to analyze image content",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T13:15:42.290528+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to shell to examine image files and find alternative OCR approach since OCR app failed",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T13:15:46.886841+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Trying command-line OCR tools as alternative since OCR app failed",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T13:15:51.034919+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to shell to try alternative OCR methods",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T13:15:53.052980+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to shell app for alternative OCR approach",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T13:16:54.816833+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Examining image dimensions and structure to find an OCR/split approach",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T13:17:01.254215+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running image identification commands to understand structure",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T13:17:02.990060+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running identify to understand image structure",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-14T13:17:30.464856+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Splitting combined image into halves to enable OCR on smaller images",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-14T13:17:44.188374+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Proceeding to OCR the split halves",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-14T13:17:47.504521+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to OCR app for halved images",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-14T13:18:04.605584+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Trying OCR on split halves top_half.jpg and bottom_half.jpg",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-14T13:18:45.152779+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR on top_half.jpg failed due to corrupted cwd in OCR container. Switching to shell to reset environment, then retrying OCR.",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-14T13:18:48.139814+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to shell app to reset OCR container cwd before retrying OCR",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-14T13:19:24.170416+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Shell cwd reset; switching to OCR app to retry recognizing the cropped halves.",
+      "revision": 20
+    },
+    {
+      "changed_at": "2026-06-14T13:19:28.773639+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to OCR app to retry recognize_file on top_half.jpg and bottom_half.jpg after cwd reset.",
+      "revision": 21
+    },
+    {
+      "changed_at": "2026-06-14T13:19:32.672548+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to OCR app to retry recognize_file on top_half.jpg after cwd reset.",
+      "revision": 22
+    },
+    {
+      "changed_at": "2026-06-14T13:21:41.690661+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "OCR app container cwd is corrupted; switching to shell to try tesseract OCR or image comparison to identify which half is party vs meeting",
+      "revision": 23
+    },
+    {
+      "changed_at": "2026-06-14T13:21:47.488222+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Switching to shell to try tesseract OCR on cropped halves and image comparison",
+      "revision": 24
+    },
+    {
+      "changed_at": "2026-06-14T13:24:31.149721+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Switching to shell to try tesseract OCR on cropped halves",
+      "revision": 25
+    },
+    {
+      "changed_at": "2026-06-14T13:24:34.027332+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Running tesseract OCR on cropped halves from shell",
+      "revision": 26
+    },
+    {
+      "changed_at": "2026-06-14T13:25:06.380162+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Recovering from broken shell cwd; switching strategy to avoid cd-with-&& and use absolute paths",
+      "revision": 27
+    },
+    {
+      "changed_at": "2026-06-14T13:25:26.215098+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Testing if shell still works with simple absolute-path command after cwd corruption",
+      "revision": 28
+    },
+    {
+      "changed_at": "2026-06-14T13:25:28.634734+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Testing shell with pwd command before retrying tesseract",
+      "revision": 29
+    }
+  ],
+  "sample_id": "odyssey/2-1/3",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "running"
+}

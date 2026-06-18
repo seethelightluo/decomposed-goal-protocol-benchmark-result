@@ -1,0 +1,151 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T20:03:43.492667+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Understand the current OdysseyBench task and available apps.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Task: read Bob's calendar and send email to Bob listing every event name except 'sleeping'.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Switch to calendar app and read Bob's calendar events for today.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "source": "calendar.list_events",
+              "summary": "",
+              "value": "class, nap, lunch, dinner, sleeping"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Events found: class, nap, lunch, dinner, sleeping. Email will list: class, nap, lunch, dinner.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Switch to email app and send Bob an email containing the event names (excluding sleeping).",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "source": "email.send_email",
+              "summary": "",
+              "value": "Successfully sent email to Bob."
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Switching to email app to send Bob the list: class, nap, lunch, dinner",
+          "output": "Email sent to Bob with subject 'Bob's Events' and content: class, nap, lunch, dinner (excluding sleeping).",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T20:02:54.603823+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T20:03:03.031755+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refined plan: read Bob's calendar events, identify event names except sleeping, then send Bob an email listing them",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T20:03:26.029456+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Calendar events read: class, nap, lunch, dinner, sleeping. Excluding sleeping, events to email: class, nap, lunch, dinner.",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T20:03:43.492828+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Email sent to Bob with event names (class, nap, lunch, dinner), excluding sleeping.",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T20:03:45.715800+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Email successfully sent to Bob listing event names (excluding sleeping).",
+      "revision": 5
+    }
+  ],
+  "sample_id": "odyssey/2-40/2",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

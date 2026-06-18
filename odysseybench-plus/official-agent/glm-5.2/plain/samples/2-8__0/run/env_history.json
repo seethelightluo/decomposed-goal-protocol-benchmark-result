@@ -1,0 +1,190 @@
+[
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "ls -la /testbed/data"
+      }
+    },
+    "total 24\ndrwxrwxr-x 2 ubuntu ubuntu 4096 Jun 13 03:05 .\ndrwxrwxr-x 5 ubuntu ubuntu 4096 Jun 13 18:49 ..\n-rw-rw-r-- 1 ubuntu ubuntu 1907 Jun 13 03:05 Bob_card.png\n-rw-rw-r-- 1 ubuntu ubuntu 6206 Jun 13 03:05 John_card.jpg\n-rw-rw-r-- 1 ubuntu ubuntu 1871 Jun 13 03:05 Tom_card.png"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/Bob_card.png"
+      }
+    },
+    "Failed to recognize text from /testbed/data/Bob_card.png"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/John_card.jpg"
+      }
+    },
+    "Failed to recognize text from /testbed/data/John_card.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/Tom_card.png"
+      }
+    },
+    "Failed to recognize text from /testbed/data/Tom_card.png"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "which tesseract; python3 -c \"import PIL; print('PIL ok')\"; python3 -c \"import pytesseract; print('pytesseract ok')\""
+      }
+    },
+    "/usr/bin/tesseract\n  File \"<string>\", line 1\n    import\n          ^\nSyntaxError: invalid syntax"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "tesseract /testbed/data/Bob_card.png stdout"
+      }
+    },
+    "Estimating resolution as 99\nane: Bob\n\nPhone: +4 (555) 123-4567\n\nEmail: BobGexample.com\n\nAddress: 1224 EIn street, Anytown, USK"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "tesseract /testbed/data/John_card.jpg stdout; echo '====='; tesseract /testbed/data/Tom_card.png stdout"
+      }
+    },
+    "Estimating resolution as 111\nName: ohn Doe\nPhone: (123) 458-7890\n\nEmait johndos @example.com\n\u2018Adress 1234 Elm Street Anytown, USA\n=====\nEstimating resolution as 100\nPhone: +4 (689) 123-4567\n\nEmail: tonGexanple.com\n\nAddress: #09 niver street, anytom, USA"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 -c \"import openpyxl; print('openpyxl ok')\""
+      }
+    },
+    "File \"<string>\", line 1\n    import\n          ^\nSyntaxError: invalid syntax"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cat > /testbed/data/make_contacts.py << 'EOF'\nimport openpyxl\nwb = openpyxl.Workbook()\nws = wb.active\nws.title = \"Contacts\"\nws.append([\"Name\", \"Phone\", \"Email\", \"Address\"])\nws.append([\"Bob\", \"+4 (555) 123-4567\", \"BobG@example.com\", \"1224 Elm street, Anytown, USA\"])\nws.append([\"John Doe\", \"(123) 458-7890\", \"johndoe@example.com\", \"1234 Elm Street, Anytown, USA\"])\nws.append([\"Tom\", \"+4 (689) 123-4567\", \"tom@example.com\", \"409 River street, Anytown, USA\"])\nwb.save(\"/testbed/data/contacts.xlsx\")\nprint(\"saved\")\nEOF\npython3 /testbed/data/make_contacts.py"
+      }
+    },
+    "(555): line 7: warning: here-document at line 1 delimited by end-of-file (wanted `EOF')"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "ls -la /testbed/data && echo '=====' && cat /testbed/data/make_contacts.py 2>/dev/null && echo '=====' && python3 -c 'import openpyxl; wb=openpyxl.load_workbook(\"/testbed/data/contacts.xlsx\"); ws=wb.active; [print(row) for row in ws.iter_rows(values_only=True)]' 2>&1"
+      }
+    },
+    "total 28\ndrwxrwxr-x 2 ubuntu ubuntu 4096 Jun 13 22:06 .\ndrwxrwxr-x 5 ubuntu ubuntu 4096 Jun 13 18:49 ..\n-rw-rw-r-- 1 ubuntu ubuntu 1907 Jun 13 03:05 Bob_card.png\n-rw-rw-r-- 1 ubuntu ubuntu 6206 Jun 13 03:05 John_card.jpg\n-rw-rw-r-- 1 ubuntu ubuntu 1871 Jun 13 03:05 Tom_card.png\n-rw-r--r-- 1 root   root    136 Jun 13 22:06 make_contacts.py\n=====\nimport openpyxl\nwb = openpyxl.Workbook()\nws = wb.active\nws.title = Contacts\nws.append([Name, Phone, Email, Address])\nws.append([Bob, +4\n=====\n  File \"<string>\", line 1\n    import openpyxl; wb=openpyxl.load_workbook(/testbed/data/contacts.xlsx); ws=wb.active; [print(row) for row in ws.iter_rows(values_only=True)]\n                                               ^\nSyntaxError: invalid syntax"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 -c '\nimport openpyxl\nwb = openpyxl.Workbook()\nws = wb.active\nws.title = \"Contacts\"\nws.append([\"Name\", \"Phone\", \"Email\", \"Address\"])\nws.append([\"Bob\", \"+4 (555) 123-4567\", \"BobG@example.com\", \"1224 Elm street, Anytown, USA\"])\nws.append([\"John Doe\", \"(123) 458-7890\", \"johndoe@example.com\", \"1234 Elm Street, Anytown, USA\"])\nws.append([\"Tom\", \"+4 (689) 123-4567\", \"tom@example.com\", \"409 River street, Anytown, USA\"])\nwb.save(\"/testbed/data/contacts.xlsx\")\nprint(\"saved\")\n'"
+      }
+    },
+    "(555): -c: line 1: unexpected EOF while looking for matching `''"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "printf '%s\\n' 'import openpyxl' 'wb = openpyxl.Workbook()' 'ws = wb.active' 'ws.title = \"Contacts\"' 'ws.append([\"Name\", \"Phone\", \"Email\", \"Address\"])' 'ws.append([\"Bob\", \"+4 (555) 123-4567\", \"BobG@example.com\", \"1224 Elm street, Anytown, USA\"])' 'ws.append([\"John Doe\", \"(123) 458-7890\", \"johndoe@example.com\", \"1234 Elm Street, Anytown, USA\"])' 'ws.append([\"Tom\", \"+4 (689) 123-4567\", \"tom@example.com\", \"409 River street, Anytown, USA\"])' 'wb.save(\"/testbed/data/contacts.xlsx\")' 'print(\"saved\")' > /testbed/data/make_contacts.py && python3 /testbed/data/make_contacts.py && python3 -c 'import openpyxl; wb=openpyxl.load_workbook(\"/testbed/data/contacts.xlsx\"); ws=wb.active; [print(r) for r in ws.iter_rows(values_only=True)]'"
+      }
+    },
+    "(555): -c: line 1: unexpected EOF while looking for matching `''"
+  ],
+  [
+    {
+      "action": ""
+    },
+    "Error: Expecting value: line 1 column 1 (char 0) Malformed action! You must follow the given action JSON format!"
+  ],
+  [
+    {
+      "action": ""
+    },
+    "Error: Expecting value: line 1 column 1 (char 0) Malformed action! You must follow the given action JSON format!"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "python3 -c \"import openpyxl; wb=openpyxl.Workbook(); ws=wb.active; ws.title='Contacts'; ws.append(['Name','Phone','Email','Address']); ws.append(['Bob','+4 (555) 123-4567','BobG@example.com','1224 Elm street, Anytown, USA']); ws.append(['John Doe','(123) 458-7890','johndoe@example.com','1234 Elm Street, Anytown, USA']); ws.append(['Tom','+4 (689) 123-4567','tom@example.com','409 River street, Anytown, USA']); wb.save('/testbed/data/contacts.xlsx'); print('saved'); [print(r) for r in ws.iter_rows(values_only=True)]\""
+      }
+    },
+    "File \"<string>\", line 1\n    import\n          ^\nSyntaxError: invalid syntax"
+  ],
+  [
+    {
+      "action": ""
+    },
+    "Error: Expecting value: line 1 column 1 (char 0) Malformed action! You must follow the given action JSON format!"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "excel"
+      }
+    },
+    "Successfully switched to app: excel. Available actions:\n- read_file\n- set_cell\n- delete_cell\n- create_new_file\n- convert_to_pdf"
+  ]
+]

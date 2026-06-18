@@ -1,0 +1,182 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Successfully added 2 checked bags to reservation YAX4DR at no cost due to Gold membership benefits. Business class upgrade was declined due to budget constraints ($1,200 vs $650 budget).",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "User requested business class upgrade and baggage addition. Due to budget constraints, only baggage addition was completed. User has Gold membership so 2 checked bags were added for free.",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T21:48:39.972582+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Understand the customer request and policy constraints.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "current_cabin": "economy",
+              "flights": [
+                "HAT235 on 2024-05-18",
+                "HAT298 on 2024-05-19"
+              ],
+              "membership": "gold",
+              "passengers": 2,
+              "reservation_id": "YAX4DR",
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "User wants to upgrade reservation YAX4DR to business class and add checked bags. Current reservation: Economy class BOS->MCO->MSP, 2 passengers, 0 bags. User is gold member.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Use official tau2 tools or user interaction to resolve the request.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "business_price": 350,
+              "current_economy_price": 122,
+              "difference": 228,
+              "flight": "HAT235",
+              "summary": ""
+            },
+            {
+              "business_price": 499,
+              "current_economy_price": 127,
+              "difference": 372,
+              "flight": "HAT298",
+              "summary": ""
+            },
+            {
+              "passengers": 2,
+              "summary": "",
+              "total_upgrade_cost": 1200
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Business class upgrade cost calculated: HAT235: $228 difference per passenger, HAT298: $372 difference per passenger. Total upgrade: $600 per passenger, $1,200 for 2 passengers.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Provide the final customer-facing response or official tool action.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "action": "update_reservation_baggages",
+              "cost": 0,
+              "nonfree_baggages": 0,
+              "reservation_id": "YAX4DR",
+              "status": "success",
+              "summary": "",
+              "total_baggages": 2
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "Successfully added 2 checked bags to reservation YAX4DR. User has Gold membership so bags are free. Business class upgrade was declined due to budget constraints.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T21:47:12.536119+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T21:47:44.735149+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T21:47:54.415659+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T21:48:36.570200+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T21:48:39.972791+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 5
+    }
+  ],
+  "sample_id": "tau2/12",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "submitted"
+}

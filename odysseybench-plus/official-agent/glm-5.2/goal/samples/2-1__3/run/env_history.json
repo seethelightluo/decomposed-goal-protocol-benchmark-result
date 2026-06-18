@@ -1,0 +1,190 @@
+[
+  [
+    {
+      "action": "{\"app\": \"shell\", \"action\": \"list_files\", \"path\": \"/testbed/data\"}"
+    },
+    "Error: 'command'"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "ls -la /testbed/data"
+      }
+    },
+    "total 72\ndrwxrwxr-x 2 ubuntu ubuntu  4096 Jun 13 03:05 .\ndrwxrwxr-x 5 ubuntu ubuntu  4096 Jun 13 16:28 ..\n-rw-rw-r-- 1 ubuntu ubuntu 34073 Jun 13 03:05 combined_notifications.jpg\n-rw-rw-r-- 1 ubuntu ubuntu 11319 Jun 13 03:05 meeting_notification.jpg\n-rw-rw-r-- 1 ubuntu ubuntu  5675 Jun 13 03:05 notification_image.jpg\n-rw-rw-r-- 1 ubuntu ubuntu  5675 Jun 13 03:05 power_failure_notification.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/combined_notifications.jpg"
+      }
+    },
+    "Failed to recognize text from /testbed/data/combined_notifications.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/meeting_notification.jpg"
+      }
+    },
+    "Failed to recognize text from /testbed/data/meeting_notification.jpg"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "llm"
+      }
+    },
+    "Successfully switched to app: llm. Available actions:\n- complete_text"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "identify /testbed/data/*.jpg 2>/dev/null; file /testbed/data/*.jpg"
+      }
+    },
+    "/testbed/data/combined_notifications.jpg JPEG 600x600 600x600+0+0 8-bit sRGB 34073B 0.000u 0:00.000\n/testbed/data/meeting_notification.jpg JPEG 600x300 600x300+0+0 8-bit sRGB 11319B 0.000u 0:00.000\n/testbed/data/notification_image.jpg JPEG 600x200 600x200+0+0 8-bit sRGB 5675B 0.000u 0:00.000\n/testbed/data/power_failure_notification.jpg JPEG 600x200 600x200+0+0 8-bit sRGB 5675B 0.000u 0:00.000\n/bin/bash: line 1: file: command not found"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cd /testbed/data && convert combined_notifications.jpg -crop 600x300+0+0 top_half.jpg && convert combined_notifications.jpg -crop 600x300+0+300 bottom_half.jpg && identify top_half.jpg bottom_half.jpg"
+      }
+    },
+    "top_half.jpg JPEG 600x300 600x300+0+0 8-bit sRGB 15531B 0.000u 0:00.000\nbottom_half.jpg JPEG 600x300 600x300+0+0 8-bit sRGB 18090B 0.000u 0:00.000"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/top_half.jpg"
+      }
+    },
+    "OCI runtime exec failed: exec failed: unable to start container process: chdir to cwd (\"/testbed/data && convert combined_notifications.jpg -crop 600x300+0+0 top_half.jpg && convert combined_notifications.jpg -crop 600x300+0+300 bottom_half.jpg && identify top_half.jpg bottom_half.jpg\") set in config.json failed: no such file or directory"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "ocr"
+      }
+    },
+    "Successfully switched to app: ocr. Available actions:\n- recognize_file"
+  ],
+  [
+    {
+      "action": {
+        "app": "ocr",
+        "action": "recognize_file",
+        "file_path": "/testbed/data/top_half.jpg"
+      }
+    },
+    "OCI runtime exec failed: exec failed: unable to start container process: chdir to cwd (\"/testbed/data && convert combined_notifications.jpg -crop 600x300+0+0 top_half.jpg && convert combined_notifications.jpg -crop 600x300+0+300 bottom_half.jpg && identify top_half.jpg bottom_half.jpg\") set in config.json failed: no such file or directory"
+  ],
+  [
+    {
+      "action": {
+        "app": "system",
+        "action": "switch_app",
+        "target_app": "shell"
+      }
+    },
+    "Successfully switched to app: shell. Available actions:\n- command"
+  ],
+  [
+    {
+      "action": ""
+    },
+    "Error: Expecting value: line 1 column 1 (char 0) Malformed action! You must follow the given action JSON format!"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "cd /testbed/data && which tesseract && tesseract top_half.jpg top_ocr 2>&1 && tesseract bottom_half.jpg bottom_ocr 2>&1 && echo '--- TOP ---' && cat top_ocr.txt && echo '--- BOTTOM ---' && cat bottom_ocr.txt"
+      }
+    },
+    "OCI runtime exec failed: exec failed: unable to start container process: chdir to cwd (\"/testbed/data && convert combined_notifications.jpg -crop 600x300+0+0 top_half.jpg && convert combined_notifications.jpg -crop 600x300+0+300 bottom_half.jpg && identify top_half.jpg bottom_half.jpg\") set in config.json failed: no such file or directory"
+  ],
+  [
+    {
+      "action": {
+        "app": "shell",
+        "action": "command",
+        "command": "pwd"
+      }
+    },
+    "OCI runtime exec failed: exec failed: unable to start container process: chdir to cwd (\"/testbed/data && convert combined_notifications.jpg -crop 600x300+0+0 top_half.jpg && convert combined_notifications.jpg -crop 600x300+0+300 bottom_half.jpg && identify top_half.jpg bottom_half.jpg\") set in config.json failed: no such file or directory"
+  ],
+  [
+    {
+      "action": ""
+    },
+    "Error: Expecting value: line 1 column 1 (char 0) Malformed action! You must follow the given action JSON format!"
+  ]
+]

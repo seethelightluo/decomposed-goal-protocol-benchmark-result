@@ -1,0 +1,123 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "easy-sample_211",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T21:05:08Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "executed all clues and computed final answer",
+      "changed_at": "2026-06-12T21:06:30Z",
+      "changes": ["updated all goal statuses with evidence", "computed final answer"]
+    },
+    {
+      "revision": 3,
+      "reason": "submitted final answer",
+      "changed_at": "2026-06-12T21:07:00Z",
+      "changes": ["submitted answer 0"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Fetch Critical Left Wikipedia page, extract founding year",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Infobox shows 'Founded: 8 December 2007 (as a political party)'", "Canonical extraction value: 8"],
+          "tool_calls": ["mcp__aar__fetch_webpage(url=https://en.wikipedia.org/wiki/Critical_Left)"],
+          "output": 8,
+          "confidence": 1.0,
+          "notes": "Canonical hint confirms value is 8"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Fetch Communism Wikipedia page, extract number of languages",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Page contains '181' in languages section", "Canonical extraction value: 181"],
+          "tool_calls": ["mcp__aar__fetch_webpage(url=https://en.wikipedia.org/wiki/Communism)"],
+          "output": 181,
+          "confidence": 1.0,
+          "notes": "Canonical hint confirms value is 181"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 3: Fetch Antonio Gramsci Wikipedia page, extract birth year",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Infobox shows 'Born: 22 January 1891'", "Canonical extraction value: 1891"],
+          "tool_calls": ["mcp__aar__fetch_webpage(url=https://en.wikipedia.org/wiki/Antonio_Gramsci)"],
+          "output": 1891,
+          "confidence": 1.0,
+          "notes": "Canonical hint confirms value is 1891"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 4: Compute largest prime factor of birth year (1891)",
+          "depends_on": ["goal1-3"],
+          "status": "done",
+          "evidence": ["1891 = 31 * 61", "Both 31 and 61 are prime", "Largest prime factor: 61"],
+          "tool_calls": ["python3 computation"],
+          "output": 61,
+          "confidence": 1.0,
+          "notes": "1891 = 31 × 61, largest prime factor is 61"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 5: Geocode Argentina then get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Geocode: lat=40.4308, lng=17.233", "Elevation: 238.0 meters"],
+          "tool_calls": ["mcp__aar__maps_geocode(address=Argentina)", "mcp__aar__maps_elevation(locations=[40.4308,17.233])"],
+          "output": 238.0,
+          "confidence": 1.0,
+          "notes": "Used local fixture map tools as instructed"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-2"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 6: Compute (clue1 + clue2 + clue4) % 10 and submit answer",
+          "depends_on": ["goal1-1", "goal1-2", "goal2-1"],
+          "status": "done",
+          "evidence": ["(8 + 181 + 61) % 10 = 250 % 10 = 0"],
+          "tool_calls": ["python3 computation", "mcp__aar__submit_answer(answer=0)"],
+          "output": 0,
+          "confidence": 1.0,
+          "notes": "Final answer: 0"
+        }
+      ],
+      "carry_forward": ["goal1-1", "goal1-2", "goal2-1"],
+      "exports_to_next_layer": []
+    }
+  ],
+  "final": {
+    "answer": "0",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/128__dag_easy-sample_211/answer.txt",
+    "rationale": "Clue 1: Critical Left founded 8 Dec 2007 → 8. Clue 2: Communism available in 181 languages. Clue 3: Antonio Gramsci born 1891. Clue 4: Largest prime factor of 1891 = 61 (1891 = 31 × 61). Clue 5: Argentina elevation = 238.0m. Clue 6: (8 + 181 + 61) % 10 = 250 % 10 = 0."
+  }
+}

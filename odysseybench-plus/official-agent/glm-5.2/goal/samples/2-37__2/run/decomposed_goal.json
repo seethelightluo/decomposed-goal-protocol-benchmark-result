@@ -1,0 +1,143 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "There are 2 calendar conflicts: 1) On 2024-01-01, \"Class\" (00:00-02:00) conflicts with \"Meeting\" (00:00-01:00). 2) On 2024-01-15, \"Meeting\" (00:00-01:00) conflicts with \"Workout\" (00:00-01:30).",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Identified overlapping events by comparing start/end times across all listed events.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T19:16:41.915096+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2026-06-14T19:16:19Z",
+          "confidence": 1.0,
+          "content": "Switch to calendar app and list all calendar events",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "7 events listed for Alice",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2026-06-14T19:16:34Z",
+          "confidence": 1.0,
+          "content": "Read full details of each event and compare times to identify overlapping/conflicting events",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Two conflicts found: (1) 2024-01-01 Class 00:00-02:00 vs Meeting 00:00-01:00; (2) 2024-01-15 Meeting 00:00-01:00 vs Workout 00:00-01:30",
+          "started_at": "2026-06-14T19:16:19Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2026-06-14T19:16:34Z",
+          "confidence": 1.0,
+          "content": "Report the conflicting events to the user",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "Reported conflict events to user",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T19:16:08.191481+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T19:16:19.448459+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refining plan for calendar conflict detection task",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T19:16:33.859992+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Listed calendar events; analyzing conflicts",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T19:16:39.345626+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Identified conflict events; reporting to user",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T19:16:41.915267+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 5
+    }
+  ],
+  "sample_id": "odyssey/2-37/2",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

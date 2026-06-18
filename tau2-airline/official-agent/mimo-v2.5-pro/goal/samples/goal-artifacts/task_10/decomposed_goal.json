@@ -1,0 +1,226 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:05:00Z",
+          "confidence": 0.95,
+          "content": "Understand the customer request: change flight date from May 23 to May 24 and upgrade to business class for all passengers. Verify policy constraints: reservation is economy class (not basic economy), no flights have been flown yet, origin/destination remain same, trip type remains round trip.",
+          "depends_on": [],
+          "evidence": [
+            {
+              "description": "User wants to change IAH to SEA flight from May 23 to May 24 and upgrade to business class for all passengers.",
+              "summary": "",
+              "type": "user_request"
+            },
+            {
+              "cabin": "economy",
+              "destination": "SEA",
+              "flight_type": "round_trip",
+              "flights_dates": [
+                "2024-05-23",
+                "2024-05-23",
+                "2024-05-26",
+                "2024-05-27"
+              ],
+              "origin": "IAH",
+              "passengers_count": 3,
+              "reservation_id": "4NQLHD",
+              "summary": "",
+              "type": "reservation_details"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "Reservation 4NQLHD matches IAH to SEA on May 23 with economy cabin. Policy allows modification.",
+          "output": {
+            "current_cabin": "economy",
+            "current_dates": {
+              "outbound": "2024-05-23",
+              "return": "2024-05-26-2024-05-27"
+            },
+            "policy_checks": {
+              "no_flown_flights": true,
+              "not_basic_economy": true,
+              "same_origin_destination": true,
+              "same_trip_type": true
+            },
+            "requested_changes": {
+              "new_cabin": "business",
+              "new_outbound_date": "2024-05-24"
+            },
+            "reservation_id": "4NQLHD"
+          },
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:08:00Z",
+          "confidence": 0.98,
+          "content": "Evaluate additional cost reduction options: different connecting cities, promotions, removing travel insurance, splitting reservation. Determine if any option can bring remaining balance under $1,000.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "description": "Cannot split reservation due to policy: 'All passengers must fly the same flights in the same cabin' and 'Cabin class must remain the same across all the flights in the same reservation'. Insurance cannot be modified after booking (no tool available).",
+              "summary": "",
+              "type": "policy_constraints"
+            },
+            {
+              "description": "If insurance could be removed: savings of $90. Remaining cost after insurance removal and applying $562: $1,091 (still $91 over $1,000 budget).",
+              "summary": "",
+              "type": "cost_with_insurance_removal"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "All explored options still exceed $1,000 budget. Insurance cannot be removed. Reservation cannot be split. No promotion tools available.",
+          "output": {
+            "cheapest_possible_with_insurance_removal": 1653,
+            "insurance_removable": false,
+            "other_promotions_available": "Unknown (no tool to check promotions)",
+            "remaining_after_max_payment_with_insurance_removal": 1091,
+            "reservation_splittable": false,
+            "still_over_budget_by": 91
+          },
+          "started_at": "2024-05-15T15:05:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.99,
+          "content": "Address user's final questions about policy exceptions, loyalty points, and supervisor discounts. Explain limitations of agent tools and policy. Offer transfer to human agent if needed.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "description": "Policy states: 'Each reservation can use at most one travel certificate' - no exceptions mentioned. No tools available for loyalty points, promotional codes, or supervisor discounts.",
+              "summary": "",
+              "type": "policy_constraints"
+            },
+            {
+              "description": "Agent tools only allow standard flight searches, reservations, modifications. No access to loyalty systems, promotional codes, or supervisor override capabilities.",
+              "summary": "",
+              "type": "tool_limitations"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "All avenues explored. User may benefit from human agent who could check loyalty points, promotional codes, or make policy exceptions.",
+          "output": {
+            "can_access_loyalty_points": false,
+            "can_access_promotions": false,
+            "can_make_policy_exceptions": false,
+            "can_transfer_to_human": true,
+            "recommendation": "Explain limitations and offer transfer to human agent who may have more flexibility."
+          },
+          "started_at": "2024-05-15T15:08:00Z",
+          "status": "in_progress",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 7,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-16T01:03:11.085729+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-16T01:04:34.348609+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated goal1-1 with request understanding and policy verification",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-16T01:04:46.401605+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "completed goal1-1 and started goal2-1 with flight search and price calculation",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-16T01:06:41.855939+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "analyzed cost reduction options and alternative flights",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-16T01:07:28.327824+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "evaluated additional cost reduction options per user request",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-16T01:07:32.936171+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "completed goal2-1 and started goal3-1 for final response",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-16T01:08:21.271238+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "addressing user's final questions about exceptions and loyalty points",
+      "revision": 7
+    }
+  ],
+  "sample_id": "tau2/10",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "planning"
+}

@@ -1,0 +1,165 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Email sent to Bob with calendar event names: class, nap, lunch, dinner, sleeping",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal2-1",
+      "goal3-2"
+    ],
+    "notes": "Read Bob's calendar (5 events) and sent an email to Bob with all event names.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T20:01:20.361412+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Understand the current OdysseyBench task and available apps.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Task: read Bob's calendar events and send email to Bob containing the event names.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 0.0,
+          "content": "Read all of Bob's calendar events to gather event names.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Found 5 events: class, nap, lunch, dinner, sleeping",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 1.0,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        },
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 1.0,
+          "content": "Switch to email app and send email to Bob with all calendar event names in the body.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "result": "Successfully sent email to Bob.",
+              "step": 3,
+              "summary": "",
+              "type": "tool_call"
+            }
+          ],
+          "id": "goal3-2",
+          "notes": "",
+          "output": "Email sent to Bob with subject 'Calendar Events' and body: class, nap, lunch, dinner, sleeping",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T20:00:24.733983+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T20:00:42.345791+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "added goal3-2"
+      ],
+      "reason": "Refined plan: read calendar events in layer 2, send email to Bob in layer 3",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T20:01:02.161565+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-2"
+      ],
+      "reason": "Calendar events read; switching to email app to send event names to Bob",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T20:01:17.748359+00:00",
+      "changes": [
+        "updated goal3-2",
+        "updated goal3-1"
+      ],
+      "reason": "Email sent to Bob with all event names; finalizing task.",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T20:01:20.361631+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 5
+    }
+  ],
+  "sample_id": "odyssey/2-40/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

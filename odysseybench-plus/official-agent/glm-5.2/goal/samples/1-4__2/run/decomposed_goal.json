@@ -1,0 +1,194 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 1.0,
+    "evidence_goal_ids": [],
+    "notes": "Added annual bonus row with value 50000 to salary.xlsx",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T05:31:12.418687+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Identify the salary excel file in /testbed/data and understand its structure",
+          "depends_on": [],
+          "evidence": [
+            {
+              "content": "(1,1): Name, (1,2): amount; (2,1): base, (2,2): 200000; (3,1): stock, (3,2): 100000; (4,1): bonus, (4,2): 100000",
+              "source": "excel read_file",
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "salary.xlsx structure: Row1=Header(Name,amount), Row2=base,200000, Row3=stock,100000, Row4=bonus,100000. Next empty row is row 5.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "action": "read_file",
+              "app": "excel",
+              "file_path": "/testbed/data/salary.xlsx",
+              "tool_name": "read_file"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Add annual bonus $50000 to the salary excel file",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Wrote 'annual bonus' label in (5,1); now writing value 50000 in (5,2)",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "action": "set_cell",
+              "app": "excel",
+              "column_idx": 2,
+              "file_path": "/testbed/data/salary.xlsx",
+              "row_idx": 5,
+              "text": 50000,
+              "tool_name": "set_cell"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Verify the bonus was added correctly and finalize",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": null,
+          "started_at": null,
+          "status": "pending",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 9,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T05:29:20.428450+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T05:29:31.568321+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refining plan for adding annual bonus to salary excel file",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T05:29:53.274056+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Locating salary excel file in /testbed/data",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T05:30:08.266666+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Reading salary.xlsx to understand structure before adding bonus",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T05:30:10.275006+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Switching to excel app to read salary file",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T05:30:21.403349+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Reading salary.xlsx to understand structure before adding bonus",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T05:30:51.060281+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Salary file structure identified; proceeding to add annual bonus entry",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T05:31:03.047693+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Wrote annual bonus label, now adding amount 50000 in column 2",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T05:31:12.418899+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "annual bonus $50000 added to salary.xlsx at row 5",
+      "revision": 9
+    }
+  ],
+  "sample_id": "odyssey/1-4/2",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

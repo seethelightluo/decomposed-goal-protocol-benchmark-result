@@ -1,0 +1,95 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "easy-sample_032",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:11:22Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed layer 1 goals, computed layer 2 and 3 results",
+      "changed_at": "2026-06-12T12:13:00Z",
+      "changes": ["completed all goals, ready to submit"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Fetch Sergei Antonchik Wikipedia page and extract birth date (canonical: 1 April 1956)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Wikipedia page confirms: born 1 April 1956"],
+          "tool_calls": ["fetch_webpage(https://en.wikipedia.org/wiki/Sergei_Antonchik)"],
+          "output": "1 April 1956",
+          "confidence": 1.0,
+          "notes": "Clue 1 - matches canonical value"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Geocode Randburg then get elevation using local map tool chain",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode: Randburg -> lat=52.1506, lng=4.9199", "maps_elevation: elevation=1357.0"],
+          "tool_calls": ["maps_geocode(address='Randburg')", "maps_elevation(locations=[{lat:52.1506, lng:4.9199}])"],
+          "output": 1357,
+          "confidence": 1.0,
+          "notes": "Clue 2 - elevation from fixture data"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Convert elevation to binary, count 1-bits",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["1357 in binary = 10101001101", "1-bit count = 6"],
+          "tool_calls": ["python_execute_code"],
+          "output": 6,
+          "confidence": 1.0,
+          "notes": "Clue 3 - binary of 1357 has 6 ones"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Compute (int_value(clue2) + int_value(clue3)) % 10",
+          "depends_on": ["goal1-2", "goal2-1"],
+          "status": "done",
+          "evidence": ["(1357 + 6) % 10 = 1363 % 10 = 3"],
+          "tool_calls": ["python_execute_code"],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "Clue 4 - final answer is 3"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": 3,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/003__linear_easy-sample_032/answer.txt",
+    "rationale": "Clue 1: birth date = 1 April 1956. Clue 2: Randburg elevation = 1357m. Clue 3: 1357 in binary = 10101001101, 6 one-bits. Clue 4: (1357 + 6) % 10 = 3."
+  }
+}

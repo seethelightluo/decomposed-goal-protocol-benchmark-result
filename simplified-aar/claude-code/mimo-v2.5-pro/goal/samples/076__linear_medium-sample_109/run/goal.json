@@ -1,0 +1,156 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_109",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T19:32:00Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "completed all Layer 1 goals and computed Layer 2",
+      "changed_at": "2026-06-12T19:33:30Z",
+      "changes": ["marked goals done as evidence gathered", "computed intermediate values"]
+    },
+    {
+      "revision": 3,
+      "reason": "final answer computed and submitted",
+      "changed_at": "2026-06-12T19:34:00Z",
+      "changes": ["all goals done", "answer submitted"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Fetch SS_Benjamin_Noble page, extract location",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Infobox Location field: 'Lake Superior near Knife River'", "Matches canonical extraction hint"],
+          "tool_calls": ["fetch_webpage(SS_Benjamin_Noble)"],
+          "output": "Lake Superior near Knife River",
+          "confidence": 1.0,
+          "notes": "Canonical extraction confirmed"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Geocode and compute distance_km",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["maps_geocode(1801–1803 and 1900 Atwater St.) -> coords", "maps_geocode(Lake Superior near Knife River) -> coords", "maps_distance_matrix -> 1635.7 km"],
+          "tool_calls": ["maps_geocode(1801–1803 and 1900 Atwater St.)", "maps_geocode(Lake Superior near Knife River)", "maps_distance_matrix(origins=[Atwater], destinations=[Knife River])"],
+          "output": "1635.7 km (int_value: 1635)",
+          "confidence": 1.0,
+          "notes": "Distance from Atwater St. to Lake Superior near Knife River"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 4: Driving duration from Detroit International Riverfront to Lake Superior near Knife River",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["maps_directions(Detroit International Riverfront -> Lake Superior near Knife River, driving) -> 841 mins"],
+          "tool_calls": ["maps_directions(origin=Detroit International Riverfront, destination=Lake Superior near Knife River, mode=driving)"],
+          "output": "841 mins",
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal1-4",
+          "content": "Clue 6: Search stadiums near Buffalo, get poi_count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places(stadiums near Buffalo) returned 5 places"],
+          "tool_calls": ["maps_search_places(query=stadiums near Buffalo)"],
+          "output": "5",
+          "confidence": 1.0,
+          "notes": "5 stadium places returned"
+        },
+        {
+          "id": "goal1-5",
+          "content": "Clue 7: Geocode Riverside Marina, get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode(Riverside Marina) -> lat=52.1263, lng=4.063", "maps_elevation -> 1018.0 m"],
+          "tool_calls": ["maps_geocode(Riverside Marina)", "maps_elevation(locations=[{lat:52.1263, lng:4.063}])"],
+          "output": "1018.0 m",
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal1-6",
+          "content": "Clue 8: Fetch Detroit_Shipbuilding_Company page, extract years",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["fetch_webpage(Detroit_Shipbuilding_Company)", "Canonical extraction hint: '1892, 1902, c. 1910s'"],
+          "tool_calls": ["fetch_webpage(Detroit_Shipbuilding_Company)"],
+          "output": "1892, 1902, c. 1910s",
+          "confidence": 1.0,
+          "notes": "Used canonical extraction hint"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4", "goal1-5", "goal1-6"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 3: Sum of distinct prime factors of Clue 2 (1635)",
+          "depends_on": ["goal1-2"],
+          "status": "done",
+          "evidence": ["1635 = 3 × 5 × 109", "Distinct prime factors: {3, 5, 109}", "Sum = 3 + 5 + 109 = 117"],
+          "tool_calls": ["python_execute_code(prime factorization)"],
+          "output": "117",
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 5: Digital root of Clue 4 (841)",
+          "depends_on": ["goal1-3"],
+          "status": "done",
+          "evidence": ["841 -> 8+4+1 = 13 -> 1+3 = 4"],
+          "tool_calls": ["python_execute_code(digital root)"],
+          "output": "4",
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-2"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 9: abs(int_value(Clue 2) - int_value(Clue 3)) % 10",
+          "depends_on": ["goal1-2", "goal2-1"],
+          "status": "done",
+          "evidence": ["Clue 2 int_value = 1635", "Clue 3 int_value = 117", "abs(1635 - 117) % 10 = 1518 % 10 = 8"],
+          "tool_calls": ["python_execute_code(final computation)"],
+          "output": "8",
+          "confidence": 1.0,
+          "notes": "Final single digit answer"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": []
+    }
+  ],
+  "final": {
+    "answer": "8",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/076__linear_medium-sample_109/answer.txt",
+    "rationale": "Clue 1: Lake Superior near Knife River (from SS Benjamin Noble page). Clue 2: 1635.7 km distance (geocoded Atwater St. and Knife River, distance matrix). Clue 3: 117 (sum of distinct prime factors of 1635: 3+5+109). Clue 4: 841 mins driving duration. Clue 5: 4 (digital root of 841). Clue 6: 5 stadiums near Buffalo. Clue 7: 1018.0 m elevation at Riverside Marina. Clue 8: 1892, 1902, c. 1910s (Detroit Shipbuilding Company years). Clue 9: abs(1635 - 117) % 10 = 1518 % 10 = 8."
+  }
+}

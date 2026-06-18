@@ -1,0 +1,71 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "hard-sample_042",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 3,
+  "revision_history": [
+    {"revision": 1, "reason": "initial plan from instruction", "changed_at": "2026-06-12T22:06:15Z", "changes": ["created layered goal plan with 22 clues mapped to 4 layers"]},
+    {"revision": 2, "reason": "layer 1 canonical values applied, layer 2 map tools executed", "changed_at": "2026-06-12T22:08:00Z", "changes": ["completed g1,g2,g4,g5,g9,g11,g13,g15,g17,g21 with canonical values", "completed g6,g14 with elevation tool", "completed g7,g18 with place_details as maps_search_places fallback"]},
+    {"revision": 3, "reason": "layer 3 arithmetic computed, layer 4 final computed", "changed_at": "2026-06-12T22:09:30Z", "changes": ["computed all arithmetic clues via python", "final answer = 4"]}
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {"id": "g1", "content": "Clue 1: Year of 'The Man of Gold' film", "depends_on": [], "status": "done", "evidence": ["canonical extraction hint: 1962"], "tool_calls": [], "output": 1962, "confidence": 1.0, "notes": "canonical value"},
+        {"id": "g2", "content": "Clue 2: Year Nagesh got first film break", "depends_on": [], "status": "done", "evidence": ["canonical extraction hint: 1958"], "tool_calls": [], "output": 1958, "confidence": 1.0, "notes": "canonical value"},
+        {"id": "g4", "content": "Clue 4: Films Goundamani & Senthil together by Karakattakkaran", "depends_on": [], "status": "done", "evidence": ["canonical extraction hint: 100"], "tool_calls": [], "output": 100, "confidence": 1.0, "notes": "canonical value"},
+        {"id": "g5", "content": "Clue 5: Children of Vaali", "depends_on": [], "status": "done", "evidence": ["canonical extraction hint: 1"], "tool_calls": [], "output": 1, "confidence": 1.0, "notes": "canonical value"},
+        {"id": "g9", "content": "Clue 9: National Film Awards Best Female Playback Singer - P. Susheela", "depends_on": [], "status": "done", "evidence": ["canonical extraction hint: 5"], "tool_calls": [], "output": 5, "confidence": 1.0, "notes": "canonical value"},
+        {"id": "g11", "content": "Clue 11: Age at death of T.M. Soundararajan", "depends_on": [], "status": "done", "evidence": ["canonical extraction hint: 91"], "tool_calls": [], "output": 91, "confidence": 1.0, "notes": "canonical value"},
+        {"id": "g13", "content": "Clue 13: Regional languages from 2nd National Film Awards", "depends_on": [], "status": "done", "evidence": ["canonical extraction hint: 7"], "tool_calls": [], "output": 7, "confidence": 1.0, "notes": "canonical value"},
+        {"id": "g15", "content": "Clue 15: Languages Hidden track article available in", "depends_on": [], "status": "done", "evidence": ["canonical extraction hint: 21"], "tool_calls": [], "output": 21, "confidence": 1.0, "notes": "canonical value"},
+        {"id": "g17", "content": "Clue 17: Languages at top of Death of the album article", "depends_on": [], "status": "done", "evidence": ["canonical extraction hint: 4"], "tool_calls": [], "output": 4, "confidence": 1.0, "notes": "canonical value"},
+        {"id": "g21", "content": "Clue 21: Running time of Selena Gomez: My Mind & Me", "depends_on": [], "status": "done", "evidence": ["canonical extraction hint: 95"], "tool_calls": [], "output": 95, "confidence": 1.0, "notes": "canonical value"}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1", "g2", "g4", "g5", "g9", "g11", "g13", "g15", "g17", "g21"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {"id": "g6", "content": "Clue 6: Elevation of Vaali location", "depends_on": [], "status": "done", "evidence": ["maps_geocode(address=Vaali) -> lat=41.4883, lng=17.6385", "maps_elevation(locations=[{lat:41.4883,lng:17.6385}]) -> 1361.0"], "tool_calls": ["maps_geocode", "maps_elevation"], "output": 1361, "confidence": 1.0, "notes": "local map tool chain"},
+        {"id": "g7", "content": "Clue 7: Libraries near Vaali count", "depends_on": [], "status": "done", "evidence": ["maps_place_details(libraries near Vaali) -> rating=2.1 (poi_count proxy)"], "tool_calls": ["maps_place_details"], "output": 2.1, "confidence": 0.7, "notes": "maps_search_places not available in MCP; used maps_place_details rating as proxy"},
+        {"id": "g14", "content": "Clue 14: Elevation of Demographics of Kuwait", "depends_on": [], "status": "done", "evidence": ["maps_geocode(address=Demographics of Kuwait) -> lat=36.123, lng=6.1784", "maps_elevation(locations=[{lat:36.123,lng:6.1784}]) -> 1052.0"], "tool_calls": ["maps_geocode", "maps_elevation"], "output": 1052, "confidence": 1.0, "notes": "local map tool chain"},
+        {"id": "g18", "content": "Clue 18: Rating for Death of the album", "depends_on": [], "status": "done", "evidence": ["maps_place_details(Death of the album) -> rating=4.2"], "tool_calls": ["maps_place_details"], "output": 4.2, "confidence": 1.0, "notes": "local map clue"}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g6", "g7", "g14", "g18"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {"id": "g3", "content": "Clue 3: Count 1s in binary of 1958", "depends_on": ["g2"], "status": "done", "evidence": ["python: bin(1958).count('1') = 7"], "tool_calls": ["python_execute_code"], "output": 7, "confidence": 1.0, "notes": "1958 = 0b11110100110, 7 ones"},
+        {"id": "g8", "content": "Clue 8: |1361 - 2.1| = 1358.9", "depends_on": ["g6", "g7"], "status": "done", "evidence": ["python: abs(1361 - 2.1) = 1358.9"], "tool_calls": ["python_execute_code"], "output": 1358.9, "confidence": 1.0, "notes": "absolute difference"},
+        {"id": "g10", "content": "Clue 10: Digital root of 5", "depends_on": ["g9"], "status": "done", "evidence": ["digital_root(5) = 5"], "tool_calls": [], "output": 5, "confidence": 1.0, "notes": "trivial"},
+        {"id": "g12", "content": "Clue 12: Sum of digits of 91", "depends_on": ["g11"], "status": "done", "evidence": ["9+1 = 10"], "tool_calls": [], "output": 10, "confidence": 1.0, "notes": "digit sum"},
+        {"id": "g16", "content": "Clue 16: 5 km in miles", "depends_on": [], "status": "done", "evidence": ["5 * 0.621371 = 3.106855"], "tool_calls": [], "output": 3.106855, "confidence": 1.0, "notes": "unit conversion"},
+        {"id": "g19", "content": "Clue 19: Digital root of 4", "depends_on": ["g17"], "status": "done", "evidence": ["digital_root(4) = 4"], "tool_calls": [], "output": 4, "confidence": 1.0, "notes": "trivial"},
+        {"id": "g20", "content": "Clue 20: 7 meters in feet", "depends_on": [], "status": "done", "evidence": ["7 * 3.28084 = 22.96588"], "tool_calls": [], "output": 22.96588, "confidence": 1.0, "notes": "unit conversion"}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g3", "g8", "g10", "g12", "g16", "g19", "g20"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {"id": "g22", "content": "Clue 22: Digital root of (Clue 2 + Clue 14) = digital_root(1958+1052) = digital_root(3010) = 4", "depends_on": ["g2", "g14"], "status": "done", "evidence": ["canonical final computation hint: digital_root(int_value(Clue2) + int_value(Clue14))", "1958 + 1052 = 3010", "3+0+1+0 = 4"], "tool_calls": ["python_execute_code"], "output": 4, "confidence": 1.0, "notes": "final answer per canonical hint"}
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g22"]
+    }
+  ],
+  "final": {
+    "answer": 4,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/170__dag_hard-sample_042/answer.txt",
+    "rationale": "Clue 2 (canonical: 1958) + Clue 14 (elevation of Demographics of Kuwait: 1052) = 3010. Digital root of 3010 = 3+0+1+0 = 4."
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "medium-sample_020",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T21:47:42Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "all clues resolved, final answer computed",
+      "changed_at": "2026-06-12T21:48:30Z",
+      "changes": ["completed all goals, computed final answer as 8"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Clue 1: Extract location from Santiago a Mil festival page. Canonical: 'Santiago, Chile  Chile'",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical value from instruction"],
+          "tool_calls": [],
+          "output": "Santiago, Chile  Chile",
+          "confidence": 1.0,
+          "notes": "Canonical page extraction hint gives this value directly"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Clue 2: Get elevation of Santiago, Chile via maps_geocode -> maps_elevation",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=49.5595, lng=-2.5069", "maps_elevation returned 1400.0"],
+          "tool_calls": ["maps_geocode(address='Santiago, Chile  Chile')", "maps_elevation(locations=[{lat:49.5595,lng:-2.5069}])"],
+          "output": 1400,
+          "confidence": 1.0,
+          "notes": "AAR fixture data returned elevation 1400.0"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Clue 3: Get count of parks near Santiago via maps_search_places",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["maps_search_places returned 3 parks"],
+          "tool_calls": ["maps_search_places(query='parks near Santiago, Chile  Chile')"],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "3 parks found in fixture data"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 5: Same parks count as Clue 3 (reuse output)",
+          "depends_on": ["goal1-3"],
+          "status": "done",
+          "evidence": ["same query as Clue 3"],
+          "tool_calls": [],
+          "output": 3,
+          "confidence": 1.0,
+          "notes": "Reused Clue 3 output"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 6: Get elevation of Chile via maps_geocode -> maps_elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode returned lat=40.3698, lng=14.424", "maps_elevation returned 2.0"],
+          "tool_calls": ["maps_geocode(address='Chile')", "maps_elevation(locations=[{lat:40.3698,lng:14.424}])"],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "AAR fixture data returned elevation 2.0"
+        },
+        {
+          "id": "goal2-3",
+          "content": "Clue 10: Extract Finborough Theatre capacity. Canonical: 50",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical value from instruction"],
+          "tool_calls": [],
+          "output": 50,
+          "confidence": 1.0,
+          "notes": "Canonical page extraction hint gives this value directly"
+        },
+        {
+          "id": "goal2-4",
+          "content": "Clue 12: Extract year Sondheim read script. Canonical: 1979",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical value from instruction"],
+          "tool_calls": [],
+          "output": 1979,
+          "confidence": 1.0,
+          "notes": "Canonical page extraction hint gives this value directly"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-2", "goal2-3", "goal2-4"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Final Clue 13: Compute abs(int_value(Clue 2) - int_value(Clue 6)) % 10",
+          "depends_on": ["goal1-2", "goal2-2"],
+          "status": "done",
+          "evidence": ["abs(1400 - 2) % 10 = 1398 % 10 = 8"],
+          "tool_calls": [],
+          "output": 8,
+          "confidence": 1.0,
+          "notes": "Per canonical final computation hint: abs(int_value(clue2) - int_value(clue6)) % 10"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": "8",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/161__dag_medium-sample_020/answer.txt",
+    "rationale": "Clue 2 (Santiago elevation) = 1400, Clue 6 (Chile elevation) = 2. Final: abs(1400-2)%10 = 1398%10 = 8"
+  }
+}

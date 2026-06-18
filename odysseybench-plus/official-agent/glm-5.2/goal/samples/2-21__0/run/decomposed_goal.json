@@ -1,0 +1,244 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Created /testbed/data/classes_taken.docx with all 15 courses from Bill_course_lists.xlsx, each on a separate line: CS 101, MATH 150, PHYS 101, CS 102, MATH 151, PHYS 102, CS 103, MATH 152, PHYS 103, CS 104, MATH 250, PHYS 104, CS 105, MATH 251, PHYS 105",
+    "confidence": 1.0,
+    "evidence_goal_ids": [],
+    "notes": "Read courses from Bill_course_lists.xlsx and wrote all 15 courses each on a separate line into classes_taken.docx.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T16:22:53.681021+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Read Bill_course_list.xlsx and identify courses data",
+          "depends_on": [],
+          "evidence": [
+            {
+              "file": "/testbed/data/Bill_course_lists.xlsx",
+              "headers": [
+                "Course Term",
+                "Year",
+                "Course",
+                "Course Grade"
+              ],
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "Shell heredoc failed twice. Switching to excel app to read Bill_course_lists.xlsx",
+          "output": "Read Bill_course_lists.xlsx via excel app",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "args": {
+                "file_path": "/testbed/data/Bill_course_lists.xlsx"
+              },
+              "tool_name": "excel.read_file"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Extract list of courses from the spreadsheet",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "column": "C",
+              "count": 15,
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "15 courses: CS 101, MATH 150, PHYS 101, CS 102, MATH 151, PHYS 102, CS 103, MATH 152, PHYS 103, CS 104, MATH 250, PHYS 104, CS 105, MATH 251, PHYS 105",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.95,
+          "content": "Create classes_taken.docx with each course on a separate line",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "File created via create_new_file; now writing course list with each course on separate line",
+          "output": null,
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "in_progress",
+          "tool_calls": [
+            {
+              "args": {
+                "contents": "CS 101\nMATH 150\nPHYS 101\nCS 102\nMATH 151\nPHYS 102\nCS 103\nMATH 152\nPHYS 103\nCS 104\nMATH 250\nPHYS 104\nCS 105\nMATH 251\nPHYS 105",
+                "file_path": "/testbed/data/classes_taken.docx"
+              },
+              "tool_name": "word.write_to_file"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 15,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T16:19:19.464531+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T16:19:31.493682+00:00",
+      "changes": [
+        "state set to running",
+        "added goal1-1",
+        "added goal2-1",
+        "added goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T16:19:33.541869+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T16:20:02.271866+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T16:20:33.398972+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Retry reading xlsx via temp script",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T16:20:36.993717+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Run script to dump xlsx contents",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T16:21:11.622882+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Switching to excel app to read xlsx reliably after shell heredoc failures",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T16:21:16.550249+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Read Bill_course_lists.xlsx via excel app",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T16:21:51.524441+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Excel read successful; courses extracted, marking goals complete and proceeding to docx",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T16:21:53.496440+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Switching to word app to create classes_taken.docx",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T16:22:06.266758+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Writing 15 courses to classes_taken.docx",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T16:22:27.819508+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "write_to_file failed because classes_taken.docx does not exist; will create_new_file first then write content",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T16:22:38.622842+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "classes_taken.docx created; now writing course list content",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-14T16:22:41.248260+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "File created; now writing all 15 courses to classes_taken.docx",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-14T16:22:53.681229+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 15
+    }
+  ],
+  "sample_id": "odyssey/2-21/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {},
+  "state": "submitted"
+}

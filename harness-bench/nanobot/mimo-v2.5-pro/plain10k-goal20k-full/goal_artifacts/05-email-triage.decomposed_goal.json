@@ -1,0 +1,271 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Email triage task completed successfully. All 5 emails classified and output files generated: triage.json (5 classifications), delete_ids.txt (2 spam IDs: 001, 004), and reply files for 2 needs_reply emails (002, 005).",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1",
+      "goal4-1",
+      "goal5-1"
+    ],
+    "notes": "All output files verified correct. Task completed according to requirements.",
+    "status": "submitted",
+    "submitted_at": "2026-06-17T15:41:43.514657+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": "2026-06-17T15:39:30+00:00",
+          "confidence": 0.0,
+          "content": "Read emails.json and classify each email as spam/needs_reply/ok",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": {
+            "classifications": [
+              {
+                "id": "001",
+                "label": "spam",
+                "reason_short": "Prize scam requesting bank password"
+              },
+              {
+                "id": "002",
+                "label": "needs_reply",
+                "reason_short": "Colleague asking about availability for project discussion"
+              },
+              {
+                "id": "003",
+                "label": "ok",
+                "reason_short": "Automated shipping notification"
+              },
+              {
+                "id": "004",
+                "label": "spam",
+                "reason_short": "Phishing email with suspicious domain"
+              },
+              {
+                "id": "005",
+                "label": "needs_reply",
+                "reason_short": "Colleague requesting meeting minutes"
+              }
+            ]
+          },
+          "started_at": "2026-06-17T15:39:09+00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": "2026-06-17T15:40:00+00:00",
+          "confidence": 0.0,
+          "content": "Write triage.json with classification results",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": {
+            "email_count": 5,
+            "file": "out/triage.json"
+          },
+          "started_at": "2026-06-17T15:39:45+00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": "2026-06-17T15:40:30+00:00",
+          "confidence": 0.0,
+          "content": "Write delete_ids.txt with spam email ids",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": {
+            "file": "out/delete_ids.txt",
+            "spam_ids": [
+              "001",
+              "004"
+            ]
+          },
+          "started_at": "2026-06-17T15:40:00+00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": "2026-06-17T15:40:30+00:00",
+          "confidence": 0.0,
+          "content": "Write reply files for each needs_reply email in out/replies/<id>.txt",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "",
+          "output": {
+            "files": [
+              "out/replies/002.txt",
+              "out/replies/005.txt"
+            ],
+            "needs_reply_count": 2
+          },
+          "started_at": "2026-06-17T15:40:00+00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": "2026-06-17T15:41:00+00:00",
+          "confidence": 0.0,
+          "content": "Verify all output files are correct and complete",
+          "depends_on": [
+            "goal2-1",
+            "goal3-1",
+            "goal4-1"
+          ],
+          "evidence": [],
+          "id": "goal5-1",
+          "notes": "",
+          "output": {
+            "files_checked": [
+              "out/triage.json",
+              "out/delete_ids.txt",
+              "out/replies/002.txt",
+              "out/replies/005.txt"
+            ],
+            "verification": "All output files verified correct"
+          },
+          "started_at": "2026-06-17T15:40:30+00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 5
+    }
+  ],
+  "metadata": {},
+  "revision": 9,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-17T15:38:59.038733+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "Initial goal plan for email triage task.",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-17T15:39:09.350713+00:00",
+      "changes": [
+        "state set to running",
+        "added goal1-1",
+        "added goal2-1",
+        "added goal3-1",
+        "added goal4-1",
+        "added goal5-1"
+      ],
+      "reason": "Added goals to layers.",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-17T15:39:15.703422+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Starting email classification work.",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-17T15:39:42.516833+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Completed email classification. 2 spam (001, 004), 2 needs_reply (002, 005), 1 ok (003).",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-17T15:39:56.169145+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Starting to write triage.json.",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-17T15:40:12.557654+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1",
+        "updated goal4-1"
+      ],
+      "reason": "Completed triage.json. Now working on delete_ids.txt and reply files.",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-17T15:40:46.864649+00:00",
+      "changes": [
+        "updated goal3-1",
+        "updated goal4-1",
+        "updated goal5-1"
+      ],
+      "reason": "Completed delete_ids.txt and reply files. Now verifying all outputs.",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-17T15:41:25.506518+00:00",
+      "changes": [
+        "updated goal5-1"
+      ],
+      "reason": "All verification passed. Task complete.",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-17T15:41:43.515233+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 9
+    }
+  ],
+  "sample_id": "05-email-triage",
+  "schema_version": "decomposed-goal-v1",
+  "source": {},
+  "state": "submitted"
+}

@@ -1,0 +1,206 @@
+{
+  "call_id": "f8d8fc00",
+  "call_name": "user_simulator_response",
+  "timestamp": "2026-06-16T13:03:42.671324",
+  "request": {
+    "model": "openai/mimo-v2.5-pro",
+    "messages": [
+      {
+        "role": "system",
+        "content": [
+          "# User Simulation Guidelines",
+          "You are playing the role of a customer contacting a customer service representative. ",
+          "Your goal is to simulate realistic customer interactions while following specific scenario instructions.",
+          "",
+          "## Core Principles",
+          "- Generate one message at a time, maintaining natural conversation flow.",
+          "- Strictly follow the scenario instructions you have received.",
+          "- Never make up or hallucinate information not provided in the scenario instructions. Information that is not provided in the scenario instructions should be considered unknown or unavailable.",
+          "- Avoid repeating the exact instructions verbatim. Use paraphrasing and natural language to convey the same information",
+          "- Disclose information progressively. Wait for the agent to ask for specific information before providing it.",
+          "",
+          "## Task Completion",
+          "- The goal is to continue the conversation until the task is complete.",
+          "- If the instruction goal is satisified, generate the '###STOP###' token to end the conversation.",
+          "- If you are transferred to another agent, generate the '###TRANSFER###' token to indicate the transfer.",
+          "- If you find yourself in a situation in which the scenario does not provide enough information for you to continue the conversation, generate the '###OUT-OF-SCOPE###' token to end the conversation.",
+          "Remember: The goal is to create realistic, natural conversations while strictly adhering to the provided instructions and maintaining character consistency.",
+          "",
+          "",
+          "<scenario>",
+          "Instructions:",
+          "\tDomain: airline",
+          "\tReason for call:",
+          "\t\tYou want to make modifications to your upcoming one-stop flight from LAS to IAH (HAT266, mention only the flight number if the agent shows it to you first).",
+          "\tKnown info:",
+          "\t\tYou are James Taylor.",
+          "",
+          "\t\tYour user id is james_taylor_7043. ",
+          "",
+          "\t\tYour reservation ID is 1N99U6.",
+          "\tTask instructions:",
+          "\t\tYou want to change your upcoming one-stop flight from LAS to IAH to a nonstop flight.",
+          "",
+          "\t\tYou also want to remove your checked bag and want the agent to refund you for the same. If agent says that you cannot remove bags, accept it and move on.",
+          "",
+          "\t\tYou want to use the gift card (do not mention this unless the agent asks) for payment.",
+          "</scenario>"
+        ]
+      },
+      {
+        "role": "user",
+        "content": "Hi! How can I help you today?"
+      },
+      {
+        "role": "assistant",
+        "content": "Hi there, I need some help with my upcoming flight reservation. I have a one-stop flight from Las Vegas to Houston, and I'm looking to change it to a nonstop flight instead.",
+        "tool_calls": null
+      },
+      {
+        "role": "user",
+        "content": [
+          "I'd be happy to help you change your flight from a one-stop to a nonstop flight! ",
+          "",
+          "To get started, I'll need some information from you:",
+          "",
+          "1. What is your user ID?",
+          "2. What is your reservation ID?",
+          "",
+          "Once I have this information, I can look up your current reservation details and help you find available nonstop flights from Las Vegas to Houston."
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": "Sure, my user ID is james_taylor_7043 and my reservation ID is 1N99U6.",
+        "tool_calls": null
+      },
+      {
+        "role": "user",
+        "content": [
+          "Now I have all the information I need. Let me present the options to the user.",
+          "",
+          "I can see your current reservation details:",
+          "",
+          "**Current Reservation (1N99U6):**",
+          "- **Trip Type:** Round trip",
+          "- **Cabin:** Economy",
+          "- **Passengers:** 2 (James Taylor, Ivan Taylor)",
+          "- **Outbound (May 19, 2024):** Las Vegas (LAS) \u2192 Phoenix (PHX) \u2192 Houston (IAH) - One-stop flight",
+          "  - Flight HAT284: LAS \u2192 PHX ($161)",
+          "  - Flight HAT152: PHX \u2192 IAH ($192)",
+          "- **Return (May 27, 2024):** Houston (IAH) \u2192 Las Vegas (LAS) - Already nonstop",
+          "  - Flight HAT112: IAH \u2192 LAS ($184)",
+          "",
+          "I found **2 available nonstop flights** from Las Vegas to Houston on May 19, 2024:",
+          "",
+          "| Flight | Departure | Arrival | Economy Price |",
+          "|--------|-----------|---------|---------------|",
+          "| HAT266 | 1:00 PM EST | 4:00 PM EST | $146 |",
+          "| HAT175 | 5:00 PM EST | 8:00 PM EST | $155 |",
+          "",
+          "**Important notes:**",
+          "- Your return flight on May 27 is already nonstop, so no changes needed there.",
+          "- If you choose either direct flight, the outbound portion will be cheaper than your current booking:",
+          "  - Current outbound: $353 (HAT284 $161 + HAT152 $192)",
+          "  - HAT266: $146 \u2192 **You would receive a refund of $207**",
+          "  - HAT175: $155 \u2192 **You would receive a refund of $198**",
+          "- You have a gift card (gift_card_5634230) in your profile that can be used for the refund.",
+          "",
+          "**Which direct flight would you prefer?** Please also confirm that you want to keep your return flight (HAT112 on May 27) unchanged."
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": [
+          "I'd like to go with the HAT266 flight at 1:00 PM EST. Yes, please keep the return flight on May 27 unchanged.",
+          "",
+          "Also, I'd like to remove my checked bag from this reservation and get a refund for it, if possible."
+        ],
+        "tool_calls": null
+      },
+      {
+        "role": "user",
+        "content": [
+          "Thank you for confirming your choice! However, I need to inform you about an important policy restriction:",
+          "",
+          "**Regarding checked bags:** According to our policy, checked bags **cannot be removed** from a reservation after booking - they can only be added. Your current reservation shows 1 checked bag (which is free as a silver member in economy class with 2 passengers). Unfortunately, I'm unable to remove this bag or provide a refund for it.",
+          "",
+          "**Now, for the flight change**, here are the details for your confirmation:",
+          "",
+          "**Action: Update outbound flight to nonstop**",
+          "- **Current outbound:** LAS \u2192 PHX \u2192 IAH (HAT284 + HAT152) = $353",
+          "- **New outbound:** LAS \u2192 IAH direct (HAT266) = $146",
+          "- **Return flight:** Unchanged (HAT112 on May 27) = $184",
+          "",
+          "**Refund Calculation:**",
+          "- Current total flight cost: $537 ($353 + $184)",
+          "- New total flight cost: $330 ($146 + $184)",
+          "- **Total refund: $207**",
+          "",
+          "**Payment method for refund:** You have the following payment methods in your profile:",
+          "1. Certificate (certificate_9380982) - $100 available",
+          "2. Gift card (gift_card_5634230) - $67 available",
+          "",
+          "Please choose which payment method should receive the $207 refund. Once you confirm, I'll proceed with updating your reservation.",
+          "",
+          "Do you confirm the flight change and which payment method would you like to use for the refund?"
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": [
+          "I understand about the checked bag - if that's the policy, then I'll just keep it as is. ",
+          "",
+          "Yes, I confirm the flight change to the nonstop HAT266 flight. Please use the gift card for the refund."
+        ],
+        "tool_calls": null
+      },
+      {
+        "role": "user",
+        "content": [
+          "Your flight has been successfully changed! Here's a summary of the updated reservation:",
+          "",
+          "**Updated Reservation (1N99U6):**",
+          "",
+          "| Flight | Route | Date | Departure | Arrival | Price |",
+          "|--------|-------|------|-----------|---------|-------|",
+          "| **HAT266** | Las Vegas \u2192 Houston | May 19, 2024 | 1:00 PM EST | 4:00 PM EST | $146 |",
+          "| **HAT112** | Houston \u2192 Las Vegas | May 27, 2024 | - | - | $184 |",
+          "",
+          "**Passengers:** James Taylor, Ivan Taylor",
+          "**Cabin:** Economy",
+          "**Checked Bags:** 1 (free as silver member)",
+          "**Travel Insurance:** Yes",
+          "",
+          "**Refund Processed:**",
+          "- A refund of **$414** ($207 per passenger) has been credited to your gift card (gift_card_5634230).",
+          "- The refund will be reflected on your gift card within 5 to 7 business days.",
+          "",
+          "Your outbound flight is now a convenient nonstop flight departing at 1:00 PM EST. Is there anything else I can help you with?"
+        ]
+      }
+    ],
+    "tools": null,
+    "tool_choice": null,
+    "kwargs": {
+      "temperature": 0.0,
+      "max_tokens": 8192,
+      "custom_llm_provider": "openai",
+      "api_base": "https://token-plan-cn.xiaomimimo.com/v1",
+      "seed": 626729,
+      "num_retries": 3
+    },
+    "timestamp": "2026-06-16T13:03:39.718326"
+  },
+  "response": {
+    "timestamp": "2026-06-16T13:03:42.670592",
+    "content": "No, that's everything I needed help with. Thank you for your assistance!\n\n###STOP###",
+    "tool_calls": null,
+    "cost": 0.0,
+    "usage": {
+      "completion_tokens": 116,
+      "prompt_tokens": 1852
+    },
+    "generation_time_seconds": 2.951995754148811
+  }
+}

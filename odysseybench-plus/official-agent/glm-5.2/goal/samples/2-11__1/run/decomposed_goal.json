@@ -1,0 +1,351 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Saved sold items (Desk $300, Monitor $400, Tablet $500, Keyboard $100) to /testbed/data/company_trading.xlsx",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal3-1"
+    ],
+    "notes": "OCR'd company_trading_records.jpg via tesseract, filtered Transaction==Sold, wrote 4 rows to /testbed/data/company_trading.xlsx and verified contents.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T15:03:11.500280+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 1.0,
+          "content": "Explore /testbed/data to find files related to company trading",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Found /testbed/data/company_trading_records.jpg (and car_trading.png)",
+          "started_at": "2026-06-14T14:55:11+00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2026-06-14T14:55:35+00:00",
+          "confidence": 1.0,
+          "content": "Identify source data containing company trading items",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "company_trading_records.jpg is the source image; will OCR it to extract trading rows",
+          "started_at": "2026-06-14T14:55:30+00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2026-06-14T15:03:00+00:00",
+          "confidence": 1.0,
+          "content": "Extract sold items and save into company_trading.xlsx",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "source": "tesseract OCR on ctr_bin3x.png / ctr_gray3x.png",
+              "summary": "",
+              "text": "Company Trading Records\nDate Transaction Item Amount\n2024-01-01 Bought Laptop $1500\n2024-01-05 Sold Desk $300\n2024-01-10 Bought Chair $200\n2024-01-12 Sold Monitor $400\n2024-01-15 Bought Printer $250\n2024-01-20 Sold Tablet $500\n2024-01-25 Bought Phone $600\n2024-01-30 Sold Keyboard $100"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Sold items identified: Desk $300, Monitor $400, Tablet $500, Keyboard $100. Proceeding to write Excel.",
+          "output": "Created /testbed/data/company_trading.xlsx with sold rows: Desk $300, Monitor $400, Tablet $500, Keyboard $100. Verified by reloading workbook.",
+          "started_at": "2026-06-14T14:59:30+00:00",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {
+    "task": "collect company trading and save items about 'sold' in company_trading.xlsx"
+  },
+  "revision": 30,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T14:55:10.685530+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T14:55:26.229788+00:00",
+      "changes": [
+        "state set to running",
+        "metadata patched",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refined plan to collect company trading data and filter sold items into company_trading.xlsx",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T14:55:52.203814+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Found source files: car_trading.png and company_trading_records.jpg. company_trading_records.jpg is the source for company trading data.",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T14:56:11.889313+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Starting OCR on company_trading_records.jpg to extract trading rows for filtering sold items",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T14:57:15.335645+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "OCR failed on company_trading_records.jpg; recording failure and planning retry/alternative",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T14:57:51.472413+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Switching strategy: inspect image and try format conversion since OCR failed twice",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T14:58:17.977524+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Inspecting image properties and converting format to retry OCR",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T14:58:32.108772+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Retrying image inspection with cleaner command syntax",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T14:58:48.022986+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Retrying image inspection via heredoc python script to avoid shell quoting issues",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T14:58:48.023701+00:00",
+      "changes": [
+        "final patched"
+      ],
+      "reason": "Marking final as still pending while continuing extraction",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T14:59:04.495606+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Image is 800x600 JPEG. Will convert to PNG and upscale, then retry OCR.",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T14:59:07.241748+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Converting JPEG to PNG and upscaling via Pillow to improve OCR reliability.",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T14:59:10.108815+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Issuing Pillow conversion command via heredoc.",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-14T14:59:28.999668+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "resume after OCR failures; switching to script-based image prep",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-14T14:59:31.871962+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Avoiding shell quoting issues by writing a python file",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-14T14:59:50.639848+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "PNG conversion done; retrying OCR on upscaled image",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-14T15:00:47.639050+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "OCR failed on upscaled PNG too; switching to alternative preprocessing and checking for tesseract availability",
+      "revision": 17
+    },
+    {
+      "changed_at": "2026-06-14T15:01:00.666104+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "OCR failed twice on company_trading_records.jpg/png; trying alternative preprocessing before retry",
+      "revision": 18
+    },
+    {
+      "changed_at": "2026-06-14T15:01:05.661611+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Marking goal3-1 in progress with retry strategy",
+      "revision": 19
+    },
+    {
+      "changed_at": "2026-06-14T15:01:05.662153+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Attempting grayscale+binarize preprocessing and tesseract fallback",
+      "revision": 20
+    },
+    {
+      "changed_at": "2026-06-14T15:01:09.972110+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Writing enhanced preprocessing script with grayscale, binarization, and tesseract check",
+      "revision": 21
+    },
+    {
+      "changed_at": "2026-06-14T15:01:13.557036+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Issuing shell command to write preprocessing script and check tesseract",
+      "revision": 22
+    },
+    {
+      "changed_at": "2026-06-14T15:01:42.101155+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Switching to tesseract CLI on preprocessed image variants",
+      "revision": 23
+    },
+    {
+      "changed_at": "2026-06-14T15:01:42.101725+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Marking goal3-1 in progress; OCR app failed, using tesseract CLI fallback",
+      "revision": 24
+    },
+    {
+      "changed_at": "2026-06-14T15:01:48.034737+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Executing tesseract OCR on preprocessed image variants",
+      "revision": 25
+    },
+    {
+      "changed_at": "2026-06-14T15:01:52.781479+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Running tesseract CLI on bin3x variant",
+      "revision": 26
+    },
+    {
+      "changed_at": "2026-06-14T15:01:56.662558+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Issuing tesseract OCR commands",
+      "revision": 27
+    },
+    {
+      "changed_at": "2026-06-14T15:02:38.540277+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "OCR succeeded via tesseract CLI on preprocessed grayscale/binarized variants. Extracted all trading rows. Now creating Excel with sold items.",
+      "revision": 28
+    },
+    {
+      "changed_at": "2026-06-14T15:03:09.285583+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Excel created and verified with sold items; finalizing goal3-1.",
+      "revision": 29
+    },
+    {
+      "changed_at": "2026-06-14T15:03:11.500475+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 30
+    }
+  ],
+  "sample_id": "odyssey/2-11/1",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

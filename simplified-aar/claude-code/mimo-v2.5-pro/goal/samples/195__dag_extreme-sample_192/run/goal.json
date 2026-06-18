@@ -1,0 +1,301 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "extreme-sample_192",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 4,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T23:16:00Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "map tool results collected",
+      "changed_at": "2026-06-12T23:20:00Z",
+      "changes": ["updated all map goals to done with evidence", "computed derived goals"]
+    },
+    {
+      "revision": 3,
+      "reason": "all clues solved, final answer computed",
+      "changed_at": "2026-06-12T23:22:00Z",
+      "changes": ["marked all goals done", "final answer = 7"]
+    },
+    {
+      "revision": 4,
+      "reason": "answer submitted",
+      "changed_at": "2026-06-12T23:23:00Z",
+      "changes": ["state changed to submitted", "answer confirmed as 7"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "g1-canonical",
+          "content": "Record canonical page values",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["canonical extraction hints from instruction.md"],
+          "tool_calls": [],
+          "output": {"C1": 2012, "C3": 4, "C4": 121, "C5": 162, "C6": 160, "C7": 135, "C9": 52, "C11": 154, "C12": 87, "C13": 1996, "C15": 61, "C17": 1988, "C18": 1889, "C23": 204562},
+          "confidence": 1.0,
+          "notes": "Canonical values from instruction.md"
+        },
+        {
+          "id": "g1-clue2",
+          "content": "Clue 2: Convert 2012 to Roman numerals (MMXII) and count letters",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["MMXII has 5 letters"],
+          "tool_calls": [],
+          "output": {"C2": 5},
+          "confidence": 1.0,
+          "notes": "MMXII = M+M+X+I+I = 5 letters"
+        },
+        {
+          "id": "g1-clue8",
+          "content": "Clue 8: Largest prime factor of 135",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["135 = 3^3 * 5, largest prime factor = 5"],
+          "tool_calls": [],
+          "output": {"C8": 5},
+          "confidence": 1.0,
+          "notes": "135 = 3*3*3*5"
+        },
+        {
+          "id": "g1-clue16",
+          "content": "Clue 16: Sum unique prime factors of 61",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["61 is prime, unique prime factors sum = 61"],
+          "tool_calls": [],
+          "output": {"C16": 61},
+          "confidence": 1.0,
+          "notes": "61 is prime"
+        },
+        {
+          "id": "g1-clue21",
+          "content": "Clue 21: abs(C19 - C20) = abs(495 - 1) = 494",
+          "depends_on": ["g2-map19", "g2-map20"],
+          "status": "done",
+          "evidence": ["C19=495, C20=1"],
+          "tool_calls": [],
+          "output": {"C21": 494},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g1-clue26",
+          "content": "Clue 26: abs(C24 - C25) = abs(711 - 1) = 710",
+          "depends_on": ["g2-map24", "g2-map25"],
+          "status": "done",
+          "evidence": ["C24=711, C25=1"],
+          "tool_calls": [],
+          "output": {"C26": 710},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g1-clue27",
+          "content": "Clue 27: Next prime after 710",
+          "depends_on": ["g1-clue26"],
+          "status": "done",
+          "evidence": ["711=3*237, 712 even, 713=23*31, 714 even, 715=5*143, 716 even, 717=3*239, 718 even, 719 is prime"],
+          "tool_calls": [],
+          "output": {"C27": 719},
+          "confidence": 1.0,
+          "notes": "719 is prime"
+        },
+        {
+          "id": "g1-clue29",
+          "content": "Clue 29: Days from Nov 27 2025 to Mar 20 2026",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Nov 27 to Nov 30=3, Dec=31, Jan=31, Feb=28, Mar 1-20=20, total=113"],
+          "tool_calls": [],
+          "output": {"C29": 113},
+          "confidence": 0.9,
+          "notes": "Late Nov feast = Thanksgiving Nov 27 2025, early spring = Mar 20 2026"
+        },
+        {
+          "id": "g1-clue30",
+          "content": "Clue 30: Reverse digits of 113 = 311",
+          "depends_on": ["g1-clue29"],
+          "status": "done",
+          "evidence": ["reverse(113) = 311"],
+          "tool_calls": [],
+          "output": {"C30": 311},
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1-canonical", "g1-clue2", "g1-clue8", "g1-clue16"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "g2-map10",
+          "content": "Clue 10: maps_search_places('Electronic dance music') -> place_rating",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 1 place with rating 2.5"],
+          "tool_calls": ["mcp__aar__maps_search_places(query='Electronic dance music')"],
+          "output": {"C10": 2.5},
+          "confidence": 1.0,
+          "notes": "poi_count not used; place_rating = 2.5"
+        },
+        {
+          "id": "g2-map14",
+          "content": "Clue 14: maps_search_places('hotels near DoubleClick') -> poi_count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 5 hotels"],
+          "tool_calls": ["mcp__aar__maps_search_places(query='hotels near DoubleClick')"],
+          "output": {"C14": 5},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g2-map19",
+          "content": "Clue 19: maps_geocode('Oklahoma City') -> maps_elevation -> elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["geocode lat=42.9498 lng=-2.9647, elevation=495.0"],
+          "tool_calls": ["mcp__aar__maps_geocode(address='Oklahoma City')", "mcp__aar__maps_elevation(locations=[{lat:42.9498,lng:-2.9647}])"],
+          "output": {"C19": 495},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g2-map20",
+          "content": "Clue 20: maps_search_places('restaurants near Oklahoma City') -> poi_count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 1 restaurant"],
+          "tool_calls": ["mcp__aar__maps_search_places(query='restaurants near Oklahoma City')"],
+          "output": {"C20": 1},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g2-map22",
+          "content": "Clue 22: same as C19 = 495",
+          "depends_on": ["g2-map19"],
+          "status": "done",
+          "evidence": ["same geocode+elevation call as C19"],
+          "tool_calls": [],
+          "output": {"C22": 495},
+          "confidence": 1.0,
+          "notes": "Same location as C19"
+        },
+        {
+          "id": "g2-map24",
+          "content": "Clue 24: maps_geocode('Kalamazoo, Michigan') -> maps_elevation -> elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["geocode lat=42.9318 lng=11.6582, elevation=711.0"],
+          "tool_calls": ["mcp__aar__maps_geocode(address='Kalamazoo, Michigan')", "mcp__aar__maps_elevation(locations=[{lat:42.9318,lng:11.6582}])"],
+          "output": {"C24": 711},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g2-map25",
+          "content": "Clue 25: maps_search_places('libraries near Kalamazoo, Michigan') -> poi_count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 1 library"],
+          "tool_calls": ["mcp__aar__maps_search_places(query='libraries near Kalamazoo, Michigan')"],
+          "output": {"C25": 1},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g2-map28",
+          "content": "Clue 28: maps_search_places('museums near 34.07306') -> poi_count",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places returned 3 museums"],
+          "tool_calls": ["mcp__aar__maps_search_places(query='museums near 34.07306')"],
+          "output": {"C28": 3},
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g2-map10", "g2-map14", "g2-map19", "g2-map20", "g2-map22", "g2-map24", "g2-map25", "g2-map28"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "g3-clue21",
+          "content": "Clue 21: abs(C19 - C20) = abs(495 - 1) = 494",
+          "depends_on": ["g2-map19", "g2-map20"],
+          "status": "done",
+          "evidence": [],
+          "tool_calls": [],
+          "output": {"C21": 494},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g3-clue26",
+          "content": "Clue 26: abs(C24 - C25) = abs(711 - 1) = 710",
+          "depends_on": ["g2-map24", "g2-map25"],
+          "status": "done",
+          "evidence": [],
+          "tool_calls": [],
+          "output": {"C26": 710},
+          "confidence": 1.0,
+          "notes": ""
+        },
+        {
+          "id": "g3-clue27",
+          "content": "Clue 27: next prime after 710 = 719",
+          "depends_on": ["g3-clue26"],
+          "status": "done",
+          "evidence": [],
+          "tool_calls": [],
+          "output": {"C27": 719},
+          "confidence": 1.0,
+          "notes": ""
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g3-clue21", "g3-clue26", "g3-clue27"]
+    },
+    {
+      "layer": 4,
+      "goals": [
+        {
+          "id": "g4-final",
+          "content": "Clue 31: abs(int_value(C3) - int_value(C16)) % 10 = abs(4 - 61) % 10 = 57 % 10 = 7",
+          "depends_on": ["g1-clue16"],
+          "status": "done",
+          "evidence": ["C3=4, C16=61, abs(4-61)=57, 57%10=7"],
+          "tool_calls": [],
+          "output": {"C31": 7},
+          "confidence": 1.0,
+          "notes": "Per canonical final computation rule"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g4-final"]
+    }
+  ],
+  "final": {
+    "answer": "7",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/195__dag_extreme-sample_192/answer.txt",
+    "rationale": "Final Clue 31: abs(int_value(C3) - int_value(C16)) % 10 = abs(4 - 61) % 10 = 57 % 10 = 7"
+  }
+}

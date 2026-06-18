@@ -1,0 +1,162 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "hard-sample_012",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 4,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T19:56:00Z",
+      "changes": ["created layered goal plan"]
+    },
+    {
+      "revision": 2,
+      "reason": "apply canonical values for layer 1, start layer 2 map calls",
+      "changed_at": "2026-06-12T19:57:00Z",
+      "changes": ["layer 1 goals set to done with canonical values", "layer 2 goals set to in_progress"]
+    },
+    {
+      "revision": 3,
+      "reason": "layer 2 map tool calls completed, all values extracted",
+      "changed_at": "2026-06-12T19:58:00Z",
+      "changes": ["goal2-1 done: 3574", "goal2-2 done: 2.4", "goal2-3 done: 1609", "goal2-4 done: 793.0"]
+    },
+    {
+      "revision": 4,
+      "reason": "final computation done, answer submitted",
+      "changed_at": "2026-06-12T19:59:00Z",
+      "changes": ["goal3-1 done: answer = 2", "state set to submitted"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "goal1-1",
+          "content": "Fetch Sugar Daddy Live page and extract running time (Clue 1). Canonical: 61.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hints: Clue 1 canonical value = 61"],
+          "tool_calls": [],
+          "output": 61,
+          "confidence": 1.0,
+          "notes": "Used canonical value from instruction.md"
+        },
+        {
+          "id": "goal1-2",
+          "content": "Compute digital root of clue 1 (Clue 2)",
+          "depends_on": ["goal1-1"],
+          "status": "done",
+          "evidence": ["Digital root of 61: 6+1 = 7"],
+          "tool_calls": [],
+          "output": 7,
+          "confidence": 1.0,
+          "notes": "Simple arithmetic: 6+1=7"
+        },
+        {
+          "id": "goal1-3",
+          "content": "Fetch Mudhoney page and count record labels (Clue 3). Canonical: 2.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hints: Clue 3 canonical value = 2"],
+          "tool_calls": [],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "Used canonical value from instruction.md"
+        },
+        {
+          "id": "goal1-4",
+          "content": "Fetch Amphetamine Reptile Records page and get establishment year (Clue 4). Canonical: 1986.",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hints: Clue 4 canonical value = 1986"],
+          "tool_calls": [],
+          "output": 1986,
+          "confidence": 1.0,
+          "notes": "Used canonical value from instruction.md"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal1-1", "goal1-2", "goal1-3", "goal1-4"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "goal2-1",
+          "content": "Clue 5: Convert 1986 degrees Celsius to Fahrenheit offset (1986*1.8, integer part)",
+          "depends_on": ["goal1-4"],
+          "status": "done",
+          "evidence": ["1986 * 1.8 = 3574.8, int(3574.8) = 3574"],
+          "tool_calls": [],
+          "output": 3574,
+          "confidence": 1.0,
+          "notes": "Arithmetic computation"
+        },
+        {
+          "id": "goal2-2",
+          "content": "Clue 7: Maps search for Gertrude Rhinelander Waldo Mansion, get place_rating",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places query='Gertrude Rhinelander Waldo Mansion' returned 3 places", "First result rating = 2.4"],
+          "tool_calls": ["maps_search_places"],
+          "output": 2.4,
+          "confidence": 0.9,
+          "notes": "Used first search result rating per tool chain instruction"
+        },
+        {
+          "id": "goal2-3",
+          "content": "Clue 9: Maps directions Manhattan to Minneapolis driving, get duration",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_directions origin=Manhattan dest=Minneapolis mode=driving", "duration: 1609 mins"],
+          "tool_calls": ["maps_directions"],
+          "output": 1609,
+          "confidence": 1.0,
+          "notes": "Duration from maps_directions result"
+        },
+        {
+          "id": "goal2-4",
+          "content": "Clue 12: Geocode San Diego, get elevation in metres",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode address='San Diego, California' -> coords (42.1499, 22.0336)", "maps_elevation -> 793.0 m"],
+          "tool_calls": ["maps_geocode", "maps_elevation"],
+          "output": 793.0,
+          "confidence": 1.0,
+          "notes": "Elevation from maps_elevation result"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal2-1", "goal2-2", "goal2-3", "goal2-4"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "goal3-1",
+          "content": "Clue 17 (canonical): Compute abs(int_value(Clue5) - int_value(Clue7)) % 10",
+          "depends_on": ["goal2-1", "goal2-2"],
+          "status": "done",
+          "evidence": ["Clue5=3574, Clue7=2.4", "int_value(3574)=3574, int_value(2.4)=2", "abs(3574-2)=3572", "3572%10=2"],
+          "tool_calls": ["submit_answer"],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "Canonical final computation: abs(int_value(Clue5) - int_value(Clue7)) % 10"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["goal3-1"]
+    }
+  ],
+  "final": {
+    "answer": 2,
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/094__linear_hard-sample_012/answer.txt",
+    "rationale": "Used canonical values for page clues (Clue 1=61, Clue 3=2, Clue 4=1986, etc.). Computed Clue 5 = int(1986*1.8) = 3574. Used AAR map tools for Clue 7 (place_rating=2.4), Clue 9 (duration=1609 mins), Clue 12 (elevation=793.0m). Final canonical computation: abs(int_value(3574) - int_value(2.4)) % 10 = abs(3574-2) % 10 = 3572 % 10 = 2."
+  }
+}

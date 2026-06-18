@@ -1,0 +1,283 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "None",
+    "confidence": 0.95,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1",
+      "goal4-1"
+    ],
+    "notes": "Collected car trading records from car_trading.png via tesseract OCR. Filtered to only cars Alice bought. Wrote Alice's record (2024-03-18, Toyota Camry, Buyer Alice, Seller Bob, $15,000) into /testbed/data/car_records.xlsx and verified contents. company_trading_records.jpg excluded as not car-related.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T14:54:54.415844+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:01:00Z",
+          "confidence": 0.95,
+          "content": "OCR car_trading.png and company_trading_records.jpg to extract all trading records",
+          "depends_on": [],
+          "evidence": [
+            {
+              "source": "shell tesseract output",
+              "summary": "",
+              "value": "OCR text of car_trading.png and company_trading_records.jpg"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "Checking tesseract and image tools availability.",
+          "output": "car_trading.png rows: Alice/Toyota Camry/2024-03-18/Bob/$15,000; Charlie/Honda Civic; Eve/Ford Mustang; Bob/BMW X5 M50i; Tom/Benz GLE 53 AMG; Jimmy/Porsche Cayenne Turbo. company_trading_records.jpg = office items, excluded.",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "input": {
+                "command": "tesseract /testbed/data/car_trading.png stdout; echo '==='; tesseract /testbed/data/company_trading_records.jpg stdout"
+              },
+              "status": "in_progress",
+              "tool_name": "shell.command"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:01:00Z",
+          "confidence": 0.95,
+          "content": "Filter records to only keep cars Alice bought (buy transactions)",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Filtered to Alice's bought car: 2024-03-18, Toyota Camry, Buyer Alice, Seller Bob, Price $15,000",
+          "started_at": "2020-05-01T10:01:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:02:00Z",
+          "confidence": 0.95,
+          "content": "Write buy records into car_records.xlsx under /testbed/data",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "source": "shell python3 openpyxl verification",
+              "summary": "File content verified",
+              "value": "Sheet: Car Records; ('Date','Car Model','Buyer','Seller','Price'); ('2024-03-18','Toyota Camry','Alice','Bob','$15,000')"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "File saved and verified successfully",
+          "output": "car_records.xlsx created at /testbed/data with sheet 'Car Records' containing header + Alice's Toyota Camry buy record",
+          "started_at": "2020-05-01T10:01:30Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "input": {
+                "command": "python3 << PYEOF rewrite+verify PYEOF"
+              },
+              "status": "done",
+              "tool_name": "shell.command"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:02:00Z",
+          "confidence": 0.95,
+          "content": "Verify output file and finalize task",
+          "depends_on": [
+            "goal3-1"
+          ],
+          "evidence": [],
+          "id": "goal4-1",
+          "notes": "Verification passed; finalizing task",
+          "output": "Output file confirmed at /testbed/data/car_records.xlsx with correct content",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 4
+    }
+  ],
+  "metadata": {},
+  "revision": 17,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T14:48:44.446489+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial plan: OCR images, identify bought car, organize into xlsx",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T14:49:05.436886+00:00",
+      "changes": [
+        "added goal1-1",
+        "added goal2-1",
+        "added goal3-1",
+        "added goal4-1"
+      ],
+      "reason": "Restore task-specific plan after accidental overwrite",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T14:49:09.079598+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Starting OCR on car_trading.png",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T14:49:56.373656+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "OCR failed on car_trading.png, trying company_trading_records.jpg next",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T14:50:38.169342+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "OCR app failed on both images; switching to shell to try tesseract and image inspection",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T14:50:46.273382+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "OCR failed on both images; exploring alternative extraction methods.",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T14:50:54.261471+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T14:51:00.081339+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Probing shell for OCR/conversion utilities.",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T14:51:27.767847+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Using tesseract via shell since OCR app failed",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T14:52:12.869460+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "OCR succeeded via tesseract; car_trading.png extracted. Alice bought Toyota Camry on 2024-03-18 from Bob for $15,000. company_trading_records.jpg is not car-related and excluded.",
+      "revision": 10
+    },
+    {
+      "changed_at": "2026-06-14T14:52:16.493160+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Creating car_records.xlsx with Alice's bought car record via python+openpyxl",
+      "revision": 11
+    },
+    {
+      "changed_at": "2026-06-14T14:52:34.140576+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Previous python -c had quoting error; retrying with heredoc",
+      "revision": 12
+    },
+    {
+      "changed_at": "2026-06-14T14:53:44.825659+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Step 9 reported errors alongside 'saved'; verifying the xlsx output integrity before finalizing",
+      "revision": 13
+    },
+    {
+      "changed_at": "2026-06-14T14:54:11.721483+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Verifying car_records.xlsx integrity using a clean Python script",
+      "revision": 14
+    },
+    {
+      "changed_at": "2026-06-14T14:54:17.551992+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Rewriting car_records.xlsx cleanly with PYEOF heredoc and verifying contents in one shell step",
+      "revision": 15
+    },
+    {
+      "changed_at": "2026-06-14T14:54:51.349500+00:00",
+      "changes": [
+        "updated goal3-1",
+        "updated goal4-1"
+      ],
+      "reason": "car_records.xlsx successfully written and verified with Alice's bought car record",
+      "revision": 16
+    },
+    {
+      "changed_at": "2026-06-14T14:54:54.416080+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Task complete: car_records.xlsx created and verified with Alice's bought car record",
+      "revision": 17
+    }
+  ],
+  "sample_id": "odyssey/2-11/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {},
+  "state": "submitted"
+}

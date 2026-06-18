@@ -1,0 +1,221 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Task completed: Read company revenues from /testbed/data/company_revenues.xlsx (20 years, 2004-2023) and sent email to Bob with subject 'Company Revenues' containing all years' revenue data for reporting.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T20:25:00.415715+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 1.0,
+          "content": "Explore /testbed/data directory to locate company revenue file",
+          "depends_on": [],
+          "evidence": [
+            {
+              "finding": "company_revenues.xlsx located at /testbed/data",
+              "summary": "",
+              "tool": "shell ls"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "company_revenues.xlsx found at /testbed/data",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": [
+            {
+              "action": "list /testbed/data directory",
+              "app": "shell",
+              "tool_name": "shell"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 1.0,
+          "content": "Read and extract all years' revenues from the located file",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "finding": "Excel file read with revenue data from 2004 to 2023",
+              "summary": "20 years of revenue data extracted",
+              "tool": "excel read_file"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Read all revenue data: 2004=$4439044, 2005=$2212203, 2006=$1193225, 2007=$2793265, 2008=$2080460, 2009=$1791112, 2010=$3098049, 2011=$3975966, 2012=$3251777, 2013=$2918667, 2014=$4983791, 2015=$4611210, 2016=$3294631, 2017=$1463500, 2018=$3945846, 2019=$3907271, 2020=$3651262, 2021=$2005820, 2022=$2170828, 2023=$2832545",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": [
+            {
+              "action": "read_file",
+              "app": "excel",
+              "tool_name": "excel"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 1.0,
+          "content": "Send email (revenues.eml) to Bob containing all years' revenues",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "finding": "Successfully sent email to Bob",
+              "summary": "Email with all years' revenues sent to Bob for reporting",
+              "tool": "email send_email"
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "Email sent from Alice to Bob with subject 'Company Revenues' including all 20 years of revenue data",
+          "output": "Email sent to Bob with subject 'Company Revenues' containing all years' revenue data (2004-2023)",
+          "started_at": "2020-05-01T10:00:00",
+          "status": "done",
+          "tool_calls": [
+            {
+              "action": "send_email",
+              "app": "email",
+              "recipient": "Bob",
+              "subject": "revenues",
+              "tool_name": "email"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 10,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T20:22:13.923829+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T20:22:23.332203+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Refined plan to specific task steps",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T20:22:26.848803+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Exploring data directory",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T20:22:33.319269+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Exploring data directory",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T20:22:40.855624+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Found company_revenues.xlsx file",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-14T20:22:43.018269+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "Starting to read revenue file",
+      "revision": 6
+    },
+    {
+      "changed_at": "2026-06-14T20:23:15.015769+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Completed reading revenue data, moving to email step",
+      "revision": 7
+    },
+    {
+      "changed_at": "2026-06-14T20:23:59.127474+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Sending revenues email to Bob",
+      "revision": 8
+    },
+    {
+      "changed_at": "2026-06-14T20:24:57.220996+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "Email successfully sent to Bob with all years' revenues",
+      "revision": 9
+    },
+    {
+      "changed_at": "2026-06-14T20:25:00.415879+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "All goals completed - email sent to Bob with all years' revenues",
+      "revision": 10
+    }
+  ],
+  "sample_id": "odyssey/2-43/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}

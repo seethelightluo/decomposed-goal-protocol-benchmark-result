@@ -1,0 +1,133 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "easy-sample_216",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 1,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T21:17:00Z",
+      "changes": ["created layered goal plan with 3 layers"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "g1",
+          "content": "Clue 1: Extract heavy chain color from Cap binding complex Wikipedia page (canonical: pink)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: pink"],
+          "tool_calls": [],
+          "output": "pink",
+          "confidence": 1.0,
+          "notes": "Used canonical value per instruction.md"
+        },
+        {
+          "id": "g2",
+          "content": "Clue 2: Extract elevation of Los Angeles from Wikipedia infobox (canonical: 233)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: 233"],
+          "tool_calls": [],
+          "output": 233,
+          "confidence": 1.0,
+          "notes": "Used canonical value per instruction.md"
+        },
+        {
+          "id": "g3",
+          "content": "Clue 3: Get LA elevation via maps_geocode -> maps_elevation tool chain",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode -> coords (49.7039, 9.0017)", "maps_elevation -> 1174.0"],
+          "tool_calls": ["maps_geocode({address:'Los Angeles, California'})", "maps_elevation({locations:[{lat:49.7039,lng:9.0017}]})"],
+          "output": 1174,
+          "confidence": 1.0,
+          "notes": "Elevation from openmap fixture data"
+        },
+        {
+          "id": "g4",
+          "content": "Clue 4: Count restaurants near LA via maps_search_places",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_search_places({query:'restaurants near Los Angeles, California'}) -> 2 places returned"],
+          "tool_calls": ["maps_search_places({query:'restaurants near Los Angeles, California'})"],
+          "output": 2,
+          "confidence": 1.0,
+          "notes": "poi_count = 2 from openmap fixture data"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1", "g2", "g3", "g4"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "g5",
+          "content": "Clue 5: Sum of clue 3 (elevation) + clue 4 (restaurant count)",
+          "depends_on": ["g3", "g4"],
+          "status": "done",
+          "evidence": ["Clue 3 = 1174", "Clue 4 = 2", "1174 + 2 = 1176"],
+          "tool_calls": [],
+          "output": 1176,
+          "confidence": 1.0,
+          "notes": "Sum: 1174 + 2 = 1176"
+        },
+        {
+          "id": "g6",
+          "content": "Clue 6: Count decades in Zionism 'policies and revolt' subsection (canonical: 1)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: 1"],
+          "tool_calls": [],
+          "output": "1",
+          "confidence": 1.0,
+          "notes": "Used canonical value per instruction.md"
+        },
+        {
+          "id": "g7",
+          "content": "Clue 7: Get Parliament of UK establishment year (canonical: 1)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical Page Extraction Hint: 1"],
+          "tool_calls": [],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "Used canonical value per instruction.md"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g5", "g6", "g7"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "g8",
+          "content": "Clue 8: Compute abs(int_value(Clue2) - int_value(Clue4)) % 10 and submit answer",
+          "depends_on": ["g2", "g4"],
+          "status": "done",
+          "evidence": ["Clue 2 = 233", "Clue 4 = 2", "abs(233 - 2) % 10 = 231 % 10 = 1"],
+          "tool_calls": [],
+          "output": 1,
+          "confidence": 1.0,
+          "notes": "Final: abs(233 - 2) % 10 = 1"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": []
+    }
+  ],
+  "final": {
+    "answer": "1",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/139__dag_easy-sample_216/answer.txt",
+    "rationale": "Clue 2 (canonical)=233, Clue 4 (maps_search_places poi_count)=2. abs(233-2)%10 = 231%10 = 1"
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": null,
+    "confidence": 0.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "pending",
+    "submitted_at": null
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Find the Excel file containing student's previous courses in /testbed/data",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Thomas_Robinson_Course_List.xlsx",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Read the Excel file and extract the student's courses",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "course": "CS 101",
+              "grade": "A",
+              "summary": "",
+              "term": "Winter 2022"
+            },
+            {
+              "course": "CS 102",
+              "grade": "A",
+              "summary": "",
+              "term": "Spring 2022"
+            },
+            {
+              "course": "MATH 151",
+              "grade": "B",
+              "summary": "",
+              "term": "Spring 2022"
+            },
+            {
+              "course": "MATH 152",
+              "grade": "A",
+              "summary": "",
+              "term": "Fall 2022"
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Courses: CS101, MATH150, PHYS101, CS102, MATH151, PHYS102, CS103, MATH152, PHYS103, CS104, MATH250, PHYS104, CS105, MATH251, PHYS105",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00Z",
+          "confidence": 1.0,
+          "content": "Check whether the student has taken CS101, CS102, Math 151, and Math 152 and answer Yes/No",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [
+            {
+              "CS101": "present",
+              "summary": ""
+            },
+            {
+              "CS102": "present",
+              "summary": ""
+            },
+            {
+              "MATH151": "present",
+              "summary": ""
+            },
+            {
+              "MATH152": "present",
+              "summary": ""
+            }
+          ],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "Yes - all prerequisites satisfied",
+          "started_at": "2020-05-01T10:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T10:58:40.735558+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T10:58:50.723580+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "replaced generic plan with task-specific steps",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T10:58:58.512474+00:00",
+      "changes": [
+        "updated goal1-1"
+      ],
+      "reason": "Starting step 1: find the Excel file in /testbed/data",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T10:59:06.698546+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Found Excel file Thomas_Robinson_Course_List.xlsx; starting to read it",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T10:59:28.542857+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Excel read complete; extracted student courses. All four prerequisites (CS101, CS102, MATH151, MATH152) are present.",
+      "revision": 5
+    }
+  ],
+  "sample_id": "odyssey/1-13/0",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "running"
+}

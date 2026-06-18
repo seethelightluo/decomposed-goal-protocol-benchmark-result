@@ -1,0 +1,175 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Customer request to cancel basic economy reservation H8Q05L due to change of plans denied. Basic economy tickets can only be cancelled within 24 hours of booking or if travel insurance conditions are met (health/weather). Customer has insurance but reason is change of plans, which doesn't qualify.\", \"confidence\": 0.95, \"evidence_goal_ids\": [\"goal1-1\", \"goal2-1\", \"goal3-1\"], \"notes\": \"Customer will be informed of policy restrictions and offered transfer to human agent if needed\"",
+    "confidence": 1.0,
+    "evidence_goal_ids": [],
+    "notes": "",
+    "status": "submitted",
+    "submitted_at": "2026-06-13T22:49:37.196121+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:00Z",
+          "confidence": 1.0,
+          "content": "Get reservation details for H8Q05L to check cancellation eligibility",
+          "depends_on": [],
+          "evidence": [
+            {
+              "result": "basic_economy cabin, has insurance, booked 2024-05-03, flight 2024-05-24",
+              "summary": "",
+              "tool_name": "get_reservation_details",
+              "type": "tool_call"
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "Customer has basic economy ticket with travel insurance, booked 12 days ago (not within 24h), flight is in future",
+          "output": {
+            "booking_date": "2024-05-03",
+            "cabin": "basic_economy",
+            "flight_date": "2024-05-24",
+            "insurance": "yes",
+            "reservation": "H8Q05L",
+            "user_id": "sophia_silva_7557"
+          },
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": [
+            {
+              "reservation_id": "H8Q05L",
+              "tool_name": "get_reservation_details"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:00Z",
+          "confidence": 0.95,
+          "content": "Analyze cancellation rules: booking time (24h rule), cabin class, insurance status, flight dates",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "Policy analysis: Basic economy can only be cancelled if within 24h OR if insurance condition is met (health/weather). Customer has insurance but reason is change of plans, not health/weather.",
+          "output": {
+            "cancellation_eligible": false,
+            "reason": "Basic economy ticket, not within 24h booking window, has insurance but reason 'change of plans' doesn't qualify for insurance coverage (only health/weather reasons qualify)"
+          },
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2024-05-15T15:00:00Z",
+          "confidence": 0.95,
+          "content": "Determine final cancellation eligibility and process cancellation if allowed",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": {
+            "action": "deny_cancellation",
+            "message": "Customer must be informed that basic economy tickets cannot be cancelled for change of plans, even with insurance",
+            "reason": "Basic economy ticket not eligible for cancellation with reason 'change of plans'"
+          },
+          "started_at": "2024-05-15T15:00:00Z",
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 6,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-13T22:48:49.207610+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-13T22:49:06.826445+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Customer wants to cancel reservation H8Q05L due to change of plans and get full refund",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-13T22:49:20.032253+00:00",
+      "changes": [
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-13T22:49:29.061978+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-13T22:49:34.310807+00:00",
+      "changes": [
+        "updated goal3-1",
+        "updated goal1-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 5
+    },
+    {
+      "changed_at": "2026-06-13T22:49:37.196334+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 6
+    }
+  ],
+  "sample_id": "tau2/47",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "tau2"
+  },
+  "state": "submitted"
+}

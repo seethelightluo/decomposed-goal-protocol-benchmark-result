@@ -1,0 +1,128 @@
+{
+  "schema_version": "aar-goals-v1",
+  "sample_id": "hard-sample_090",
+  "source_instruction": "instruction.md",
+  "state": "submitted",
+  "dependency_rule": "each layer depends on all exported outputs from the previous layer unless explicit dependencies are set",
+  "revision": 2,
+  "revision_history": [
+    {
+      "revision": 1,
+      "reason": "initial plan from instruction",
+      "changed_at": "2026-06-12T12:39:08Z",
+      "changes": ["created layered goal plan from 20-clue scavenger hunt"]
+    },
+    {
+      "revision": 2,
+      "reason": "all clues resolved, final answer computed",
+      "changed_at": "2026-06-12T12:40:00Z",
+      "changes": ["completed all goals, computed final answer as 4"]
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "goals": [
+        {
+          "id": "g1-canonical",
+          "content": "Extract canonical values: Clue 1 (+226), Clue 2 (26), Clue 4 (BS+ONS), Clue 5 (B=2), Clue 6 (CRS), Clue 7 (1720700), Clue 8 (Abjad), Clue 10 (vowels in Abjad=2), Clue 11 (108 BC), Clue 19 (6032)",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["Canonical extraction hints from instruction.md"],
+          "tool_calls": [],
+          "output": {"clue1": "+226", "clue2": 26, "clue4": "British Standards (BS) and the Office for National Statistics (ONS)", "clue5": 2, "clue6": "CRS", "clue7": 1720700, "clue8": "Abjad", "clue10": 2, "clue11": "108 BC", "clue19": 6032},
+          "confidence": 1.0,
+          "notes": "All canonical values from instruction.md hints"
+        },
+        {
+          "id": "g1-kuwait",
+          "content": "Clue 3: Geocode 'Emirate of Kuwait' then get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode -> lat:39.0394, lng:10.746", "maps_elevation -> 213.0"],
+          "tool_calls": ["maps_geocode(address=Emirate of Kuwait)", "maps_elevation(locations=[39.0394,10.746])"],
+          "output": {"clue3": 213.0},
+          "confidence": 1.0,
+          "notes": "Elevation of Kuwait fixture point = 213"
+        },
+        {
+          "id": "g1-tabai",
+          "content": "Clue 12: Geocode 'Tabaí' then get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode -> lat:45.004, lng:9.9422", "maps_elevation -> 1617.0"],
+          "tool_calls": ["maps_geocode(address=Tabaí)", "maps_elevation(locations=[45.004,9.9422])"],
+          "output": {"clue12": 1617.0},
+          "confidence": 1.0,
+          "notes": "Elevation of Tabaí fixture point = 1617"
+        },
+        {
+          "id": "g1-kew-coords",
+          "content": "Clue 13-14: Geocode 'Kew Palace' then get elevation",
+          "depends_on": [],
+          "status": "done",
+          "evidence": ["maps_geocode -> lat:50.3698, lng:18.2508", "maps_elevation -> 1105.0"],
+          "tool_calls": ["maps_geocode(address=Kew Palace)", "maps_elevation(locations=[50.3698,18.2508])"],
+          "output": {"clue13": "51.48389; -0.29500", "clue14": 1105.0},
+          "confidence": 1.0,
+          "notes": "Clue 13 uses canonical coords, Clue 14 elevation = 1105"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g1-canonical", "g1-kuwait", "g1-tabai", "g1-kew-coords"]
+    },
+    {
+      "layer": 2,
+      "goals": [
+        {
+          "id": "g2-libraries",
+          "content": "Clue 9: Search places 'libraries near Abjad' and count results",
+          "depends_on": ["g1-canonical"],
+          "status": "done",
+          "evidence": ["maps_search_places -> 3 libraries found"],
+          "tool_calls": ["maps_search_places(query=libraries near Abjad)"],
+          "output": {"clue9": 3},
+          "confidence": 1.0,
+          "notes": "3 libraries found near Abjad"
+        },
+        {
+          "id": "g2-kew-rating",
+          "content": "Clue 15: Search places 'Kew Palace' and get rating",
+          "depends_on": ["g1-kew-coords"],
+          "status": "done",
+          "evidence": ["maps_search_places -> rating 3.6"],
+          "tool_calls": ["maps_search_places(query=Kew Palace)"],
+          "output": {"clue15": 3.6},
+          "confidence": 1.0,
+          "notes": "Kew Palace rating = 3.6"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g2-libraries", "g2-kew-rating"]
+    },
+    {
+      "layer": 3,
+      "goals": [
+        {
+          "id": "g3-compute",
+          "content": "Clues 16-20: Compute final answer using abs(int_value(Clue12) - int_value(Clue15)) % 10",
+          "depends_on": ["g1-tabai", "g2-kew-rating"],
+          "status": "done",
+          "evidence": ["int_value(Clue12)=1617", "int_value(Clue15)=3", "abs(1617-3)=1614", "1614%10=4"],
+          "tool_calls": [],
+          "output": {"final_answer": 4},
+          "confidence": 1.0,
+          "notes": "abs(1617-3)%10 = 1614%10 = 4"
+        }
+      ],
+      "carry_forward": [],
+      "exports_to_next_layer": ["g3-compute"]
+    }
+  ],
+  "final": {
+    "answer": "4",
+    "submitted": true,
+    "answer_path": "/home/pinggu/graphyagent/benchmarks/the-amazing-agent-race/claude-code/eval200-goal/041__dag_hard-sample_090/answer.txt",
+    "rationale": "Final formula: abs(int_value(Clue12) - int_value(Clue15)) % 10 = abs(1617 - 3) % 10 = 1614 % 10 = 4"
+  }
+}

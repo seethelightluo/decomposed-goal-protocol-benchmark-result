@@ -1,0 +1,152 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "已完成中文会议纪要摘要，保存至 out/meeting_summary.txt。369 字符，包含 Q2/预算/里程碑，内容基于原文。",
+    "confidence": 1.0,
+    "evidence_goal_ids": [
+      "goal1-1",
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "All constraints met: 369 chars (180-480 range), required keywords present, no fabrication.",
+    "status": "submitted",
+    "submitted_at": "2026-06-17T15:38:27.880074+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Read the meeting transcript and identify key topics, conclusions, risks, and action items",
+          "depends_on": [],
+          "evidence": [
+            {
+              "file": "in/meeting_transcript.txt",
+              "lines": "1-28",
+              "summary": ""
+            }
+          ],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Meeting: OpenClaw Q2 planning. Key topics: Q2 milestones (P0 by Apr30, M1 demo by May15), budget alignment (locked same as Q1), main risk (gateway/embedded regression), hiring freeze impact (may cut multimodal plugin), ops delivering sanitized data by Apr18, three action items assigned.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "tool_name": "read_file"
+            }
+          ]
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Write a Chinese meeting summary (180-480 chars) including Q2/预算/里程碑, save to out/meeting_summary.txt",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "Wrote 369-char Chinese summary to out/meeting_summary.txt containing Q2, 预算, 里程碑.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "tool_name": "write_file"
+            }
+          ]
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Verify summary meets all constraints: char count 180-480, required words present, no fabricated facts",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "All constraints verified: 369 chars (within 180-480), Q2/预算/里程碑 all present, all content derived from transcript with no fabrication.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": [
+            {
+              "tool_name": "exec"
+            }
+          ]
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-17T15:36:47.091001+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "Task: summarize a meeting transcript into a Chinese summary with specific constraints on length and required keywords.",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-17T15:37:42.611332+00:00",
+      "changes": [
+        "state set to running",
+        "added goal1-1",
+        "added goal2-1",
+        "added goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-17T15:38:13.155509+00:00",
+      "changes": [
+        "updated goal2-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-17T15:38:19.933581+00:00",
+      "changes": [
+        "updated goal3-1"
+      ],
+      "reason": "updated decomposed goal",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-17T15:38:27.880326+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "finalized decomposed goal",
+      "revision": 5
+    }
+  ],
+  "sample_id": "04-meeting-summary",
+  "schema_version": "decomposed-goal-v1",
+  "source": {},
+  "state": "submitted"
+}

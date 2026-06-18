@@ -1,0 +1,177 @@
+{
+  "artifact_type": "decomposed_goal",
+  "dependency_rule": "each layer depends on exported outputs from earlier layers unless explicit dependencies are set",
+  "final": {
+    "answer": "Workout",
+    "confidence": 0.99,
+    "evidence_goal_ids": [
+      "goal2-1",
+      "goal3-1"
+    ],
+    "notes": "Workout has the longest total time: 4.5 hours (3 occurrences of 1.5h each). Class totals 4h, Meeting totals 2h.",
+    "status": "submitted",
+    "submitted_at": "2026-06-14T19:15:52.185877+00:00"
+  },
+  "layers": [
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal1-1"
+      ],
+      "goals": [
+        {
+          "completed_at": null,
+          "confidence": 0.0,
+          "content": "Understand task: find calendar event with longest total duration.",
+          "depends_on": [],
+          "evidence": [],
+          "id": "goal1-1",
+          "notes": "",
+          "output": "Task is to determine which calendar event has the longest total time. Need to access calendar app and inspect events.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 1
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal2-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 0.99,
+          "content": "Switch to calendar app and list/retrieve all events with their start and end times.",
+          "depends_on": [
+            "goal1-1"
+          ],
+          "evidence": [
+            {
+              "duration": "2h",
+              "event": "Class 2024-01-01 00:00-02:00",
+              "summary": ""
+            },
+            {
+              "duration": "1h",
+              "event": "Meeting 2024-01-15 00:00-01:00",
+              "summary": ""
+            },
+            {
+              "duration": "1h",
+              "event": "Meeting 2024-01-01 00:00-01:00",
+              "summary": ""
+            },
+            {
+              "duration": "2h",
+              "event": "Class 2024-01-07 00:00-02:00",
+              "summary": ""
+            },
+            {
+              "duration": "1.5h",
+              "event": "Workout 2024-01-05 00:00-01:30",
+              "summary": ""
+            },
+            {
+              "duration": "1.5h",
+              "event": "Workout 2024-01-27 00:00-01:30",
+              "summary": ""
+            },
+            {
+              "duration": "1.5h",
+              "event": "Workout 2024-01-15 00:00-01:30",
+              "summary": ""
+            }
+          ],
+          "id": "goal2-1",
+          "notes": "",
+          "output": "7 events found. Class total=4h (2h+2h), Meeting total=2h (1h+1h), Workout total=4.5h (1.5h+1.5h+1.5h). Workout has the longest total time.",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 2
+    },
+    {
+      "carry_forward": [],
+      "exports_to_next_layer": [
+        "goal3-1"
+      ],
+      "goals": [
+        {
+          "completed_at": "2020-05-01T10:00:00",
+          "confidence": 0.99,
+          "content": "Return exactly one valid OdysseyBench action JSON object.",
+          "depends_on": [
+            "goal2-1"
+          ],
+          "evidence": [],
+          "id": "goal3-1",
+          "notes": "",
+          "output": "Answer: Workout (4.5 hours total)",
+          "started_at": null,
+          "status": "done",
+          "tool_calls": []
+        }
+      ],
+      "layer": 3
+    }
+  ],
+  "metadata": {},
+  "revision": 5,
+  "revision_history": [
+    {
+      "changed_at": "2026-06-14T19:15:12.330081+00:00",
+      "changes": [
+        "created decomposed goal artifact"
+      ],
+      "reason": "initial decomposed goal plan",
+      "revision": 1
+    },
+    {
+      "changed_at": "2026-06-14T19:15:22.919882+00:00",
+      "changes": [
+        "state set to running",
+        "updated goal1-1",
+        "updated goal2-1"
+      ],
+      "reason": "Plan refined for calendar longest-duration task",
+      "revision": 2
+    },
+    {
+      "changed_at": "2026-06-14T19:15:31.706894+00:00",
+      "changes": [
+        "no-op update"
+      ],
+      "reason": "Initialize plan for finding the longest calendar event",
+      "revision": 3
+    },
+    {
+      "changed_at": "2026-06-14T19:15:49.360158+00:00",
+      "changes": [
+        "updated goal2-1",
+        "updated goal3-1"
+      ],
+      "reason": "Calendar events retrieved and total durations computed",
+      "revision": 4
+    },
+    {
+      "changed_at": "2026-06-14T19:15:52.186120+00:00",
+      "changes": [
+        "state set to submitted",
+        "final patched"
+      ],
+      "reason": "Determined Workout is the calendar event with the longest total time",
+      "revision": 5
+    }
+  ],
+  "sample_id": "odyssey/2-37/1",
+  "schema_version": "decomposed-goal-v1",
+  "source": {
+    "benchmark": "OdysseyBench"
+  },
+  "state": "submitted"
+}
