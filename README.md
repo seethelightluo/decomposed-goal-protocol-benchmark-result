@@ -16,6 +16,13 @@ Large run directories were copied with hard links where possible in the local so
 
 Runtime provider credentials in generated NanoBot configs and usage-proxy request headers are redacted to environment-variable placeholders before publication.
 
+## Windows-Friendly ZIP
+
+`decomposed-goal-protocol-windows-records-release.zip` is a compact Windows-compatible artifact package that keeps reports, summaries, logs, goal histories, NanoBot `workspace/out/` outputs, and compacted Claude Code Odyssey prompt records while removing local environments, caches, duplicated mirrors, and heavyweight testbed assets.
+
+- Size: 64 MB
+- SHA256: `0d6f9233d8846638fb5219325e204850678da0051c01be70ae3317a23794b435`
+
 ## Benchmarks
 
 | Benchmark | Agent | Model | Variants | Main data |
